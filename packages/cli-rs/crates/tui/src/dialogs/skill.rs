@@ -1,8 +1,8 @@
 //! Select a skill to insert it into the prompt.
 
-use opencode_api::generated::{SkillID, SkillInfo};
-use opencode_store::{Catalog, Location};
-use opencode_ui::dialog::DIALOG_LIST_INSET;
+use kaos_code_api::generated::{SkillID, SkillInfo};
+use kaos_code_store::{Catalog, Location};
+use kaos_code_ui::dialog::DIALOG_LIST_INSET;
 
 use crate::prelude::*;
 

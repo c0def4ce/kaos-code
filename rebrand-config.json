@@ -1,0 +1,137 @@
+{
+  "brand": {
+    "display_name": "KAOS Code",
+    "slug": "kaos-code",
+    "env_prefix": "KAOS_CODE",
+    "app_id": "ai.kaos-code.desktop",
+    "config_dir_name": ".kaos-code"
+  },
+  "replacements": [
+    {
+      "scope": "desktop_identity",
+      "find": "KAOS Code",
+      "replace": "KAOS Code",
+      "case_sensitive": true,
+      "preserve_case": true
+    },
+    {
+      "scope": "ui_branding",
+      "find": "KAOS Code",
+      "replace": "KAOS Code",
+      "case_sensitive": true,
+      "preserve_case": true
+    },
+    {
+      "scope": "slug_and_paths",
+      "find": "kaos-code",
+      "replace": "kaos-code",
+      "case_sensitive": true,
+      "preserve_case": false
+    },
+    {
+      "scope": "env_and_constants",
+      "find": "KAOS_CODE",
+      "replace": "KAOS_CODE",
+      "case_sensitive": true,
+      "preserve_case": false
+    }
+  ],
+  "package_metadata_keys": [
+    "productName",
+    "description",
+    "title"
+  ],
+  "config_path_patterns": [
+    ".kaos-code",
+    "KAOS Code"
+  ],
+  "asset_search_terms": [
+    "kaos-code",
+    "icon",
+    "logo",
+    "tray",
+    "entitlements",
+    "info.plist"
+  ],
+  "include_extensions": [
+    ".md",
+    ".mdx",
+    ".txt",
+    ".html",
+    ".htm",
+    ".css",
+    ".scss",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".xml",
+    ".svg",
+    ".sh",
+    ".ps1",
+    ".bat",
+    ".cmd",
+    ".py",
+    ".go",
+    ".rs",
+    ".swift",
+    ".plist",
+    ".entitlements",
+    ".desktop",
+    ".properties",
+    ".conf",
+    ".sample",
+    ".env"
+  ],
+  "include_filenames": [
+    "LICENSE",
+    "NOTICE",
+    "COPYING"
+  ],
+  "exclude_directories": [
+    ".git",
+    ".hg",
+    ".svn",
+    "node_modules",
+    ".bun",
+    ".next",
+    ".turbo",
+    "dist",
+    "build",
+    "out",
+    "coverage",
+    ".output",
+    ".cache",
+    "vendor",
+    "third_party",
+    "third-party",
+    ".kaos-rebrand-backups"
+  ],
+  "exclude_filenames": [
+    "bun.lock",
+    "bun.lockb",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "Cargo.lock",
+    "poetry.lock",
+    "uv.lock",
+    "LICENSE",
+    "NOTICE",
+    "COPYING"
+  ],
+  "protected_path_fragments": [
+    "/licenses/",
+    "/license/",
+    "/third_party/",
+    "/third-party/",
+    "/vendor/",
+    "/node_modules/"
+  ],
+  "max_file_bytes": 2000000,
+  "backup_directory": ".kaos-rebrand-backups"
+}

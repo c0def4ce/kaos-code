@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Config } from "@kaos-code/core/config"
+import { Document, Info } from "@kaos-code/schema/config"
 import { Effect, Layer, Stream } from "effect"
-import { SkillPlugin } from "@opencode/core/plugin/skill"
-import { Skill } from "@opencode/core/skill"
-import { Flag } from "@opencode/core/flag"
+import { SkillPlugin } from "@kaos-code/core/plugin/skill"
+import { Skill } from "@kaos-code/core/skill"
+import { Flag } from "@kaos-code/core/flag"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
@@ -38,10 +38,10 @@ describe("SkillPlugin.Plugin", () => {
 
       expect(skills).toContainEqual(
         expect.objectContaining({
-          id: "opencode",
-          name: "OpenCode",
-          path: "skill://opencode/SKILL.md",
-          description: expect.stringContaining("any question about OpenCode itself"),
+          id: "kaos-code",
+          name: "KAOS Code",
+          path: "skill://kaos-code/SKILL.md",
+          description: expect.stringContaining("any question about KAOS Code itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -49,10 +49,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("kaos-code issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- kaos-code version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )

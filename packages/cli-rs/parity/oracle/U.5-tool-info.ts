@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 // P-ORACLE for U.5: runs a corpus of tool parts, built with the TUI's own `canonicalToolPart` fixture, through
 // `toolInlineInfo`, and the tool display helpers over a few inputs each. Writes parity/fixtures/U.5/tool-info.json;
 // crates/ui/tests/all/tool_info_oracle.rs feeds the same parts to the Rust port and compares.
@@ -14,7 +15,7 @@ import { records } from "../lib/records"
 
 type State = Parameters<typeof canonicalToolPart>[1]
 
-const output = new URL("../fixtures/U.5/tool-info.json", import.meta.url).pathname
+const output = fileURLToPath(new URL("../fixtures/U.5/tool-info.json", import.meta.url))
 const directory = "/work/project"
 const text = (value: string) => [{ type: "text" as const, text: value }]
 const completed = (input: Record<string, unknown>, metadata: Record<string, unknown> = {}, content = text("")) => ({
@@ -136,7 +137,7 @@ const cases: Array<[string, string, unknown, string?]> = [
   ["webfetch", "webfetch", completed({ url: "https://example.com", format: "markdown" })],
   ["webfetch none", "webfetch", running({})],
   ["websearch exa", "websearch", completed({ query: "rust serde" }, { provider: "exa" })],
-  ["websearch opencode", "websearch", completed({ query: "x" }, { provider: "opencode" })],
+  ["websearch kaos-code", "websearch", completed({ query: "x" }, { provider: "kaos-code" })],
   ["websearch none", "websearch", running({})],
   ["skill metadata", "skill", completed({ id: "tigerstyle" }, { name: "effect" })],
   ["skill input", "skill", completed({ id: "tigerstyle" })],
@@ -212,7 +213,7 @@ const helpers = {
     ],
     "not an array",
   ].map((input) => ({ input, expected: executeCalls(input).map(executeCallSummary) })),
-  webSearchProviderLabel: ["exa", "opencode", "", null, 3, "ñandu"].map((provider) => ({
+  webSearchProviderLabel: ["exa", "kaos-code", "", null, 3, "ñandu"].map((provider) => ({
     provider,
     expected: webSearchProviderLabel(provider),
   })),

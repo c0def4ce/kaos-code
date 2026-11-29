@@ -1,6 +1,6 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Keybind } from "@opencode/ui/keybind"
+import { Button } from "@kaos-code/ui/button"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Keybind } from "@kaos-code/ui/keybind"
 import { createEffect, createSignal, For, on, onMount, Show } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import { formatKeybindParts, matchKeybind, parseKeybind } from "@/shell/commands/command"
@@ -205,7 +205,7 @@ function SessionStory(props: Args) {
 }
 
 export default {
-  title: "OpenCode/Session/Jump to message",
+  title: "KAOS Code/Session/Jump to message",
   id: "session-jump-to-message",
   render: (args: Args) => <SessionStory {...args} />,
   args: { scene: "browse", query: "" },

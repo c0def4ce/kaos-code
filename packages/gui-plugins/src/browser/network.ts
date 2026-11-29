@@ -1,11 +1,11 @@
 import { Duplex } from "node:stream"
 import { net, session, type WebContents } from "electron"
-import type { RpcClient } from "@opencode/client/effect/api"
-import type { ServerEndpoint } from "@opencode/plugin/gui/main"
-import type { Session } from "@opencode/schema/session"
-import { Browser } from "@opencode/plugin-browser/rpc"
-import { BrowserProxy } from "@opencode/plugin-browser/proxy"
-import { BrowserTunnelHost, StreamMux } from "@opencode/plugin-browser/experimental/stream"
+import type { RpcClient } from "@kaos-code/client/effect/api"
+import type { ServerEndpoint } from "@kaos-code/plugin/gui/main"
+import type { Session } from "@kaos-code/schema/session"
+import { Browser } from "@kaos-code/plugin-browser/rpc"
+import { BrowserProxy } from "@kaos-code/plugin-browser/proxy"
+import { BrowserTunnelHost, StreamMux } from "@kaos-code/plugin-browser/experimental/stream"
 import { Effect, Predicate } from "effect"
 import { Base64 } from "effect/encoding"
 import {
@@ -180,7 +180,7 @@ export const createBrowserNetwork = Effect.fn("BrowserNetwork.create")(function*
       if (disposed || mode.kind !== "pending") return
 
       serverAdvertisedStream = capabilities.includes(BrowserTunnelHost.STREAM_CAPABILITY)
-      const forcedLegacy = process.env.OPENCODE_BROWSER_TUNNEL_TRANSPORT?.trim().toLowerCase() === "legacy"
+      const forcedLegacy = process.env.KAOS_CODE_BROWSER_TUNNEL_TRANSPORT?.trim().toLowerCase() === "legacy"
 
       if (!forcedLegacy && serverAdvertisedStream) {
         void prewarmStream()
@@ -229,7 +229,7 @@ export const createBrowserNetwork = Effect.fn("BrowserNetwork.create")(function*
           auth.scheme !== "basic" ||
           auth.host !== proxy.host ||
           auth.port !== proxy.port ||
-          auth.realm !== "OpenCode Browser Proxy"
+          auth.realm !== "KAOS Code Browser Proxy"
         )
           return
         event.preventDefault()

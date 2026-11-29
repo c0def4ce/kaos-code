@@ -36,7 +36,14 @@ const updated = JSON.stringify(paths.map((path) => resolve(cwd, path)).sort())
 await until("the appends", async () => {
   // A fresh handle: a `BunFile` can keep the size it first saw.
   const lines = (await Bun.file(file.name!).text()).split("\n").filter(Boolean)
-  const appended = lines.slice(loaded).map((line) => JSON.parse(line).path)
+  let parsed: { path: string }[]
+  try {
+    parsed = lines.map((line) => JSON.parse(line) as { path: string })
+  } catch {
+    // Windows can expose an append before its line is whole.
+    return false
+  }
+  const appended = parsed.slice(loaded).map((entry) => entry.path)
   return lines.length === loaded + paths.length && JSON.stringify(appended.sort()) === updated
 })
 app.renderer.destroy()

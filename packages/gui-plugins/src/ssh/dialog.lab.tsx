@@ -1,5 +1,5 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
+import { Button } from "@kaos-code/ui/button"
+import { useDialog } from "@kaos-code/ui/context/dialog"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import { onCleanup, onMount, Show } from "solid-js"
 import {
@@ -277,6 +277,8 @@ function AuthenticationHome() {
         canImportSession={false}
         onImportSession={() => {}}
         onEditProject={() => {}}
+        onManageWorktrees={() => {}}
+        onRenameProject={() => {}}
         onRevealProject={() => {}}
         onClearNotifications={() => {}}
         onCloseProject={() => {}}

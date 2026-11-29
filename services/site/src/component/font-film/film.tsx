@@ -80,7 +80,7 @@ const tones = {
 type Tone = keyof typeof tones
 
 /**
- * "OpenCode. Six letters.": the whole film as a pure function of `time`, in seconds. Every frame is
+ * "KAOS Code. Six letters.": the whole film as a pure function of `time`, in seconds. Every frame is
  * SVG built from the font's own outlines and module maps, so a recorder can step it frame by frame.
  * Wide is 1920 × 1080 letterboxed to 2:1; tall is 1080 × 1350 for social.
  */
@@ -106,7 +106,7 @@ export function Film(props: {
       style={{ width: `${outer}px`, height: `${full}px` }}
     >
       <div data-slot="film-bar">
-        <span>OpenCode Font — The film</span>
+        <span>KAOS Code Font — The film</span>
         <span>
           {props.poster
             ? "Pl. 00 · The film"
@@ -128,7 +128,7 @@ export function Film(props: {
       </svg>
       <div data-slot="film-bar">
         <span>TC {timecode(props.time())}</span>
-        <span>opencode.ai/font</span>
+        <span>kaos-code.ai/font</span>
       </div>
       {/* The ending: the whole frame, bars included, fades to black under "yours alone" and stays black. */}
       <Show when={!props.poster && ending() > 0}>
@@ -1390,7 +1390,7 @@ function BytesScene(props: { c: Ctx }) {
   return (
     <Stage tone="blue" c={c} push={[1, 1.05]}>
       <Mono x={c.W / 2} y={c.H * 0.22} size={22} anchor="middle" fill="var(--ink)">
-        OPENCODE.OTF · OPENTYPE
+        KAOS_CODE.OTF · OPENTYPE
       </Mono>
       <Mono x={c.W / 2} y={c.H * 0.5} size={c.tall ? 190 : 300} anchor="middle" fill="var(--ink)">
         {fmt(value())}
@@ -1618,7 +1618,7 @@ function TerminalScene(props: { c: Ctx }) {
       </Show>
       <Show when={c.t() >= swap}>
         <Mono x={ox} y={note(1)} size={18} fill="var(--accent)">
-          OPENCODE.OTF · THE SAME GRID, CELL FOR CELL
+          KAOS_CODE.OTF · THE SAME GRID, CELL FOR CELL
         </Mono>
       </Show>
     </Stage>
@@ -1718,7 +1718,7 @@ function VariantsScene(props: { c: Ctx }) {
           MAP {fmt(variant()).padStart(5, "0")}
         </Mono>
         <Mono x={c.W - INSET} y={INSET + 10} size={20} anchor="end">
-          OPENCODE-{signature(variant()).toUpperCase()}-REGULAR
+          KAOS_CODE-{signature(variant()).toUpperCase()}-REGULAR
         </Mono>
       </Show>
       <Show when={c.t() >= wall}>

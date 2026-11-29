@@ -1,12 +1,12 @@
 export * as PermissionPolicy from "./policy.js"
 
-import type { Permission } from "@opencode/schema/permission"
+import type { Permission } from "@kaos-code/schema/permission"
 import { Wildcard } from "../util/wildcard.js"
 
 /** Actions whose resources are file paths. */
 export const pathActions = ["external_directory", "read", "edit"] as const
 
-/** macOS volumes ignore case by default, so `.OPENCODE/x` opens `.opencode/x`; rules for file paths must match it too. */
+/** macOS volumes ignore case by default, so `.KAOS_CODE/x` opens `.kaos-code/x`; rules for file paths must match it too. */
 export function ignoresCase(action: string, resource?: string) {
   if (!pathActions.some((item) => item === action)) return false
   // A Windows machine's paths (`win:C:/…`, `win://server/…`) ignore case too, whatever this server runs on.

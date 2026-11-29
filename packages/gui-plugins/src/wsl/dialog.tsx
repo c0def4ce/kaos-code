@@ -1,13 +1,13 @@
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
-import { Divider } from "@opencode/ui/divider"
-import { Loader } from "@opencode/ui/loader"
-import { RadioGroup, RadioItem } from "@opencode/ui/radio"
-import { TextInput } from "@opencode/ui/text-input"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Button } from "@kaos-code/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@kaos-code/ui/dialog"
+import { Divider } from "@kaos-code/ui/divider"
+import { Loader } from "@kaos-code/ui/loader"
+import { RadioGroup, RadioItem } from "@kaos-code/ui/radio"
+import { TextInput } from "@kaos-code/ui/text-input"
 import { batch, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js"
-import { showToast } from "@opencode/ui/toast"
-import { createKeyed, usePlugin, type Context, type IpcClient } from "@opencode/plugin/gui"
+import { showToast } from "@kaos-code/ui/toast"
+import { createKeyed, usePlugin, type Context, type IpcClient } from "@kaos-code/plugin/gui"
 import type { Wsl, WslServersState } from "./contract"
 import {
   createWslDialogState,
@@ -348,7 +348,7 @@ function useWslAddServerController(props: DialogWslServerProps) {
 
     if (action.kind === "install-distro") return client.installDistro({ name: action.distro }, { signal })
 
-    if (action.kind === "install-opencode") return client.installOpencode({ name: action.distro }, { signal })
+    if (action.kind === "install-kaos-code") return client.installKaosCode({ name: action.distro }, { signal })
 
     // The server shows up in main's state; the dialog needs only to know it was saved.
     await client.addServer({ distro: action.distro }, { signal })
@@ -483,7 +483,7 @@ function unavailable(error: string): WslServersState {
     installed: [],
     online: [],
     distroProbes: {},
-    opencodeChecks: {},
+    kaosCodeChecks: {},
     pendingRestart: false,
     servers: [],
     hostJob: "idle",

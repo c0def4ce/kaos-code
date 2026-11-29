@@ -26,10 +26,10 @@ impl Watch {
     }
 }
 
-/// Whether `OPENCODE_FILEWATCHER_DISABLE`, else `OPENCODE_DISABLE_FILEWATCHER`, is `1` or `true`.
+/// Whether `KAOS_CODE_FILEWATCHER_DISABLE`, else `KAOS_CODE_DISABLE_FILEWATCHER`, is `1` or `true`.
 pub fn disabled(var: impl Fn(&str) -> Option<String>) -> bool {
-    var("OPENCODE_FILEWATCHER_DISABLE")
-        .or_else(|| var("OPENCODE_DISABLE_FILEWATCHER"))
+    var("KAOS_CODE_FILEWATCHER_DISABLE")
+        .or_else(|| var("KAOS_CODE_DISABLE_FILEWATCHER"))
         .is_some_and(|value| value == "1" || value.to_lowercase() == "true")
 }
 
@@ -224,15 +224,15 @@ mod tests {
         let env = |pairs: &'static [(&'static str, &'static str)]| {
             move |name: &str| pairs.iter().find(|(key, _)| *key == name).map(|(_, value)| value.to_string())
         };
-        assert!(disabled(env(&[("OPENCODE_FILEWATCHER_DISABLE", "1")])));
-        assert!(disabled(env(&[("OPENCODE_DISABLE_FILEWATCHER", "TRUE")])));
-        assert!(!disabled(env(&[("OPENCODE_FILEWATCHER_DISABLE", "0"), ("OPENCODE_DISABLE_FILEWATCHER", "1")])));
+        assert!(disabled(env(&[("KAOS_CODE_FILEWATCHER_DISABLE", "1")])));
+        assert!(disabled(env(&[("KAOS_CODE_DISABLE_FILEWATCHER", "TRUE")])));
+        assert!(!disabled(env(&[("KAOS_CODE_FILEWATCHER_DISABLE", "0"), ("KAOS_CODE_DISABLE_FILEWATCHER", "1")])));
         assert!(!disabled(env(&[])));
     }
 
     #[test]
     fn a_burst_of_writes_gives_one_callback() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = kaos_code_util::temp::tempdir().unwrap();
         let (tx, rx) = mpsc::channel();
         let _watch = watch(dir.path(), |name| name == "a.json", DEBOUNCE, move || tx.send(()).unwrap()).unwrap();
         for index in 0..5 {
@@ -249,7 +249,7 @@ mod tests {
 
     #[test]
     fn an_atomic_save_over_a_watched_file_calls_back() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = kaos_code_util::temp::tempdir().unwrap();
         std::fs::write(dir.path().join("a.json"), "0").unwrap();
         let (tx, rx) = mpsc::channel();
         let _watch = watch(dir.path(), |name| name == "a.json", DEBOUNCE, move || tx.send(()).unwrap()).unwrap();
@@ -263,7 +263,7 @@ mod tests {
     #[test]
     fn a_permission_change_calls_back() {
         use std::os::unix::fs::PermissionsExt;
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = kaos_code_util::temp::tempdir().unwrap();
         let file = dir.path().join("a.json");
         std::fs::write(&file, "{}").unwrap();
         std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
@@ -275,7 +275,7 @@ mod tests {
 
     #[test]
     fn dropping_the_watch_ends_its_threads() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = kaos_code_util::temp::tempdir().unwrap();
         let (tx, rx) = mpsc::channel::<()>();
         let watch = watch(dir.path(), |_| true, DEBOUNCE, move || tx.send(()).unwrap()).unwrap();
         drop(watch);

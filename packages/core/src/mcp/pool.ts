@@ -1,10 +1,10 @@
 export * as McpPool from "./pool.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
-import type { Mcp } from "@opencode/schema/mcp"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpFetch } from "@opencode/util/effect/app-node-platform"
+import type { Mcp } from "@kaos-code/schema/mcp"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
+import { httpFetch } from "@kaos-code/util/effect/app-node-platform"
 import { Cause, Context, Deferred, Effect, Exit, Fiber, FiberSet, Layer, Schema, Scope, Semaphore } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
@@ -43,7 +43,7 @@ export interface Interface {
   readonly endpointLoads: KeyedMutex.KeyedMutex<string>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/McpPool") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/McpPool") {}
 
 /**
  * Everything that could make two connections behave differently, so only identical ones are shared.

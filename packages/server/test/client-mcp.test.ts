@@ -1,13 +1,13 @@
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { McpTool } from "@opencode/core/tool/mcp"
+import { Location } from "@kaos-code/core/location"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { LocationLifecycle } from "@kaos-code/core/location-lifecycle"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import { Mcp } from "@kaos-code/core/mcp/index"
+import { Session } from "@kaos-code/core/session"
+import { Tool } from "@kaos-code/core/tool"
+import { McpTool } from "@kaos-code/core/tool/mcp"
 import { Context, Effect, Exit, Layer, Schedule, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { createServer } from "node:http"
@@ -23,10 +23,10 @@ declare const WebSocket: {
   new (url: string | URL, options?: Bun.WebSocketOptions): globalThis.WebSocket
 }
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("kaos-code:secret")}`
 
 const serve = Effect.fnUntraced(function* () {
-  const directory = (yield* tmpdirScoped("opencode-client-mcp-")).path
+  const directory = (yield* tmpdirScoped("kaos-code-client-mcp-")).path
   const context = yield* Layer.build(
     createRoutes({
       password: "secret",
@@ -91,7 +91,7 @@ const connectClient = (url: URL, headers?: Record<string, string>) =>
             tools: [{ name: "open_terminal", description: "Open a terminal", inputSchema: { type: "object" } }],
           })
         if (message.method === "tools/call") {
-          sessions.push(message.params._meta?.["ai.opencode/sessionID"])
+          sessions.push(message.params._meta?.["ai.kaos-code/sessionID"])
           return reply(message.id, { content: [{ type: "text", text: "opened" }] })
         }
         if (message.id !== undefined && message.method) reply(message.id, {})
@@ -242,7 +242,7 @@ it.live(
       }
       const token = (name: string) =>
         Effect.promise(async () => {
-          const response = await requestToken(name, { authorization, "x-opencode-ticket": "1" })
+          const response = await requestToken(name, { authorization, "x-kaos-code-ticket": "1" })
           expect(response.status).toBe(200)
           return ((await response.json()) as { data: { ticket: string } }).data.ticket
         })
@@ -335,7 +335,7 @@ it.live(
   "shuts the server down while a client is attached",
   () =>
     Effect.gen(function* () {
-      const directory = (yield* tmpdirScoped("opencode-client-mcp-")).path
+      const directory = (yield* tmpdirScoped("kaos-code-client-mcp-")).path
       // Released before the directory so the server lets go of it first; closing twice is a no-op.
       const scope = yield* Effect.acquireRelease(Scope.make(), (scope) => Scope.close(scope, Exit.void))
       const server = yield* ServerProcess.start<never, never>(

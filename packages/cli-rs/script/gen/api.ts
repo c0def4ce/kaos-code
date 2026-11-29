@@ -1,12 +1,13 @@
+import { fileURLToPath } from "node:url"
 // Generates Rust API types and endpoints from ClientApi.
-import { compile, type Endpoint } from "@opencode/httpapi-codegen"
-import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@opencode/protocol/client"
+import { compile, type Endpoint } from "@kaos-code/httpapi-codegen"
+import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@kaos-code/protocol/client"
 import { Schema, SchemaAST, SchemaRepresentation } from "effect"
 import { HttpApiSchema } from "effect/http-api"
 import { emitMethod, type Field, type Method } from "../rust/methods.ts"
 import { pascal, Types } from "../rust/types.ts"
 
-const root = new URL("..", import.meta.url).pathname.replace(/script\/$/, "")
+const root = fileURLToPath(new URL("../..", import.meta.url))
 const directory = `${root}crates/api/src/generated`
 const typesFile = `${root}crates/api-types/src/types.rs`
 const clientFile = `${root}crates/api-types/src/client.rs`
@@ -145,7 +146,7 @@ await Bun.write(
 )
 await Bun.write(
   `${directory}/methods.rs`,
-  `${header}#![allow(clippy::all, clippy::pedantic)]\n\nuse super::types::*;\nuse crate::client::{Call, Client};\nuse crate::error::Error;\nuse crate::transport::SseResponse;\nuse opencode_api_types::client;
+  `${header}#![allow(clippy::all, clippy::pedantic)]\n\nuse super::types::*;\nuse crate::client::{Call, Client};\nuse crate::error::Error;\nuse crate::transport::SseResponse;\nuse kaos_code_api_types::client;
 
 macro_rules! endpoint {
     ($doc:literal, $name:ident, $builder:ident, $send:ident, $output:ty $(, $arg:ident: $input:ty)?) => {
@@ -194,13 +195,18 @@ await Bun.write(operationsFile, lines(Object.entries(operations)))
 await Bun.write(samplesFile, lines(methods.map((method) => [method.name, method.sample])))
 await Bun.write(
   `${directory}/mod.rs`,
-  `${header}//! HTTP API types and endpoint methods.\n\nmod methods;\n\npub use opencode_api_types::types;\npub use types::*;\n\n/// Endpoints in the generated client.\npub const ENDPOINTS: usize = ${plans.length};\n`,
+  `${header}//! HTTP API types and endpoint methods.\n\nmod methods;\n\npub use kaos_code_api_types::types;\npub use types::*;\n\n/// Endpoints in the generated client.\npub const ENDPOINTS: usize = ${plans.length};\n`,
 )
-const format = Bun.spawnSync(["rustfmt", "--edition", "2024", `${directory}/mod.rs`, typesFile, clientFile], {
-  stdout: "inherit",
-  stderr: "inherit",
-})
-if (format.exitCode !== 0) process.exit(format.exitCode ?? 1)
+const rustfmt = Bun.which("rustfmt")
+if (rustfmt) {
+  const format = Bun.spawnSync([rustfmt, "--edition", "2024", `${directory}/mod.rs`, typesFile, clientFile], {
+    stdout: "inherit",
+    stderr: "inherit",
+  })
+  if (format.exitCode !== 0) process.exit(format.exitCode ?? 1)
+} else {
+  console.warn("api: rustfmt not found; leaving generated files unformatted")
+}
 console.log(`api: ${plans.length} endpoints, ${types.items.length} items`)
 
 function flattenable(schema: Schema.Top) {

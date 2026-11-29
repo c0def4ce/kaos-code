@@ -1,5 +1,5 @@
 import { Show } from "solid-js"
-import { Menu } from "@opencode/ui/menu"
+import { Menu } from "@kaos-code/ui/menu"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
@@ -18,6 +18,8 @@ export function ProjectMenuItems(props: {
   onOpenProjectNewSession: (server: ServerConnection.Any, directory: string) => void
   onImportSession: (server: ServerConnection.Any, project: LocalProject) => void
   onEditProject: (server: ServerConnection.Any, project: LocalProject) => void
+  onManageWorktrees: (server: ServerConnection.Any, project: LocalProject) => void
+  onRenameProject: (server: ServerConnection.Any, project: LocalProject) => void
   onRevealProject: (server: ServerConnection.Any, project: LocalProject) => void
   onClearNotifications: (server: ServerConnection.Any, project: LocalProject) => void
   onHideProject: (server: ServerConnection.Any, project: LocalProject) => void
@@ -50,6 +52,12 @@ export function ProjectMenuItems(props: {
       </Show>
       <Menu.Item onSelect={() => props.onEditProject(props.server, props.project)}>
         {language.t("dialog.project.edit.title")}
+      </Menu.Item>
+      <Menu.Item onSelect={() => props.onManageWorktrees(props.server, props.project)}>
+        {language.t("project.manageWorktrees")}
+      </Menu.Item>
+      <Menu.Item onSelect={() => props.onRenameProject(props.server, props.project)}>
+        {language.t("common.rename")}
       </Menu.Item>
       <Show when={props.canRevealProject(props.server)}>
         <Menu.Item onSelect={() => props.onRevealProject(props.server, props.project)}>

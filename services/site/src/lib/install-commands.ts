@@ -1,43 +1,43 @@
-// Every OpenCode install command the site shows: the home install row, the Terminal, Mini and SDK
+// Every KAOS Code install command the site shows: the home install row, the Terminal, Mini and SDK
 // pages, the docs, llms.txt, the view-source comment, voice answers and the console API.
 // Checked on 5 Nov 2026 against the release workflow on origin/dev (.github/release/publish-npm.sh,
 // publish-homebrew.sh, publish-aur.sh, the repo's install script) and the live registries, where each
-// one installed OpenCode 2.2.5:
-// - npm: @opencode/cli, dist-tag latest = 2.2.5. Its postinstall links the platform binary, so Bun
-//   needs --trust and pnpm needs --allow-build. mise resolves `opencode` to npm:@opencode/cli.
-// - https://opencode.ai/v2/install reads opencode.ai/update/api/latest/cli/npm (@opencode/cli 2.2.5).
-// - Homebrew: anomalyco/tap/opencode-v2 = 2.2.5. AUR: opencode-beta = 2.2.5-1.
-// OpenCode 1 still lives under the old names: the opencode-ai npm package (1.19.5),
-// https://opencode.ai/install, anomalyco/tap/opencode (1.19.5) and the opencode-bin AUR package
+// one installed KAOS Code 2.2.5:
+// - npm: @kaos-code/cli, dist-tag latest = 2.2.5. Its postinstall links the platform binary, so Bun
+//   needs --trust and pnpm needs --allow-build. mise resolves `kaos-code` to npm:@kaos-code/cli.
+// - https://kaos-code.ai/v2/install reads kaos-code.ai/update/api/latest/cli/npm (@kaos-code/cli 2.2.5).
+// - Homebrew: anomalyco/tap/kaos-code-v2 = 2.2.5. AUR: kaos-code-beta = 2.2.5-1.
+// KAOS Code 1 still lives under the old names: the kaos-code-ai npm package (1.19.5),
+// https://kaos-code.ai/install, anomalyco/tap/kaos-code (1.19.5) and the kaos-code-bin AUR package
 // (1.19.5). test/install-commands.test.ts keeps them out of the site.
 
 /** The home install row, the Terminal and Mini pages, llms.txt, the console API and the view-source comment. */
 export const installs = [
-  { id: "curl", name: "Script", command: "curl -fsSL https://opencode.ai/v2/install | bash" },
-  { id: "npm", name: "npm", command: "npm install -g @opencode/cli" },
-  { id: "bun", name: "Bun", command: "bun install -g --trust @opencode/cli" },
-  { id: "brew", name: "Homebrew", command: "brew install anomalyco/tap/opencode-v2" },
-  { id: "paru", name: "AUR", command: "paru -S opencode-beta" },
+  { id: "curl", name: "Script", command: "curl -fsSL https://kaos-code.ai/v2/install | bash" },
+  { id: "npm", name: "npm", command: "npm install -g @kaos-code/cli" },
+  { id: "bun", name: "Bun", command: "bun install -g --trust @kaos-code/cli" },
+  { id: "brew", name: "Homebrew", command: "brew install anomalyco/tap/kaos-code-v2" },
+  { id: "paru", name: "AUR", command: "paru -S kaos-code-beta" },
 ] as const
 
-/** The docs intro's install tabs: every channel that installs OpenCode 2. */
+/** The docs intro's install tabs: every channel that installs KAOS Code 2. */
 export const docsInstalls = [
   { label: "curl", code: installs[0].command },
   { label: "homebrew", code: installs[3].command },
   { label: "npm", code: installs[1].command },
   { label: "bun", code: installs[2].command },
-  { label: "pnpm", code: "pnpm add -g --allow-build=@opencode/cli @opencode/cli" },
-  { label: "yarn", code: "yarn global add @opencode/cli" },
-  { label: "vite+", code: "vp install -g @opencode/cli" },
+  { label: "pnpm", code: "pnpm add -g --allow-build=@kaos-code/cli @kaos-code/cli" },
+  { label: "yarn", code: "yarn global add @kaos-code/cli" },
+  { label: "vite+", code: "vp install -g @kaos-code/cli" },
   { label: "aur", code: installs[4].command },
-  { label: "mise", code: "mise use -g opencode" },
+  { label: "mise", code: "mise use -g kaos-code" },
 ]
 
-/** The v2 SDK (@opencode/sdk, dist-tag latest = 2.2.5). */
+/** The v2 SDK (@kaos-code/sdk, dist-tag latest = 2.2.5). */
 export const sdkInstalls = [
-  { id: "npm", command: "npm i @opencode/sdk" },
-  { id: "bun", command: "bun add @opencode/sdk" },
+  { id: "npm", command: "npm i @kaos-code/sdk" },
+  { id: "bun", command: "bun add @kaos-code/sdk" },
 ] as const
 
-/** The desktop app's Homebrew cask (opencode-desktop = 2.2.5). */
-export const desktopInstall = { id: "cask", command: "brew install --cask opencode-desktop" }
+/** The desktop app's Homebrew cask (kaos-code-desktop = 2.2.5). */
+export const desktopInstall = { id: "cask", command: "brew install --cask kaos-code-desktop" }

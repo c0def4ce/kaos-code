@@ -1,6 +1,6 @@
-import { mediaHashFromUri, type PromptAttachment } from "@opencode/client"
-import type { Prompt, PromptInput } from "@opencode/schema"
-import { Skill } from "@opencode/schema/skill"
+import { mediaHashFromUri, type PromptAttachment } from "@kaos-code/client"
+import type { Prompt, PromptInput } from "@kaos-code/schema"
+import { Skill } from "@kaos-code/schema/skill"
 import type { Types } from "effect"
 
 export type EditablePromptInput = Types.DeepMutable<PromptInput.Prompt>

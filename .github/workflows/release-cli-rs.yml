@@ -1,8 +1,8 @@
 name: cli-rs release
 
-# Builds opencode-native, the Rust client in packages/cli-rs, natively on each runner below and keeps each archive as an
+# Builds kaos-code-native, the Rust client in packages/cli-rs, natively on each runner below and keeps each archive as an
 # artifact. A cli-rs-v<version> tag also publishes them as a GitHub release. It never becomes Latest: the monorepo's
-# Latest release drives OpenCode's own update paths.
+# Latest release drives KAOS Code's own update paths.
 on:
   push:
     tags:
@@ -44,7 +44,7 @@ jobs:
         shell: bash
         working-directory: packages/cli-rs
     env:
-      OPENCODE_NATIVE_COMMIT: ${{ github.sha }}
+      KAOS_CODE_NATIVE_COMMIT: ${{ github.sha }}
       CARGO_PROFILE_DIST_STRIP: symbols
       MACOSX_DEPLOYMENT_TARGET: "13.0"
       # No Visual C++ runtime to install beside the .exe.
@@ -56,12 +56,12 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
-      # The version opencode-native --version prints: the tag's, or 0.0.0-<commit> for any other run.
+      # The version kaos-code-native --version prints: the tag's, or 0.0.0-<commit> for any other run.
       - name: Version
         run: |
           version=0.0.0-$GITHUB_SHA
           if [[ $GITHUB_REF == refs/tags/cli-rs-v* ]]; then version=${GITHUB_REF_NAME#cli-rs-v}; fi
-          echo "OPENCODE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "KAOS_CODE_VERSION=$version" >> "$GITHUB_ENV"
       # Zig 0.17.1 as the C and C++ compiler and the linker. The wrapper drops flags zig rejects: cc's --target, and
       # rustc's Cortex-A53 erratum fix on aarch64.
       - if: matrix.zig
@@ -84,15 +84,15 @@ jobs:
             echo "CXX_${triple,,}=$PWD/zig-c++"; echo "CXXSTDLIB_${triple,,}=c++"; } >> "$GITHUB_ENV"
       # rustup reads rust-toolchain.toml; `bun run cargo` first fetches OpenTUI's native library from its release.
       - run: rustup toolchain install
-      - run: bun run cargo build --locked --profile dist --bin opencode-native
+      - run: bun run cargo build --locked --profile dist --bin kaos-code-native
       - name: Check glibc 2.17 and no libstdc++
         if: matrix.zig
-        run: "! readelf -dV target/dist/opencode-native | grep -E 'GLIBC_2\\.(1[89]|[2-9][0-9])|libstdc\\+\\+'"
+        run: "! readelf -dV target/dist/kaos-code-native | grep -E 'GLIBC_2\\.(1[89]|[2-9][0-9])|libstdc\\+\\+'"
       - name: Package
         run: |
-          name=opencode-native-$OPENCODE_VERSION-${{ matrix.target }}
+          name=kaos-code-native-$KAOS_CODE_VERSION-${{ matrix.target }}
           mkdir -p "dist/$name"
-          cp "target/dist/opencode-native${{ matrix.exe }}" "dist/$name/"
+          cp "target/dist/kaos-code-native${{ matrix.exe }}" "dist/$name/"
           # Our licence, and OpenTUI's licences (FFmpeg's among them) from its native release zip.
           cp ../../LICENSE "dist/$name/"
           cp -r .opentui/*/host/licenses "dist/$name/"
@@ -100,7 +100,7 @@ jobs:
           ls -l "dist/$name" "dist/$name.tar.gz"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: opencode-native-${{ matrix.target }}
+          name: kaos-code-native-${{ matrix.target }}
           path: packages/cli-rs/dist/*.tar.gz
           if-no-files-found: error
           compression-level: 0
@@ -114,7 +114,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: opencode-native-*
+          pattern: kaos-code-native-*
           merge-multiple: true
       - name: Publish
         env:
@@ -122,5 +122,5 @@ jobs:
         run: |
           sha256sum ./*.tar.gz > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
-            --title "opencode-native ${GITHUB_REF_NAME#cli-rs-v}" --notes "The Rust client (packages/cli-rs) at $GITHUB_SHA." \
+            --title "kaos-code-native ${GITHUB_REF_NAME#cli-rs-v}" --notes "The Rust client (packages/cli-rs) at $GITHUB_SHA." \
             ./*.tar.gz SHA256SUMS

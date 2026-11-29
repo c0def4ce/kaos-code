@@ -4,10 +4,10 @@ use std::sync::{Arc, Mutex};
 
 use bytes::Bytes;
 use futures_util::StreamExt;
-use opencode_api::client::{Auth, Client};
-use opencode_api::error::Error;
-use opencode_api::generated::*;
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
+use kaos_code_api::client::{Auth, Client};
+use kaos_code_api::error::Error;
+use kaos_code_api::generated::*;
+use kaos_code_api::transport::{BoxFuture, Request, Response, Transport};
 use serde_json::{Value, json};
 
 /// Answers every request with one canned response and records the requests.
@@ -194,7 +194,7 @@ async fn with_header_replaces_a_client_header() {
     client.with_header("X-Call", "call").session_remove(&input).await.unwrap();
     let request = script.requests.lock().unwrap().pop().unwrap();
     let header = |name: &str| request.headers.iter().find(|(key, _)| key == name).map(|(_, value)| value.as_str());
-    assert_eq!(header("authorization"), Some("Basic b3BlbmNvZGU6c2VjcmV0"));
+    assert_eq!(header("authorization"), Some("Basic a2Fvcy1jb2RlOnNlY3JldA=="));
     assert_eq!(header("x-client"), Some("a"));
     assert_eq!(header("x-call"), Some("call"));
     assert_eq!(request.headers.iter().filter(|(key, _)| key == "x-call").count(), 1);
@@ -203,11 +203,11 @@ async fn with_header_replaces_a_client_header() {
 #[tokio::test]
 async fn query_auth_puts_the_token_in_the_url() {
     let script = Script::new(204, "text/plain", "");
-    let client = client(&script).auth(Auth::Query { username: "opencode".to_owned(), password: "secret".to_owned() });
+    let client = client(&script).auth(Auth::Query { username: "kaos-code".to_owned(), password: "secret".to_owned() });
     let input = SessionRemoveInput { session_id: "ses_1".into() };
     client.session_remove(&input).await.unwrap();
     let request = script.requests.lock().unwrap().pop().unwrap();
-    assert_eq!(request.url.query(), Some("auth_token=b3BlbmNvZGU6c2VjcmV0"));
+    assert_eq!(request.url.query(), Some("auth_token=a2Fvcy1jb2RlOnNlY3JldA%3D%3D"));
     assert!(!request.headers.iter().any(|(key, _)| key == "authorization"));
 }
 
@@ -241,12 +241,12 @@ async fn a_reply_error_carries_the_status_and_the_body() {
     ];
     for (status, content_type, body, want) in cases {
         let script = Script::new(status, content_type, body);
-        let call = opencode_api::client::Call::new("GET", "/x".to_owned(), 200, &[]);
+        let call = kaos_code_api::client::Call::new("GET", "/x".to_owned(), 200, &[]);
         let error = client(&script).reply(call).await.unwrap_err();
         assert_eq!((error.tui_message(), error.reason() != "UnsupportedContentType"), (want.to_owned(), true));
     }
     let script = Script::new(500, "text/plain", long);
-    let call = opencode_api::client::Call::new("GET", "/x".to_owned(), 200, &[]);
+    let call = kaos_code_api::client::Call::new("GET", "/x".to_owned(), 200, &[]);
     let error = client(&script).reply(call).await.unwrap_err().to_string();
     assert_eq!(error, format!("UnexpectedStatus: 500: {}…", "x".repeat(200)));
 }

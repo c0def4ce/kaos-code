@@ -427,10 +427,10 @@ const stateFamilies = {
 } satisfies Record<string, (direction: StateDiagramDirection, profile: LabelProfile) => string>
 
 export const deploymentArchitectureSource = `flowchart LR
-    Client[OpenCode client]
+    Client[KAOS Code client]
 
     subgraph CF[Cloudflare]
-      DNS[opencode.ai]
+      DNS[kaos-code.ai]
       Web[Console frontend Worker]
       Proxy[Console API proxy Worker]
       Infer[inference-next Worker]

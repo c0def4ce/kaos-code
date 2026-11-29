@@ -1,5 +1,13 @@
-import { ServerConnection, useCurrentRoute, useGlobal, useLanguage, useServers, useTabs } from "@opencode/app/desktop"
-import { showToast } from "@opencode/ui/toast"
+import {
+  addProjects,
+  ServerConnection,
+  useCurrentRoute,
+  useGlobal,
+  useLanguage,
+  useServers,
+  useTabs,
+} from "@kaos-code/app/desktop"
+import { showToast } from "@kaos-code/ui/toast"
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js"
 import type { ElectronAPI } from "../api-types"
 import type { StartupEvent } from "../startup/machine"
@@ -90,7 +98,7 @@ export function DesktopFirstLaunchOnboarding(props: {
           if (!ctx) return
 
           return Promise.all([
-            ctx.projects.add(directory),
+            addProjects(ctx, [directory]),
             ctx.data.location.provider.sync({ directory }),
             ctx.data.location.model.sync({ directory }),
           ])

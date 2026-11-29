@@ -1,5 +1,5 @@
-import type { Artifact } from "@opencode/schema/artifact"
-import type { Session } from "@opencode/schema/session"
+import type { Artifact } from "@kaos-code/schema/artifact"
+import type { Session } from "@kaos-code/schema/session"
 import type { Transform } from "./registration.js"
 
 export interface ArtifactProviderCreateInput {

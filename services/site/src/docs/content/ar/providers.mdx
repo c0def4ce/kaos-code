@@ -1,9 +1,9 @@
 ---
 title: "المزوّدون"
-description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go وChatGPT وAmazon Bedrock وGoogle Vertex وGitHub Copilot وOllama، أو أضف مزوّدًا مخصّصًا."
+description: "اربط KAOS Code بمزوّدي النماذج مثل KAOS Code Go وChatGPT وAmazon Bedrock وGoogle Vertex وGitHub Copilot وOllama، أو أضف مزوّدًا مخصّصًا."
 ---
 
-يتضمن OpenCode كتالوج مزوّدين ونماذج من [models.dev](https://models.dev). ولمعظم المزوّدين، اربط
+يتضمن KAOS Code كتالوج مزوّدين ونماذج من [models.dev](https://models.dev). ولمعظم المزوّدين، اربط
 حسابًا أولًا، ثم اختر نموذجًا.
 
 ## الإعداد
@@ -17,12 +17,12 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 ## Go
 
-[OpenCode Go](/console/go) اشتراك اختياري لنماذج برمجة اختبرها فريق OpenCode. اشترك في
-[console](https://opencode.ai/console)، وانسخ مفتاح API، ثم اربطه كـ**OpenCode Go**.
+[KAOS Code Go](/console/go) اشتراك اختياري لنماذج برمجة اختبرها فريق KAOS Code. اشترك في
+[console](https://kaos-code.ai/console)، وانسخ مفتاح API، ثم اربطه كـ**KAOS Code Go**.
 
 ```text
 /connect
-# Select OpenCode Go, then paste your API key.
+# Select KAOS Code Go, then paste your API key.
 /models
 ```
 
@@ -40,7 +40,7 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 ### حدود السياق
 
-عند تسجيل الدخول بهذه الطرق، يضبط OpenCode افتراضيًا نافذة السياق على قيمة أقل من الحد الفعلي لكل نموذج.
+عند تسجيل الدخول بهذه الطرق، يضبط KAOS Code افتراضيًا نافذة السياق على قيمة أقل من الحد الفعلي لكل نموذج.
 وتطابق هذه الحدود القيم الافتراضية في Codex، لذا تستهلك حصة خطتك بمعدّل مماثل لاستخدامها في منتجات OpenAI الأخرى.
 
 | النموذج                 | حد الإدخال |
@@ -51,9 +51,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 لإلغاء هذا الحد، عطّل الملحق الذي يفرضه في إعداداتك. تُعطّل البادئة `-` الملحق المدمج المحدّد، وتبقى كل الملحقات الأخرى
 مفعّلة.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "plugins": ["-opencode.provider.openai-context-caps"],
+  "plugins": ["-kaos-code.provider.openai-context-caps"],
 }
 ```
 
@@ -62,14 +62,14 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 أضف مزوّدًا عندما لا تكون واجهته في الكتالوج أصلًا. وهذا المثال المتوافق مع OpenAI يعرّف بيانات الاعتماد
 وحزمة التشغيل ونقطة النهاية والنموذج الأول معًا.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@kaos-code/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -92,19 +92,19 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 | `package` | حزمة تشغيل المزوّد. |
 | `canonical` | معرّف مزوّد مدمج يرث هذا المزوّد افتراضيات كتالوجه. |
 | `compatibility` | خصوصيات API المشتركة بين كل نماذج هذا المزوّد. راجع [التوافق](/models#compatibility). |
-| `settings` | أدوات ضبط OpenCode المحدّدة النوع وخيارات JSON المرسلة إلى حزمة التشغيل. |
+| `settings` | أدوات ضبط KAOS Code المحدّدة النوع وخيارات JSON المرسلة إلى حزمة التشغيل. |
 | `headers` | ترويسات HTTP نصية تُضاف إلى الطلبات. |
 | `body` | حقول JSON تُدمج في أجسام الطلبات. |
-| `models` | النماذج المراد إضافتها أو استبدال تعريفاتها. المفتاح هو معرّف النموذج في OpenCode. |
+| `models` | النماذج المراد إضافتها أو استبدال تعريفاتها. المفتاح هو معرّف النموذج في KAOS Code. |
 
 ## نقطة النهاية
 
-غيّر `settings.baseURL` لتوجيه طلبات مزوّد مدرج في الكتالوج عبر وسيط أو نقطة نهاية متوافقة. ويظل OpenCode يستخدم
+غيّر `settings.baseURL` لتوجيه طلبات مزوّد مدرج في الكتالوج عبر وسيط أو نقطة نهاية متوافقة. ويظل KAOS Code يستخدم
 حزمة المزوّد ونماذجه واتصاله الحالي.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -121,9 +121,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 استخدم `headers` لترويسات HTTP إضافية و`body` لحقول JSON التي ينبغي دمجها في كل جسم طلب.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -131,7 +131,7 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
       },
       "body": {
         "metadata": {
-          "application": "opencode",
+          "application": "kaos-code",
         },
       },
     },
@@ -141,9 +141,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 يمكنك أيضًا ضبط الحقلين لنموذج أو صيغة بعينها إذا أردت تعديل جزء فقط من الطلبات المرسلة إلى المزوّد.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -170,9 +170,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 الاستجابة، وليس له قيمة افتراضية. تسري هذه الإعدادات على المزوّد ككل، لا على نموذج أو صيغة بعينها.
 عند استخدام WebSocket، يحدّد `chunkTimeout` أقصى مدة بين إطارين بدلًا من ذلك، وقيمته الافتراضية ثلاثون دقيقة.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -184,7 +184,7 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 }
 ```
 
-ينتهي الطلب بخطأ في النقل إذا تجاوز أيًا من المهلتين. ويعيد OpenCode محاولة الطلب الذي انتهت مهلته
+ينتهي الطلب بخطأ في النقل إذا تجاوز أيًا من المهلتين. ويعيد KAOS Code محاولة الطلب الذي انتهت مهلته
 حتى ثلاث مرات.
 
 ## ترميز الطلب
@@ -194,9 +194,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 المزوّدين والبوابات يرفضون الطلبات المضغوطة. يستخدم مزوّد OpenAI الخيار `"zstd"` افتراضيًا عند تسجيل الدخول عبر ChatGPT من دون ضبط
 `baseURL` مخصّص. وعند استخدام مفاتيح API، يرسل JSON غير مضغوط. ولا تتأثر رسائل WebSocket.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -210,12 +210,12 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 يحدّد حقل `package` بيئة التشغيل التي تتواصل مع المزوّد. استخدم بيئة التشغيل المتوافقة مع واجهات API التي
 تطبّق صيغة طلبات OpenAI.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@kaos-code/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -229,38 +229,38 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 ومن خيارات الحزم الأصلية:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@kaos-code/ai/providers/openai`
+- `@kaos-code/ai/providers/openai/chat`
+- `@kaos-code/ai/providers/openai/responses`
+- `@kaos-code/ai/providers/openai-compatible`
+- `@kaos-code/ai/providers/openai-compatible/responses`
+- `@kaos-code/ai/providers/anthropic`
+- `@kaos-code/ai/providers/anthropic-compatible`
+- `@kaos-code/ai/providers/google`
+- `@kaos-code/ai/providers/google-vertex`
+- `@kaos-code/ai/providers/google-vertex/gemini`
+- `@kaos-code/ai/providers/google-vertex/chat`
+- `@kaos-code/ai/providers/google-vertex/responses`
+- `@kaos-code/ai/providers/google-vertex/messages`
+- `@kaos-code/ai/providers/azure`
+- `@kaos-code/ai/providers/azure/chat`
+- `@kaos-code/ai/providers/azure/responses`
+- `@kaos-code/ai/providers/amazon-bedrock`
+- `@kaos-code/ai/providers/amazon-bedrock/mantle`
+- `@kaos-code/ai/providers/amazon-bedrock/mantle/chat`
+- `@kaos-code/ai/providers/amazon-bedrock/mantle/messages`
+- `@kaos-code/ai/providers/amazon-bedrock/mantle/responses`
+- `@kaos-code/ai/providers/openrouter`
+- `@kaos-code/ai/providers/xai`
 
-ويمكنك أيضًا استخدام حزمة npm مثل `@acme/opencode-provider` أو عنوان `file://` مطلق لحزمة محلية.
+ويمكنك أيضًا استخدام حزمة npm مثل `@acme/kaos-code-provider` أو عنوان `file://` مطلق لحزمة محلية.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@acme/opencode-provider",
+      "package": "@acme/kaos-code-provider",
       "models": { "acme-coder": {} },
     },
   },
@@ -269,12 +269,12 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 
 ## النماذج
 
-أضف النماذج أو تجاوزها في خريطة `models` الخاصة بالمزوّد. ومفتاح الخريطة هو معرّف النموذج الذي يستخدمه OpenCode؛ ويغيّر `modelID`
+أضف النماذج أو تجاوزها في خريطة `models` الخاصة بالمزوّد. ومفتاح الخريطة هو معرّف النموذج الذي يستخدمه KAOS Code؛ ويغيّر `modelID`
 المعرّف المُرسل إلى المزوّد.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -296,8 +296,8 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 | `family` | عائلة النموذج المستخدمة لتجميع النماذج المرتبطة. |
 | `type` | نوع مخرجات النموذج: `chat` أو `decision` أو `image` أو `video` أو `realtime` أو `embedding` أو `transcription`. القيمة الافتراضية `chat`، ولا تُتاح للجلسات إلا نماذج المحادثة. وتُتاح نماذج الوقت الفعلي التي تردّ بالكلام للمحادثات الصوتية، ما لم تُضبط على `disabled: true`. |
 | `releaseDate` | تاريخ الإصدار بصيغة `YYYY-MM-DD` أو `YYYY-MM`. |
-| `package` | يحدّد حزمة تشغيل بديلة لهذا النموذج. لنموذج التفريغ الصوتي، حدّد بروتوكول التفريغ، مثل `@opencode/ai/protocols/openai-transcription`. ولا يُضبط هذا الحقل لنموذج الوقت الفعلي، إذ تبدأ الجلسات الصوتية عبر واجهة API الخاصة به. |
-| `settings` | أدوات ضبط OpenCode على مستوى النموذج وإعدادات JSON الخاصة بالحزمة. |
+| `package` | يحدّد حزمة تشغيل بديلة لهذا النموذج. لنموذج التفريغ الصوتي، حدّد بروتوكول التفريغ، مثل `@kaos-code/ai/protocols/openai-transcription`. ولا يُضبط هذا الحقل لنموذج الوقت الفعلي، إذ تبدأ الجلسات الصوتية عبر واجهة API الخاصة به. |
+| `settings` | أدوات ضبط KAOS Code على مستوى النموذج وإعدادات JSON الخاصة بالحزمة. |
 | `headers` | ترويسات طلب نصية إضافية. |
 | `body` | حقول جسم طلب JSON إضافية. |
 | `capabilities` | دعم الأدوات وأنواع وسائط الإدخال والإخراج المقبولة ودعم درجة الحرارة وأدوات ضبط الاستدلال. |
@@ -315,9 +315,9 @@ description: "اربط OpenCode بمزوّدي النماذج مثل OpenCode Go
 مرة واحدة، ثم اربط مفتاح API أو استخدم جلسة Microsoft Entra ID من Azure CLI كما هو موضّح في
 [حسابات المزوّدين](/cli/providers).
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -356,14 +356,14 @@ az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-وبدل الإعداد، يوفّر `AZURE_RESOURCE_NAME` اسم المورد إلى خادم OpenCode. ويعمل المتغيّر القديم
+وبدل الإعداد، يوفّر `AZURE_RESOURCE_NAME` اسم المورد إلى خادم KAOS Code. ويعمل المتغيّر القديم
 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` أيضًا.
 
 ### عمليات النشر
 
-لا يقدّم Azure نموذجًا إلا عبر عملية نشر، فيسرد OpenCode عمليات نشر موردك ويعرضها
+لا يقدّم Azure نموذجًا إلا عبر عملية نشر، فيسرد KAOS Code عمليات نشر موردك ويعرضها
 بدل كتالوج Azure كاملًا. وتُحمَّل القائمة في الخلفية بعد بدء التشغيل وبعد الربط وبعد
-تبديل الحسابات. ولاكتشاف عملية نشر أضيفت لاحقًا، أعد تشغيل OpenCode أو أعد الربط.
+تبديل الحسابات. ولاكتشاف عملية نشر أضيفت لاحقًا، أعد تشغيل KAOS Code أو أعد الربط.
 
 - إلى أن تُحمَّل القائمة لاتصال ما، أو إذا فشلت، يبقى الكتالوج كاملًا متاحًا.
 - وإعادة التحميل الفاشلة للاتصال نفسه تحفظ آخر جرد كامل له.
@@ -374,21 +374,21 @@ az account set --subscription NAME_OR_ID
 `azure/gpt-production`. وعملية النشر المسماة باسم نموذجها، مثل `gpt-6-luna`، تحتفظ بمعرّف الكتالوج. وتبقى هذه المعرّفات
 ثابتة عند إضافة عمليات نشر أخرى أو إزالتها.
 
-ويطابق OpenCode عملية النشر بالكتالوج عبر النموذج الذي تنشره، أو عبر اسمها عندما يكتب Azure اسم النموذج
+ويطابق KAOS Code عملية النشر بالكتالوج عبر النموذج الذي تنشره، أو عبر اسمها عندما يكتب Azure اسم النموذج
 بشكل مختلف، كما في `gpt-4` لـGPT-4 Turbo. وعملية نشر مسماة باسم نموذج آخر، مثل `gpt-6.1-sol` التي تنشر
 `gpt-6-luna`، تعرض اسم ذلك النموذج وحدوده وتكاليفه.
 
-ومع Azure CLI، يسرد OpenCode عمليات النشر عبر واجهة إدارة Azure، التي تحتاج وصول قراءة إلى
-المورد. إذا تعذّر ذلك، أو عند استخدام مفتاح API، يلجأ OpenCode إلى قائمة عمليات النشر القديمة للمورد.
+ومع Azure CLI، يسرد KAOS Code عمليات النشر عبر واجهة إدارة Azure، التي تحتاج وصول قراءة إلى
+المورد. إذا تعذّر ذلك، أو عند استخدام مفتاح API، يلجأ KAOS Code إلى قائمة عمليات النشر القديمة للمورد.
 ويقرأ جميع صفحاتها قبل إتاحة القائمة. وعند ضبط `settings.baseURL` مخصّص، يبقى الكتالوج متاحًا.
 
 اضبط عملية نشر صراحةً عندما لا يكون نموذجها في الكتالوج، مثل نموذج مضبوط بدقة، أو لتطابق معرّف نموذج
-بعملية نشر بنفسك. ويسجّل OpenCode تحذيرًا يسمّي عمليات النشر تلك. والنماذج المضبوطة صراحةً تبقى
+بعملية نشر بنفسك. ويسجّل KAOS Code تحذيرًا يسمّي عمليات النشر تلك. والنماذج المضبوطة صراحةً تبقى
 دائمًا.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -415,7 +415,7 @@ az login --tenant TENANT_ID
 ## Bedrock
 
 يستخدم Amazon Bedrock سلسلة بيانات الاعتماد الافتراضية في AWS. وملف تعريف AWS مسمّى أبسط إعداد دائم؛ كما
-يتعرّف OpenCode على بيئات مفاتيح الوصول والهوية عبر الويب وبيانات اعتماد الحاويات.
+يتعرّف KAOS Code على بيئات مفاتيح الوصول والهوية عبر الويب وبيانات اعتماد الحاويات.
 
 ```bash
 aws configure sso --profile work
@@ -425,9 +425,9 @@ aws sso login --profile work
 اختر ملف التعريف والمنطقة في إعدادات المزوّد. لتفعيله، اضبط `profile` أو `AWS_PROFILE` أو `AWS_ACCESS_KEY_ID`، أو وفّر ملف
 رمز الهوية عبر الويب أو عنوان URI لبيانات اعتماد الحاوية. تحديد المنطقة وحدها لا يفعّل المزوّد.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -439,12 +439,12 @@ aws sso login --profile work
 }
 ```
 
-وبدون منطقة صريحة، يستخدم OpenCode `AWS_REGION`، ثم `AWS_DEFAULT_REGION`، ثم `us-east-1`. ولنقطة نهاية
+وبدون منطقة صريحة، يستخدم KAOS Code `AWS_REGION`، ثم `AWS_DEFAULT_REGION`، ثم `us-east-1`. ولنقطة نهاية
 خاصة أو VPC، اضبط `baseURL` مع الإبقاء على ملف التعريف والمنطقة نفسيهما.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -457,7 +457,7 @@ aws sso login --profile work
 }
 ```
 
-تستخدم مفاتيح API الخاصة بـ Bedrock المتغيّر `AWS_BEARER_TOKEN_BEDROCK`. وتُستخدم متغيّرات AWS الأخرى مع SigV4، ولا يحفظها OpenCode
+تستخدم مفاتيح API الخاصة بـ Bedrock المتغيّر `AWS_BEARER_TOKEN_BEDROCK`. وتُستخدم متغيّرات AWS الأخرى مع SigV4، ولا يحفظها KAOS Code
 على هيئة حسابات مرتبطة بمفتاح API.
 
 ## Vertex
@@ -469,9 +469,9 @@ aws sso login --profile work
 gcloud auth application-default login
 ```
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -483,12 +483,12 @@ gcloud auth application-default login
 }
 ```
 
-يمكن لـ OpenCode أيضًا تحديد المشروع من `GOOGLE_VERTEX_PROJECT` أو `GOOGLE_CLOUD_PROJECT` أو `GCP_PROJECT` أو
+يمكن لـ KAOS Code أيضًا تحديد المشروع من `GOOGLE_VERTEX_PROJECT` أو `GOOGLE_CLOUD_PROJECT` أو `GCP_PROJECT` أو
 `GCLOUD_PROJECT`، بهذا الترتيب. ويحدّد موقعه من `GOOGLE_VERTEX_LOCATION` أو `GOOGLE_CLOUD_LOCATION` أو
 `VERTEX_LOCATION`، أو يستخدم `us-central1` افتراضيًا.
 
 ```bash
-GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
+GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 kaos-code --standalone
 ```
 
 وتعمل حسابات الخدمة عبر مسار ADC نفسه. وجّه `GOOGLE_APPLICATION_CREDENTIALS` إلى ملف JSON لحساب
@@ -497,7 +497,7 @@ GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --s
 ```bash
 GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
 GOOGLE_CLOUD_PROJECT=my-project \
-opencode --standalone
+kaos-code --standalone
 ```
 
 استخدم معرّف المزوّد الواحد `google-vertex` لنماذج كتالوج Vertex من Gemini وAnthropic والمتوافقة مع OpenAI. أما معرّف المزوّد القديم
@@ -514,7 +514,7 @@ GitHub Enterprise، وأكمل خطوات المصادقة، ثم افتح `/mod
 /models
 ```
 
-ولـGitHub Enterprise، أدخل عنوان URL للنشر أو النطاق عند الطلب. ويستخدم OpenCode نقطة نهاية Copilot API التي يعيدها
+ولـGitHub Enterprise، أدخل عنوان URL للنشر أو النطاق عند الطلب. ويستخدم KAOS Code نقطة نهاية Copilot API التي يعيدها
 GitHub عند توفرها؛ وإلا استنتج نقطة النهاية من نطاق المؤسسة.
 
 ```text
@@ -522,12 +522,12 @@ company.ghe.com
 ```
 
 يجب أن يكون للحساب المرتبط حق الوصول إلى Copilot Chat. وإذا أشار GitHub إلى أن الحساب لا يملك هذا الحق، فسجّل في Copilot Free أو اطلب من
-المؤسسة تخصيص مقعد Copilot، ثم أعد الربط. ويجلب OpenCode قائمة نماذج الحساب الحالية بعد تسجيل الدخول
+المؤسسة تخصيص مقعد Copilot، ثم أعد الربط. ويجلب KAOS Code قائمة نماذج الحساب الحالية بعد تسجيل الدخول
 وكلما تغيّر حساب Copilot النشط.
 
 ## Ollama
 
-شغّل Ollama واسحب نموذجًا. فيستكشف OpenCode `http://127.0.0.1:11434`، ويكتشف نماذج الإكمال، ويضيفها إلى
+شغّل Ollama واسحب نموذجًا. فيستكشف KAOS Code `http://127.0.0.1:11434`، ويكتشف نماذج الإكمال، ويضيفها إلى
 `/models` دون ربط حساب.
 
 ```bash
@@ -535,13 +535,13 @@ ollama serve
 ollama pull qwen3:8b
 ```
 
-وجّه OpenCode إلى خادم Ollama بعيد أو عبر وسيط بـ`settings.baseURL`. وأدرج `/v1`؛ فيستنتج OpenCode مساري الاكتشاف
+وجّه KAOS Code إلى خادم Ollama بعيد أو عبر وسيط بـ`settings.baseURL`. وأدرج `/v1`؛ فيستنتج KAOS Code مساري الاكتشاف
 `/api/tags` و`/api/show` الأصليين منه. و`apiKey` اختياري ويُرسل كرمز bearer إلى طلبات الاكتشاف
 والنماذج.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -553,17 +553,17 @@ ollama pull qwen3:8b
 }
 ```
 
-يحدّث OpenCode قائمة النماذج المكتشفة دوريًا ويحتفظ بآخر قائمة جلبها بنجاح عند حدوث انقطاع مؤقت. ولا تظهر النماذج المخصّصة
-للتضمين وحدها لأن OpenCode لا يضيف إلا النماذج التي تتضمن بياناتها الوصفية في Ollama قدرة `completion`.
+يحدّث KAOS Code قائمة النماذج المكتشفة دوريًا ويحتفظ بآخر قائمة جلبها بنجاح عند حدوث انقطاع مؤقت. ولا تظهر النماذج المخصّصة
+للتضمين وحدها لأن KAOS Code لا يضيف إلا النماذج التي تتضمن بياناتها الوصفية في Ollama قدرة `completion`.
 
 ## بيئات التشغيل
 
 ولـLM Studio وvLLM أيضًا اكتشاف محلي مدمج. ونقطتا نهايتهما الافتراضيتان
 `http://127.0.0.1:1234/v1` و`http://127.0.0.1:8000/v1`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -581,12 +581,12 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 
 ## البوابات
 
-يستخدم OpenRouter بيئة التشغيل والكتالوج الخاصَّين به. وفّر `OPENROUTER_API_KEY` لخادم OpenCode أو اربط
+يستخدم OpenRouter بيئة التشغيل والكتالوج الخاصَّين به. وفّر `OPENROUTER_API_KEY` لخادم KAOS Code أو اربط
 حساب OpenRouter، ثم أشِر إلى النماذج بمعرّف نموذج OpenRouter الكامل بعد بادئة المزوّد.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -594,9 +594,9 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 أبقِ حزمة OpenRouter الأصلية عند تجاوز نقطة نهايته أو التوجيه عبر بوابة متوافقة مع OpenRouter.
 فهذا يحفظ سلوك طلبات OpenRouter واستدلاله.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -613,14 +613,14 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 ولبوابة تعرض واجهة متوافقة مع OpenAI لكن لها جرد نماذج خاص بها، عرّف مزوّدًا مخصّصًا بدلًا من ذلك.
 فيصبح مفتاح الإعداد بادئة المزوّد، ويصبح كل مفتاح في `models` معرّف نموذج قابلًا للاختيار.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@kaos-code/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },
@@ -641,9 +641,9 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 | --- | --- |
 | `No model is available for session ...` | لا يوجد نموذج مفعّل قابل للاختيار حاليًا. أكمل إعداد المزوّد الخاص، ثم اختر نموذجًا في `/models`. |
 | `Model unavailable: provider/model` | المزوّد غير نشط، أو معرّف النموذج غائب أو معطّل، أو لم يعد الاكتشاف الديناميكي يعيده. وللأسماء المستعارة المخصّصة، تحقق من مفتاح خريطة `models` لا من `modelID`. |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | بقي عنصر نائب `${NAME}` في `baseURL`. فاضبط ذلك المتغيّر على خادم OpenCode أو استبدل القالب بنقطة نهاية كاملة. |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | بقي عنصر نائب `${NAME}` في `baseURL`. فاضبط ذلك المتغيّر على خادم KAOS Code أو استبدل القالب بنقطة نهاية كاملة. |
 | `Azure resource name is missing` | اضبط `providers.azure.settings.resourceName` أو `AZURE_RESOURCE_NAME` أو `settings.baseURL` كاملًا. |
-| لا يظهر Vertex | حدّد مشروعًا يستطيع OpenCode التعرّف عليه في إعدادات المزوّد أو عبر أحد متغيّرات المشروع المدعومة. لا تكفي ADC وحدها لتفعيل المزوّد. |
+| لا يظهر Vertex | حدّد مشروعًا يستطيع KAOS Code التعرّف عليه في إعدادات المزوّد أو عبر أحد متغيّرات المشروع المدعومة. لا تكفي ADC وحدها لتفعيل المزوّد. |
 | لا يظهر Bedrock | وفّر ملف تعريف أو مصدرًا آخر تدعمه سلسلة بيانات اعتماد AWS. لا يحدّد `AWS_REGION` إلا المنطقة. |
 | لا تظهر نماذج لـ Ollama | تأكّد من أن الخادم يتيح `/api/tags` و`/api/show` على المسار المستنتج من `baseURL`، وأن `/api/show` يُبلّغ عن دعم `completion`. |
 | لا تظهر نماذج لـ Copilot | تأكّد من أن حساب OAuth النشط يملك حق الوصول إلى Copilot Chat. عند فشل مزامنة النماذج، تظهر الرسالة `failed to sync GitHub Copilot models` في السجل. |
@@ -657,9 +657,9 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 استخدام بادئة الطلب غير المتغيّرة وترسل المحتوى المضاف منذ الاستجابة السابقة فقط، مما يقلّل الرفع في الجلسات
 الطويلة.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="kaos-code.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://kaos-code.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },
@@ -676,5 +676,5 @@ OpenAI، فاتّبع خطوات [المزوّد المخصّص](#custom) وحد
 - ويستخدم ضغط سياق مزوّد OpenAI الاتصال نفسه.
 - لا يستطيع xAI متابعة الجلسة إلا انطلاقًا من الاستجابات المخزّنة. ومع الإعداد الافتراضي `store: false`، تُرسل كل خطوة كاملة عبر
   الاتصال المعاد استخدامه.
-- إذا أُغلق المقبس، يعيد OpenCode فتح الاتصال في الخطوة التالية. وإن تعذّر فتحه، تتواصل الجلسة عبر HTTP.
+- إذا أُغلق المقبس، يعيد KAOS Code فتح الاتصال في الخطوة التالية. وإن تعذّر فتحه، تتواصل الجلسة عبر HTTP.
 - وتبقى ملحقات المزوّدين التي لها خطافات `http.request` أو `http.response` على HTTP ليبقى كل طلب قابلًا للمراقبة.

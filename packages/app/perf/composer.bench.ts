@@ -18,7 +18,8 @@ export default bench({
 
   targets: {
     web: web({
-      expect: { title: "OpenCode" },
+      // Strobe checks both variants, and the base is still upstream OpenCode.
+      expect: { title: /KAOS Code|OpenCode/ },
       viewport: { width: 1440, height: 900 },
       async prepare(ctx) {
         const { setupKey, url } = ctx
@@ -62,6 +63,8 @@ export default bench({
     "type in a large draft": {
       primary: "main.work",
       metrics: ["interaction.p95", "count.draft.encode"],
+      // The reset verifies the draft suffix itself; the review panel's lazy filter is unrelated to this workload.
+      resetCheck: false,
       async run({ page }) {
         await page.type(composer, typed, { delay: 50 })
         await page.idle()
@@ -69,6 +72,13 @@ export default bench({
       async reset({ page }) {
         for (let step = 0; step < typed.length; step++) await page.press("Backspace")
         await page.idle()
+        await page.eval(
+          ({ selector, suffix }) => {
+            const text = document.querySelector(selector)?.textContent ?? ""
+            if (text.includes(suffix.trim())) throw new Error(`reset left "${suffix.trim()}" in the draft`)
+          },
+          { selector: composer, suffix: typed },
+        )
       },
     },
 

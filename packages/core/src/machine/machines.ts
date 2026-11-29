@@ -1,6 +1,6 @@
 export * as Machines from "./machines.js"
 
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
 import { createHash, randomBytes } from "node:crypto"
 import { eq } from "drizzle-orm"
 import { Clock, Context, Effect, Layer, Schema } from "effect"
@@ -139,7 +139,7 @@ export interface Interface {
   readonly unforward: (id: string) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Machines") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Machines") {}
 
 const SECRET_BYTES = 32
 const KEY_BYTES = 32

@@ -2,15 +2,15 @@
 
 use std::cell::RefCell;
 
-use opencode_api::generated::{ModelInfo, SessionMessageCompaction, SessionMessageInfo};
-use opencode_plugin::abi::v2::{Node, Place, Surface};
-use opencode_plugin::abi::{self, Changed, Placement, Span};
-use opencode_plugin::slot;
+use kaos_code_api::generated::{ModelInfo, SessionMessageCompaction, SessionMessageInfo};
+use kaos_code_plugin::abi::v2::{Node, Place, Surface};
+use kaos_code_plugin::abi::{self, Changed, Placement, Span};
+use kaos_code_plugin::slot;
 
 use super::{hidden, kept};
 
 pub fn plugin() -> abi::Plugin {
-    abi::Plugin { id: "opencode.sidebar.context", setup }
+    abi::Plugin { id: "kaos-code.sidebar.context", setup }
 }
 
 const ROOT: &str = "context";

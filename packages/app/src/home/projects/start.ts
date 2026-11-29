@@ -8,8 +8,8 @@ import { useLayout } from "@/shell/state/layout"
 import { tabKey, useTabs } from "@/shell/tabs/tabs"
 import { tabProjectDirectory } from "@/shell/tabs/project-sessions"
 import { pathKey } from "@/workspaces/path-key"
-import { useDirectoryPicker } from "@/workspaces/selection/picker"
 import { createProjectActions } from "./actions"
+import { useAddProjects } from "./add"
 
 type StartTarget =
   | { type: "loading"; connection?: ServerConnection.Any; project?: undefined }
@@ -29,7 +29,7 @@ export function useProjectStart() {
 
   const tabs = useTabs()
 
-  const picker = useDirectoryPicker()
+  const add = useAddProjects()
 
   const actions = createProjectActions()
 
@@ -97,14 +97,9 @@ export function useProjectStart() {
       return true
     }
 
-    picker({
+    add({
       server: conn,
       title: language.t("session.new.project.add"),
-      onSelect(result) {
-        const directory = Array.isArray(result) ? result[0] : result
-
-        if (directory) void global.serverCtx(server)?.projects.add(directory)
-      },
     })
 
     return false

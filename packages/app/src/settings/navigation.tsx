@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Tabs } from "@opencode/ui/tabs"
+import { Button } from "@kaos-code/ui/button"
+import { Icon } from "@kaos-code/ui/icon"
+import { Menu } from "@kaos-code/ui/menu"
+import { Tabs } from "@kaos-code/ui/tabs"
 import {
   createEffect,
   ErrorBoundary,

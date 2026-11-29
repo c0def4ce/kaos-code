@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@opencode/client/promise"
+import type { SessionMessageInfo } from "@kaos-code/client/promise"
 import { expect, test, type Page } from "@playwright/test"
 import { REMOTE_SERVER, seed, sessionHref } from "../utils/app"
 import { fixture, mockStressTimeline } from "../utils/session-fixture"
@@ -149,7 +149,7 @@ for (const direction of ["ltr", "rtl"] as const) {
     await expect(menu.getByRole("button", { name: "Plugins", exact: true })).toBeVisible()
     await expect(menu).not.toContainText(fixture.project.name)
     await expect(menu.getByText("No changes", { exact: true })).toHaveCount(0)
-    await expect(details.locator('use[href="#opencode-v2-icon-window-analytics"]')).toHaveCount(1)
+    await expect(details.locator('use[href="#kaos-code-v2-icon-window-analytics"]')).toHaveCount(1)
 
     await page.keyboard.press("Escape")
     await expect(menu).toBeHidden()
@@ -329,8 +329,8 @@ async function commandListBuilds(page: Page) {
 }
 
 test.describe("location", () => {
-  const root = "C:/OpenCode/Location"
-  const worktree = "C:/OpenCode/Worktrees/location/quiet-falcon"
+  const root = "C:/KAOS Code/Location"
+  const worktree = "C:/KAOS Code/Worktrees/location/quiet-falcon"
   const trigger = (page: Page) => page.locator('[data-slot="session-location-trigger"]')
 
   const workspace = {
@@ -504,7 +504,7 @@ test.describe("location", () => {
     await expect(trigger(page).locator('[data-slot="session-location-project"]')).toHaveText("Location")
     await expect(trigger(page).locator('[data-slot="session-location-worktree"]')).toHaveText("quiet-falcon")
     await expect(trigger(page)).not.toContainText("/")
-    await expect(trigger(page).locator('svg:has(use[href="#opencode-v2-icon-outline-worktree"])')).toBeVisible()
+    await expect(trigger(page).locator('svg:has(use[href="#kaos-code-v2-icon-outline-worktree"])')).toBeVisible()
     await trigger(page).click()
     const card = page.locator('[data-slot="session-location-card"]')
     const path = card.getByRole("menuitem", { name: worktree, exact: true })
@@ -522,6 +522,26 @@ test.describe("location", () => {
     await actions.getByRole("menuitem", { name: "Copy path", exact: true }).click()
     await expect(card).toBeHidden()
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(worktree)
+  })
+
+  test("renames the project from the location card", async ({ page }) => {
+    const opened = await openSession(page, workspace)
+    const trigger = page.locator('[data-slot="session-location-trigger"]')
+    await trigger.click()
+    const card = page.locator('[data-slot="session-location-card"]')
+    await card.getByRole("menuitem", { name: "Rename", exact: true }).click()
+    const dialog = page.getByRole("dialog", { name: "Rename project", exact: true })
+    const input = dialog.getByRole("textbox", { name: "Project name", exact: true })
+    await expect(input).toBeFocused()
+    await input.fill("Renamed Location")
+    const renamed = page.waitForRequest(
+      (request) =>
+        request.method() === "PATCH" && new URL(request.url()).pathname === `/api/project/${opened.projectID}`,
+    )
+    await input.press("Enter")
+    expect((await renamed).postDataJSON()).toEqual({ name: "Renamed Location" })
+    await expect(dialog).toBeHidden()
+    await expect(trigger.locator('[data-slot="session-location-project"]')).toHaveText("Renamed Location")
   })
 
   test("names another server only in the card, not the breadcrumb", async ({ page }) => {
@@ -604,7 +624,7 @@ test.describe("location", () => {
         seed: {
           storage: {
             ...reviewTabs(worktree, "ses_location"),
-            "opencode.global.dat:plugin.file.app": { app: app.id },
+            "kaos-code.global.dat:plugin.file.app": { app: app.id },
           },
         },
       })
@@ -646,7 +666,7 @@ test.describe("location", () => {
     const mock = await mockWorkspace(page, {
       ...workspace,
       seed: {
-        storage: { ...reviewTabs(worktree, "ses_location"), "opencode.global.dat:plugin.file.app": { app: "vscode" } },
+        storage: { ...reviewTabs(worktree, "ses_location"), "kaos-code.global.dat:plugin.file.app": { app: "vscode" } },
       },
     })
 
@@ -833,7 +853,7 @@ test.describe("revert", () => {
       id: "msg_first_reply",
       type: "assistant",
       agent: "build",
-      model: { id: "test", providerID: "opencode" },
+      model: { id: "test", providerID: "kaos-code" },
       content: [{ type: "text", text: "First reply" }],
       time: { created: 2, completed: 3 },
     },

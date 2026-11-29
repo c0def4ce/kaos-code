@@ -1,5 +1,7 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, untrack } from "solid-js"
+import { getFilename } from "@kaos-code/util/path"
 import { useServer } from "@/runtime/server/current"
+import type { ServerCtx } from "@/runtime/server/runtime"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { LocalProject } from "@/shell/state/layout"
 import { ServerConnection } from "@/runtime/server/registry"
@@ -16,9 +18,24 @@ import {
   type ProjectTarget,
 } from "./project-machine"
 
-export function createEditProjectModel(props: { project: LocalProject; server: ServerConnection.Any }) {
+export function saveProjectName(ctx: ServerCtx, project: LocalProject, name: string) {
+  const value = name.trim() === getFilename(project.worktree) ? "" : name.trim()
+
+  if (project.id && project.id !== "global")
+    return ctx.sdk.api.project.update({ projectID: project.id, name: value }).then((updated) => {
+      ctx.sync.project.update(updated)
+    })
+
+  return Promise.resolve(ctx.sync.project.meta(project.worktree, { name: value }))
+}
+
+export function createEditProjectModel(props: {
+  project: LocalProject
+  server: ServerConnection.Any
+  ctx?: ServerCtx
+}) {
   const language = useLanguage()
-  const serverCtx = useServer().ctx
+  const serverCtx = props.ctx ?? useServer().ctx
 
   const snapshot = () => ({
     id: props.project.id,

@@ -9,13 +9,18 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::Duration;
 
-use opencode_local::{jsonl, pins};
+use kaos_code_local::{jsonl, pins};
 use serde_json::{Value, json};
 use support::available;
 
 use crate::support;
 
 const WRITES: usize = 20;
+
+/// The path TypeScript resolves under `/w`, which is drive-qualified on Windows.
+fn frecency_path(name: &str) -> String {
+    kaos_code_util::path::Flavor::NATIVE.resolve(&["/w", name])
+}
 
 /// A running oracle and its output.
 struct Oracle(Child, BufReader<ChildStdout>);
@@ -100,7 +105,7 @@ fn session_json_under_contention() {
     if !available() {
         return;
     }
-    let state = opencode_util::temp::tempdir().unwrap();
+    let state = kaos_code_util::temp::tempdir().unwrap();
     let dir = state.path().to_owned();
     let stop = Arc::new(AtomicBool::new(false));
     let reader = watch(pins::file(&dir), stop.clone(), |text| {
@@ -154,7 +159,7 @@ fn prompt_history_under_contention() {
     if !available() {
         return;
     }
-    let state = opencode_util::temp::tempdir().unwrap();
+    let state = kaos_code_util::temp::tempdir().unwrap();
     let dir = state.path().to_owned();
     let file = dir.join("prompt-history.jsonl");
 
@@ -190,11 +195,14 @@ fn frecency_at_the_limit_under_contention() {
     if !available() {
         return;
     }
-    let state = opencode_util::temp::tempdir().unwrap();
+    let state = kaos_code_util::temp::tempdir().unwrap();
     let dir = state.path().to_owned();
     let file = dir.join("frecency.jsonl");
     let full: String = (0..jsonl::MAX_FRECENCY_ENTRIES)
-        .map(|n| format!("{{\"path\":\"/w/old-{n}\",\"frequency\":1,\"lastOpen\":{n}}}\n"))
+        .map(|n| {
+            let path = frecency_path(&format!("old-{n}"));
+            format!("{{\"path\":{},\"frequency\":1,\"lastOpen\":{n}}}\n", json!(path))
+        })
         .collect();
     std::fs::write(&file, full).unwrap();
     let mut frecency = jsonl::Frecency::load(&dir, Path::new("/w"));
@@ -203,23 +211,24 @@ fn frecency_at_the_limit_under_contention() {
     let mut ts = typescript(&["frecency", dir.to_str().unwrap(), "ts", &WRITES.to_string()]);
     ts.go();
     for i in 0..WRITES {
-        frecency.update(&format!("rs-{i}"), opencode_util::time::now_ms());
+        frecency.update(&format!("rs-{i}"), kaos_code_util::time::now_ms());
         thread::sleep(Duration::from_millis(1));
     }
     ts.finish();
     // Rust reopens one of TypeScript's files: it counts from TypeScript's line.
-    frecency.update("ts-0", opencode_util::time::now_ms());
+    frecency.update("ts-0", kaos_code_util::time::now_ms());
     stop.store(true, Ordering::SeqCst);
     let reads = reader.join().unwrap();
 
     let typescript_read = read(&dir)["frecency"].clone();
     for side in ["ts", "rs"] {
         for i in 0..WRITES {
-            let path = format!("/w/{side}-{i}");
+            let path = frecency_path(&format!("{side}-{i}"));
             assert!(typescript_read.get(&path).is_some(), "{path} was lost");
         }
     }
-    assert_eq!(typescript_read["/w/ts-0"], 2);
+    let ts0 = frecency_path("ts-0");
+    assert_eq!(typescript_read[ts0.as_str()], 2);
     let lines = std::fs::read_to_string(&file).unwrap().lines().count();
     let loaded = jsonl::Frecency::load(&dir, Path::new("/w"));
     assert_eq!(loaded.data().len(), jsonl::MAX_FRECENCY_ENTRIES);
@@ -237,7 +246,7 @@ fn prompt_stash_under_contention() {
     if !available() {
         return;
     }
-    let state = opencode_util::temp::tempdir().unwrap();
+    let state = kaos_code_util::temp::tempdir().unwrap();
     let dir = state.path().to_owned();
     let stop = Arc::new(AtomicBool::new(false));
     let reader = watch(dir.join("prompt-stash.jsonl"), stop.clone(), whole_lines);
@@ -246,7 +255,7 @@ fn prompt_stash_under_contention() {
     ts.go();
     for i in 0..WRITES {
         let prompt = json!({ "text": format!("rs-{i}"), "pasted": [] });
-        stash.push(prompt, opencode_util::time::now_ms());
+        stash.push(prompt, kaos_code_util::time::now_ms());
         thread::sleep(Duration::from_millis(1));
     }
     ts.finish();

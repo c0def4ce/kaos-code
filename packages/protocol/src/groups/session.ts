@@ -1,15 +1,15 @@
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Session } from "@opencode/schema/session"
-import { SessionStats } from "@opencode/schema/session-stats"
-import { TokenUsage } from "@opencode/schema/token-usage"
-import { Money } from "@opencode/schema/money"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Project } from "@opencode/schema/project"
-import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@opencode/schema/schema"
-import { Event } from "@opencode/schema/event"
-import { SessionLegacy } from "@opencode/schema/session-legacy"
+import { SessionMessage } from "@kaos-code/schema/session-message"
+import { SessionInbox } from "@kaos-code/schema/session-inbox"
+import { PromptInput } from "@kaos-code/schema/prompt-input"
+import { Session } from "@kaos-code/schema/session"
+import { SessionStats } from "@kaos-code/schema/session-stats"
+import { TokenUsage } from "@kaos-code/schema/token-usage"
+import { Money } from "@kaos-code/schema/money"
+import { InstructionEntry } from "@kaos-code/schema/instruction-entry"
+import { Project } from "@kaos-code/schema/project"
+import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@kaos-code/schema/schema"
+import { Event } from "@kaos-code/schema/event"
+import { SessionLegacy } from "@kaos-code/schema/session-legacy"
 import { Context, Schema, SchemaGetter, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
@@ -30,15 +30,15 @@ import {
   SkillNotFoundError,
   UnknownError,
 } from "../errors.js"
-import { Agent } from "@opencode/schema/agent"
-import { Skill } from "@opencode/schema/skill"
-import { Model } from "@opencode/schema/model"
-import { Permission } from "@opencode/schema/permission"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { Form } from "@opencode/schema/form"
+import { Agent } from "@kaos-code/schema/agent"
+import { Skill } from "@kaos-code/schema/skill"
+import { Model } from "@kaos-code/schema/model"
+import { Permission } from "@kaos-code/schema/permission"
+import { Location } from "@kaos-code/schema/location"
+import { SessionEvent } from "@kaos-code/schema/session-event"
+import { EventLog } from "@kaos-code/schema/event-log"
+import { FileDiff } from "@kaos-code/schema/file-diff"
+import { Form } from "@kaos-code/schema/form"
 import { PublicSessionMessage } from "./message.js"
 
 const SessionActive = Schema.Struct({
@@ -207,7 +207,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
             description: "Defaults to the server's working directory. Ignored when parentID is set.",
           }),
           metadata: Session.Metadata.pipe(Schema.optional).annotate({
-            description: "Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass your own.",
+            description: "Opaque to KAOS Code. Child sessions inherit the parent's metadata unless you pass your own.",
           }),
           permissions: Permission.Ruleset.pipe(Schema.optional).annotate({
             description:
@@ -760,7 +760,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
         },
         success: Schema.Struct({
           interrupted: Schema.Boolean.annotate({
-            description: "Whether an active execution owned by this OpenCode process was interrupted.",
+            description: "Whether an active execution owned by this KAOS Code process was interrupted.",
           }),
         }).annotate({ identifier: "SessionInterruptResponse" }),
         error: SessionNotFoundError,

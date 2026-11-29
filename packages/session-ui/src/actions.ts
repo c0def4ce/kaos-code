@@ -1,4 +1,4 @@
-import type { PromptAttachment } from "@opencode/client/promise"
+import type { PromptAttachment } from "@kaos-code/client/promise"
 
 export type SessionUserComment =
   | {

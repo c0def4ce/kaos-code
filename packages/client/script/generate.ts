@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@opencode/httpapi-codegen"
+import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@kaos-code/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
@@ -7,51 +7,51 @@ import {
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@opencode/protocol/client"
-import { Agent } from "@opencode/schema/agent"
-import { Artifact } from "@opencode/schema/artifact"
-import { Automation } from "@opencode/schema/automation"
-import { Command } from "@opencode/schema/command"
-import { Config } from "@opencode/schema/config"
-import { Credential } from "@opencode/schema/credential"
-import { Event } from "@opencode/schema/event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Form } from "@opencode/schema/form"
-import { Generate } from "@opencode/schema/generate"
-import { Instruction } from "@opencode/schema/instruction"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Integration } from "@opencode/schema/integration"
-import { Job } from "@opencode/schema/job"
-import { Location } from "@opencode/schema/location"
-import { Mcp } from "@opencode/schema/mcp"
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Permission } from "@opencode/schema/permission"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Plugin } from "@opencode/schema/plugin"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@opencode/schema/prompt"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Provider } from "@opencode/schema/provider"
-import { Pty } from "@opencode/schema/pty"
-import { Push } from "@opencode/schema/push"
-import { PtyTicket } from "@opencode/schema/pty-ticket"
-import { Question } from "@opencode/schema/question"
-import { Reference } from "@opencode/schema/reference"
-import { AbsolutePath, RelativePath } from "@opencode/schema/schema"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Shell } from "@opencode/schema/shell"
-import { Skill } from "@opencode/schema/skill"
-import { Snapshot } from "@opencode/schema/snapshot"
-import { UsageLimits } from "@opencode/schema/usage-limits"
-import { Vcs } from "@opencode/schema/vcs"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Workspace } from "@opencode/schema/workspace"
+} from "@kaos-code/protocol/client"
+import { Agent } from "@kaos-code/schema/agent"
+import { Artifact } from "@kaos-code/schema/artifact"
+import { Automation } from "@kaos-code/schema/automation"
+import { Command } from "@kaos-code/schema/command"
+import { Config } from "@kaos-code/schema/config"
+import { Credential } from "@kaos-code/schema/credential"
+import { Event } from "@kaos-code/schema/event"
+import { EventLog } from "@kaos-code/schema/event-log"
+import { FileDiff } from "@kaos-code/schema/file-diff"
+import { FileSystem } from "@kaos-code/schema/filesystem"
+import { Form } from "@kaos-code/schema/form"
+import { Generate } from "@kaos-code/schema/generate"
+import { Instruction } from "@kaos-code/schema/instruction"
+import { InstructionEntry } from "@kaos-code/schema/instruction-entry"
+import { Integration } from "@kaos-code/schema/integration"
+import { Job } from "@kaos-code/schema/job"
+import { Location } from "@kaos-code/schema/location"
+import { Mcp } from "@kaos-code/schema/mcp"
+import { Model } from "@kaos-code/schema/model"
+import { Money } from "@kaos-code/schema/money"
+import { Permission } from "@kaos-code/schema/permission"
+import { PermissionSaved } from "@kaos-code/schema/permission-saved"
+import { Plugin } from "@kaos-code/schema/plugin"
+import { Project } from "@kaos-code/schema/project"
+import { Worktree } from "@kaos-code/schema/worktree"
+import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@kaos-code/schema/prompt"
+import { PromptInput } from "@kaos-code/schema/prompt-input"
+import { Provider } from "@kaos-code/schema/provider"
+import { Pty } from "@kaos-code/schema/pty"
+import { Push } from "@kaos-code/schema/push"
+import { PtyTicket } from "@kaos-code/schema/pty-ticket"
+import { Question } from "@kaos-code/schema/question"
+import { Reference } from "@kaos-code/schema/reference"
+import { AbsolutePath, RelativePath } from "@kaos-code/schema/schema"
+import { Session } from "@kaos-code/schema/session"
+import { SessionMessage } from "@kaos-code/schema/session-message"
+import { SessionInbox } from "@kaos-code/schema/session-inbox"
+import { Shell } from "@kaos-code/schema/shell"
+import { Skill } from "@kaos-code/schema/skill"
+import { Snapshot } from "@kaos-code/schema/snapshot"
+import { UsageLimits } from "@kaos-code/schema/usage-limits"
+import { Vcs } from "@kaos-code/schema/vcs"
+import { WebSearch } from "@kaos-code/schema/websearch"
+import { Workspace } from "@kaos-code/schema/workspace"
 import { Effect, Schema } from "effect"
 import { fileURLToPath } from "url"
 
@@ -68,55 +68,55 @@ const effectContract = compile(ClientApi, {
   aliases: deprecatedClientPaths,
 })
 const effectTypeReferences = [
-  ...namespaceTypes("Agent", "@opencode/schema/agent", Agent),
-  ...namespaceTypes("Artifact", "@opencode/schema/artifact", Artifact),
-  ...namespaceTypes("Automation", "@opencode/schema/automation", Automation),
-  ...namespaceTypes("Command", "@opencode/schema/command", Command),
-  ...namespaceTypes("Config", "@opencode/schema/config", Config),
-  ...namespaceTypes("Credential", "@opencode/schema/credential", Credential),
-  ...namespaceTypes("Event", "@opencode/schema/event", Event),
-  ...namespaceTypes("EventLog", "@opencode/schema/event-log", EventLog),
-  ...namespaceTypes("FileDiff", "@opencode/schema/file-diff", FileDiff),
-  ...namespaceTypes("FileSystem", "@opencode/schema/filesystem", FileSystem),
-  ...namespaceTypes("Form", "@opencode/schema/form", Form),
-  ...namespaceTypes("Generate", "@opencode/schema/generate", Generate),
-  ...namespaceTypes("Instruction", "@opencode/schema/instruction", Instruction),
-  ...namespaceTypes("InstructionEntry", "@opencode/schema/instruction-entry", InstructionEntry),
-  ...namespaceTypes("Integration", "@opencode/schema/integration", Integration),
-  ...namespaceTypes("Job", "@opencode/schema/job", Job),
-  typeReference("Location.PublicRef", "@opencode/schema/location", Location.PublicRef),
-  typeReference("Location.PublicInfo", "@opencode/schema/location", Location.PublicInfo),
-  ...namespaceTypes("Mcp", "@opencode/schema/mcp", Mcp),
-  ...namespaceTypes("Model", "@opencode/schema/model", Model),
-  ...namespaceTypes("Money", "@opencode/schema/money", Money),
-  ...namespaceTypes("Permission", "@opencode/schema/permission", Permission),
-  ...namespaceTypes("PermissionSaved", "@opencode/schema/permission-saved", PermissionSaved),
-  ...namespaceTypes("Plugin", "@opencode/schema/plugin", Plugin),
-  ...namespaceTypes("Project", "@opencode/schema/project", Project),
-  ...namespaceTypes("Worktree", "@opencode/schema/worktree", Worktree),
-  ...namespaceTypes("PromptInput", "@opencode/schema/prompt-input", PromptInput),
-  ...namespaceTypes("Provider", "@opencode/schema/provider", Provider),
-  ...namespaceTypes("Pty", "@opencode/schema/pty", Pty),
-  ...namespaceTypes("Push", "@opencode/schema/push", Push),
-  ...namespaceTypes("PtyTicket", "@opencode/schema/pty-ticket", PtyTicket),
-  ...namespaceTypes("Question", "@opencode/schema/question", Question),
-  ...namespaceTypes("Reference", "@opencode/schema/reference", Reference),
-  ...namespaceTypes("Session", "@opencode/schema/session", Session),
-  ...namespaceTypes("SessionMessage", "@opencode/schema/session-message", SessionMessage),
-  ...namespaceTypes("SessionInbox", "@opencode/schema/session-inbox", SessionInbox),
-  ...namespaceTypes("Shell", "@opencode/schema/shell", Shell),
-  ...namespaceTypes("Skill", "@opencode/schema/skill", Skill),
-  ...namespaceTypes("Snapshot", "@opencode/schema/snapshot", Snapshot),
-  ...namespaceTypes("UsageLimits", "@opencode/schema/usage-limits", UsageLimits),
-  ...namespaceTypes("Vcs", "@opencode/schema/vcs", Vcs),
-  ...namespaceTypes("WebSearch", "@opencode/schema/websearch", WebSearch),
-  ...namespaceTypes("Workspace", "@opencode/schema/workspace", Workspace),
-  typeReference("Prompt", "@opencode/schema/prompt", Prompt),
-  typeReference("PromptMention", "@opencode/schema/prompt", PromptMention),
-  typeReference("FileAttachment", "@opencode/schema/prompt", FileAttachment),
-  typeReference("AgentAttachment", "@opencode/schema/prompt", AgentAttachment),
-  typeReference("AbsolutePath", "@opencode/schema/schema", AbsolutePath),
-  typeReference("RelativePath", "@opencode/schema/schema", RelativePath),
+  ...namespaceTypes("Agent", "@kaos-code/schema/agent", Agent),
+  ...namespaceTypes("Artifact", "@kaos-code/schema/artifact", Artifact),
+  ...namespaceTypes("Automation", "@kaos-code/schema/automation", Automation),
+  ...namespaceTypes("Command", "@kaos-code/schema/command", Command),
+  ...namespaceTypes("Config", "@kaos-code/schema/config", Config),
+  ...namespaceTypes("Credential", "@kaos-code/schema/credential", Credential),
+  ...namespaceTypes("Event", "@kaos-code/schema/event", Event),
+  ...namespaceTypes("EventLog", "@kaos-code/schema/event-log", EventLog),
+  ...namespaceTypes("FileDiff", "@kaos-code/schema/file-diff", FileDiff),
+  ...namespaceTypes("FileSystem", "@kaos-code/schema/filesystem", FileSystem),
+  ...namespaceTypes("Form", "@kaos-code/schema/form", Form),
+  ...namespaceTypes("Generate", "@kaos-code/schema/generate", Generate),
+  ...namespaceTypes("Instruction", "@kaos-code/schema/instruction", Instruction),
+  ...namespaceTypes("InstructionEntry", "@kaos-code/schema/instruction-entry", InstructionEntry),
+  ...namespaceTypes("Integration", "@kaos-code/schema/integration", Integration),
+  ...namespaceTypes("Job", "@kaos-code/schema/job", Job),
+  typeReference("Location.PublicRef", "@kaos-code/schema/location", Location.PublicRef),
+  typeReference("Location.PublicInfo", "@kaos-code/schema/location", Location.PublicInfo),
+  ...namespaceTypes("Mcp", "@kaos-code/schema/mcp", Mcp),
+  ...namespaceTypes("Model", "@kaos-code/schema/model", Model),
+  ...namespaceTypes("Money", "@kaos-code/schema/money", Money),
+  ...namespaceTypes("Permission", "@kaos-code/schema/permission", Permission),
+  ...namespaceTypes("PermissionSaved", "@kaos-code/schema/permission-saved", PermissionSaved),
+  ...namespaceTypes("Plugin", "@kaos-code/schema/plugin", Plugin),
+  ...namespaceTypes("Project", "@kaos-code/schema/project", Project),
+  ...namespaceTypes("Worktree", "@kaos-code/schema/worktree", Worktree),
+  ...namespaceTypes("PromptInput", "@kaos-code/schema/prompt-input", PromptInput),
+  ...namespaceTypes("Provider", "@kaos-code/schema/provider", Provider),
+  ...namespaceTypes("Pty", "@kaos-code/schema/pty", Pty),
+  ...namespaceTypes("Push", "@kaos-code/schema/push", Push),
+  ...namespaceTypes("PtyTicket", "@kaos-code/schema/pty-ticket", PtyTicket),
+  ...namespaceTypes("Question", "@kaos-code/schema/question", Question),
+  ...namespaceTypes("Reference", "@kaos-code/schema/reference", Reference),
+  ...namespaceTypes("Session", "@kaos-code/schema/session", Session),
+  ...namespaceTypes("SessionMessage", "@kaos-code/schema/session-message", SessionMessage),
+  ...namespaceTypes("SessionInbox", "@kaos-code/schema/session-inbox", SessionInbox),
+  ...namespaceTypes("Shell", "@kaos-code/schema/shell", Shell),
+  ...namespaceTypes("Skill", "@kaos-code/schema/skill", Skill),
+  ...namespaceTypes("Snapshot", "@kaos-code/schema/snapshot", Snapshot),
+  ...namespaceTypes("UsageLimits", "@kaos-code/schema/usage-limits", UsageLimits),
+  ...namespaceTypes("Vcs", "@kaos-code/schema/vcs", Vcs),
+  ...namespaceTypes("WebSearch", "@kaos-code/schema/websearch", WebSearch),
+  ...namespaceTypes("Workspace", "@kaos-code/schema/workspace", Workspace),
+  typeReference("Prompt", "@kaos-code/schema/prompt", Prompt),
+  typeReference("PromptMention", "@kaos-code/schema/prompt", PromptMention),
+  typeReference("FileAttachment", "@kaos-code/schema/prompt", FileAttachment),
+  typeReference("AgentAttachment", "@kaos-code/schema/prompt", AgentAttachment),
+  typeReference("AbsolutePath", "@kaos-code/schema/schema", AbsolutePath),
+  typeReference("RelativePath", "@kaos-code/schema/schema", RelativePath),
 ]
 
 await Effect.runPromise(
@@ -141,8 +141,8 @@ await Effect.runPromise(
           typeReferences: effectTypeReferences,
           outputTypes: {
             "event.subscribe": {
-              name: "OpenCodeEvent",
-              import: 'import type { OpenCodeEvent } from "@opencode/protocol/groups/event"',
+              name: "KaosCodeEvent",
+              import: 'import type { KaosCodeEvent } from "@kaos-code/protocol/groups/event"',
             },
           },
         }),

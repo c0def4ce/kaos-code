@@ -1,5 +1,5 @@
 {
-  description = "OpenCode development flake";
+  description = "KAOS Code development flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -36,13 +36,14 @@
             node_modules = final.callPackage ./nix/node_modules.nix {
               inherit rev;
             };
-          in
-          rec {
-            opencode = final.callPackage ./nix/opencode.nix {
+            kaosCode = final.callPackage ./nix/kaos-code.nix {
               inherit node_modules;
             };
-            opencode-desktop = final.callPackage ./nix/desktop.nix {
-              inherit opencode;
+          in
+          {
+            "kaos-code" = kaosCode;
+            "kaos-code-desktop" = final.callPackage ./nix/desktop.nix {
+              inherit kaosCode;
             };
           };
       };
@@ -53,14 +54,15 @@
           node_modules = pkgs.callPackage ./nix/node_modules.nix {
             inherit rev;
           };
-        in
-        rec {
-          default = opencode;
-          opencode = pkgs.callPackage ./nix/opencode.nix {
+          kaosCode = pkgs.callPackage ./nix/kaos-code.nix {
             inherit node_modules;
           };
-          opencode-desktop = pkgs.callPackage ./nix/desktop.nix {
-            inherit opencode;
+        in
+        {
+          default = kaosCode;
+          "kaos-code" = kaosCode;
+          "kaos-code-desktop" = pkgs.callPackage ./nix/desktop.nix {
+            inherit kaosCode;
           };
           # Updater derivation with fakeHash - build fails and reveals correct hash
           node_modules_updater = node_modules.override {

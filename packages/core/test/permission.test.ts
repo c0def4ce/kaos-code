@@ -1,25 +1,25 @@
 import { describe, expect, test } from "bun:test"
 import { Cause, Deferred, Effect, Fiber, Layer, Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { PermissionPolicy } from "@opencode/core/permission/policy"
-import { PermissionTable } from "@opencode/core/permission/sql"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { ShellParse } from "@opencode/core/shell/parse"
-import { Tool } from "@opencode/core/tool"
-import { Wildcard } from "@opencode/core/util/wildcard"
+import { Agent } from "@kaos-code/core/agent"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Bus } from "@kaos-code/core/bus"
+import { Location } from "@kaos-code/core/location"
+import { Permission } from "@kaos-code/core/permission"
+import { PermissionPolicy } from "@kaos-code/core/permission/policy"
+import { PermissionTable } from "@kaos-code/core/permission/sql"
+import { PermissionSaved } from "@kaos-code/core/permission/saved"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Session } from "@kaos-code/core/session"
+import { SessionTable } from "@kaos-code/core/session/sql"
+import { SessionStore } from "@kaos-code/core/session/store"
+import { ShellParse } from "@kaos-code/core/shell/parse"
+import { Tool } from "@kaos-code/core/tool"
+import { Wildcard } from "@kaos-code/core/util/wildcard"
 import { eq } from "drizzle-orm"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
@@ -110,16 +110,16 @@ function waitForRequest(input: Partial<Permission.AssertInput> = {}) {
 }
 
 test("Permission.site saves a web URL's site as written, and only the URL itself when its site isn't plain", () => {
-  expect(Permission.site("https://opencode.ai/docs/x?y#z")).toEqual(["https://opencode.ai", "https://opencode.ai/*"])
-  expect(Permission.site("HTTPS://OpenCode.ai:8443")).toEqual([
-    "HTTPS://OpenCode.ai:8443",
-    "HTTPS://OpenCode.ai:8443/*",
+  expect(Permission.site("https://kaos-code.ai/docs/x?y#z")).toEqual(["https://kaos-code.ai", "https://kaos-code.ai/*"])
+  expect(Permission.site("HTTPS://KAOS-CODE.ai:8443")).toEqual([
+    "HTTPS://KAOS-CODE.ai:8443",
+    "HTTPS://KAOS-CODE.ai:8443/*",
   ])
   // URL parsers end the site at a backslash, so this goes to evil.com.
-  expect(Permission.site("https://evil.com\\@opencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
-  for (const url of ["https://opencode.ai@evil.com/x", "https://opencode.ai\t.evil.com/", "ftp://opencode.ai/x"])
+  expect(Permission.site("https://evil.com\\@kaos-code.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
+  for (const url of ["https://kaos-code.ai@evil.com/x", "https://kaos-code.ai\t.evil.com/", "ftp://kaos-code.ai/x"])
     expect(Permission.site(url)).toEqual([url])
-  for (const url of ["https://*/x", "https://*.com/x", "https://opencode.ai@evil.com/x?y"])
+  for (const url of ["https://*/x", "https://*.com/x", "https://kaos-code.ai@evil.com/x?y"])
     expect(Permission.site(url)).toEqual([])
 })
 
@@ -393,19 +393,19 @@ describe("Permission", () => {
   test("matches file rules without case where file systems ignore it by default", () => {
     const rules: Permission.Ruleset = [
       { action: "*", resource: "*", effect: "allow" },
-      { action: "edit", resource: ".opencode/*", effect: "ask" },
+      { action: "edit", resource: ".kaos-code/*", effect: "ask" },
       { action: "read", resource: "*.env", effect: "deny" },
       { action: "shell", resource: "git push*", effect: "ask" },
     ]
     const files = process.platform === "darwin" || process.platform === "win32"
-    expect(Permission.evaluate("edit", ".OPENCODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
+    expect(Permission.evaluate("edit", ".KAOS-CODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
     expect(Permission.evaluate("read", "Secrets.ENV", rules).effect).toBe(files ? "deny" : "allow")
     // Commands and other resources keep their case outside Windows.
     expect(Permission.evaluate("shell", "GIT PUSH origin dev", rules).effect).toBe(
       process.platform === "win32" ? "ask" : "allow",
     )
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*", true)).toBe(true)
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*")).toBe(process.platform === "win32")
+    expect(Wildcard.match(".KAOS-CODE/x", ".kaos-code/*", true)).toBe(true)
+    expect(Wildcard.match(".KAOS-CODE/x", ".kaos-code/*")).toBe(process.platform === "win32")
   })
 
   test("matches a Windows machine's file rules without case on any server", () => {

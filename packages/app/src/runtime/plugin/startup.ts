@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, untrack } from "solid-js"
-import type { Bridge } from "@opencode/plugin/gui/host"
+import type { Bridge } from "@kaos-code/plugin/gui/host"
 import {
   createStartupGateState,
   transitionStartupGate,

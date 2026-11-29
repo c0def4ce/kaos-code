@@ -1,5 +1,5 @@
-import { Environment } from "@opencode/core/environment/index"
-import { Machine } from "@opencode/core/machine/index"
+import { Environment } from "@kaos-code/core/environment/index"
+import { Machine } from "@kaos-code/core/machine/index"
 import { Cause, Deferred, Effect, Fiber, Queue, Schema, Stream } from "effect"
 
 /** A process the fake worker ran. The test decides what it prints and when it exits. */

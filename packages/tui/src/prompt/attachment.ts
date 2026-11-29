@@ -1,4 +1,4 @@
-import type { PromptInput } from "@opencode/schema"
+import type { PromptInput } from "@kaos-code/schema"
 
 type PromptFile = PromptInput.FileAttachment
 type PromptFileIdentity = Pick<PromptFile, "uri" | "name" | "description">

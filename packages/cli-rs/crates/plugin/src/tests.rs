@@ -1,8 +1,8 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use opencode_ui::keymap::{Keybinds, Options};
-use opencode_ui::theme::{Catalog, ThemeMode};
+use kaos_code_ui::keymap::{Keybinds, Options};
+use kaos_code_ui::theme::{Catalog, ThemeMode};
 use opentui::testing::TestApp;
 
 use super::slot::{self, Placed, Placement, Resolution};
@@ -23,7 +23,7 @@ impl Host for TestHost {
     }
 
     fn theme(&self) -> Theme {
-        Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
+        Catalog::default().load("kaos-code", ThemeMode::Dark).unwrap().theme
     }
 
     fn keymap(&self) -> &DialogKeymap {
@@ -121,12 +121,12 @@ fn resolve_degrades_missing_targets_to_the_nearest_ancestor() {
 #[test]
 fn selectors_match_as_in_ts() {
     let cases = [
-        ("*", "opencode.stats", true),
-        ("opencode.stats", "opencode.stats", true),
-        ("opencode.sidebar.*", "opencode.sidebar.todo", true),
-        ("opencode.sidebar.*", "opencode.stats", false),
-        ("opencode.side*", "opencode.sidebar.todo", false),
-        ("opencode.stat", "opencode.stats", false),
+        ("*", "kaos-code.stats", true),
+        ("kaos-code.stats", "kaos-code.stats", true),
+        ("kaos-code.sidebar.*", "kaos-code.sidebar.todo", true),
+        ("kaos-code.sidebar.*", "kaos-code.stats", false),
+        ("kaos-code.side*", "kaos-code.sidebar.todo", false),
+        ("kaos-code.stat", "kaos-code.stats", false),
     ];
     for (selector, id, expected) in cases {
         assert_eq!(matches(selector, id), expected, "{selector} {id}");

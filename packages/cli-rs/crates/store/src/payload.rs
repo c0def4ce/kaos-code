@@ -7,10 +7,10 @@ use std::borrow::Cow;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use opencode_api::de::Raw;
-use opencode_api::events::Event;
-use opencode_api::generated::*;
-use opencode_api::sse;
+use kaos_code_api::de::Raw;
+use kaos_code_api::events::Event;
+use kaos_code_api::generated::*;
+use kaos_code_api::sse;
 use serde::Deserialize;
 
 use crate::core::Delta;

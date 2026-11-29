@@ -1,18 +1,18 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Permission } from "@opencode/core/permission"
-import { Flag } from "@opencode/core/flag"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Image } from "@opencode/core/image"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { State } from "@opencode/core/state"
-import { CodeModeJob } from "@opencode/core/codemode/job"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { Tool } from "@opencode/core/tool"
-import type { Info } from "@opencode/schema/tool"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@kaos-code/core/agent"
+import { Permission } from "@kaos-code/core/permission"
+import { Flag } from "@kaos-code/core/flag"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Image } from "@kaos-code/core/image"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { Session } from "@kaos-code/core/session"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { State } from "@kaos-code/core/state"
+import { CodeModeJob } from "@kaos-code/core/codemode/job"
+import { CodeModeTool } from "@kaos-code/core/codemode/tool"
+import { Tool } from "@kaos-code/core/tool"
+import type { Info } from "@kaos-code/schema/tool"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { codeModeListings, executeTool, toolDefinitions, toolNodeReplacements } from "./lib/tool"
 import { Deferred, Effect, Exit, Fiber, Layer, Logger, Schema, SchemaGetter, SchemaIssue, Scope } from "effect"
 import { z } from "zod"
@@ -1063,18 +1063,18 @@ describe("Tool", () => {
   it.effect("denies a nested-namespace tool by its flattened name in Code Mode and as a direct tool", () =>
     Effect.gen(function* () {
       const service = yield* Tool.Service
-      yield* transform(service, { move: make(), rename: make() }, { namespace: "opencode.session" })
-      const deny = Permission.Policy.fromRules([{ action: "opencode_session_move", resource: "*", effect: "deny" }])
+      yield* transform(service, { move: make(), rename: make() }, { namespace: "kaos_code.session" })
+      const deny = Permission.Policy.fromRules([{ action: "kaos_code_session_move", resource: "*", effect: "deny" }])
 
       const codeMode = yield* service.snapshot(deny)
       const paths = codeModeListings(codeMode.codeModeCatalog!).map((entry) => entry.path)
-      expect(paths).toContain("opencode.session.rename")
-      expect(paths).not.toContain("opencode.session.move")
+      expect(paths).toContain("kaos_code.session.rename")
+      expect(paths).not.toContain("kaos_code.session.move")
 
       const direct = yield* service.snapshot(
         Permission.Policy.override(deny, [{ action: "execute", resource: "*", effect: "deny" }]),
       )
-      expect(direct.definitions.map((tool) => tool.name)).toEqual(["opencode_session_rename"])
+      expect(direct.definitions.map((tool) => tool.name)).toEqual(["kaos_code_session_rename"])
     }),
   )
 

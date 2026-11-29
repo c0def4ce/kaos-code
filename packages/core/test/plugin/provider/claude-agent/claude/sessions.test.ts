@@ -2,11 +2,11 @@ import { describe, expect } from "bun:test"
 import path from "node:path"
 import { Effect, Fiber, SubscriptionRef } from "effect"
 import { TestClock } from "effect/testing"
-import { ClaudeSessions } from "@opencode/core/plugin/provider/claude-agent/claude/sessions"
-import { ClaudeAgentLanguageModel } from "@opencode/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
-import { RequestKind } from "@opencode/core/plugin/provider/claude-agent/language-model/request-kind"
-import { ClaudeSystemPrompt } from "@opencode/core/plugin/provider/claude-agent/language-model/system-prompt"
-import { SessionRecord } from "@opencode/core/plugin/provider/claude-agent/sync/record"
+import { ClaudeSessions } from "@kaos-code/core/plugin/provider/claude-agent/claude/sessions"
+import { ClaudeAgentLanguageModel } from "@kaos-code/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
+import { RequestKind } from "@kaos-code/core/plugin/provider/claude-agent/language-model/request-kind"
+import { ClaudeSystemPrompt } from "@kaos-code/core/plugin/provider/claude-agent/language-model/system-prompt"
+import { SessionRecord } from "@kaos-code/core/plugin/provider/claude-agent/sync/record"
 import { it } from "../../../../lib/effect"
 import { FakeClaude } from "../lib/fake-claude"
 import { TestSessions } from "../lib/sessions"
@@ -214,7 +214,7 @@ describe("Claude sessions", () => {
       yield* Effect.addFinalizer(() => registry.close())
       const sessions = yield* registry.attach(test.input)
       const model = yield* TestSessions.model(sessions)
-      // OpenCode may save no assistant text when cancellation happens early.
+      // KAOS Code may save no assistant text when cancellation happens early.
       const prompt = [...first, { role: "user" as const, content: [{ type: "text" as const, text: "Continue" }] }]
       expect(TestSessions.text(yield* TestSessions.reply(model, prompt))).toBe("COPPER-OTTER")
       expect(claude.runs[1]!.args).toContain(`--resume=${saved.claudeSessionID}`)
@@ -227,7 +227,7 @@ describe("Claude sessions", () => {
     }),
   )
 
-  it.effect("chat keeps the Claude Code preset when OpenCode's built-in prompt changes", () =>
+  it.effect("chat keeps the Claude Code preset when KAOS Code's built-in prompt changes", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),
@@ -432,7 +432,7 @@ describe("Claude sessions", () => {
         FakeClaude.expectInterrupt(),
       ])
       const test = yield* TestSessions.start(claude)
-      // OpenCode's session hooks set these on chats and branches alike.
+      // KAOS Code's session hooks set these on chats and branches alike.
       const settings = {
         "claude-agent": {
           [ClaudeSystemPrompt.AGENT_OPTION]: "AGENT-ROLE",

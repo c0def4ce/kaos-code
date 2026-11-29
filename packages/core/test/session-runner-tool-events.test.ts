@@ -1,29 +1,29 @@
 import { expect, test } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import { eq } from "drizzle-orm"
-import { LLMEvent } from "@opencode/ai/effect"
-import { Money } from "@opencode/schema/money"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { EventTable } from "@opencode/core/event/sql"
-import { Event } from "@opencode/schema/event"
-import { Agent } from "@opencode/core/agent"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Session } from "@opencode/core/session"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionHistory } from "@opencode/core/session/history"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Snapshot } from "@opencode/core/snapshot"
-import { createLLMEventPublisher } from "@opencode/core/session/runner/publish-llm-event"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { LLMEvent } from "@kaos-code/ai/effect"
+import { Money } from "@kaos-code/schema/money"
+import { Bus } from "@kaos-code/core/bus"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { EventTable } from "@kaos-code/core/event/sql"
+import { Event } from "@kaos-code/schema/event"
+import { Agent } from "@kaos-code/core/agent"
+import { SessionEvent } from "@kaos-code/core/session/event"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { Session } from "@kaos-code/core/session"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionMessageTable, SessionTable } from "@kaos-code/core/session/sql"
+import { SessionHistory } from "@kaos-code/core/session/history"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { Model } from "@kaos-code/core/model"
+import { Provider } from "@kaos-code/core/provider"
+import { AbsolutePath, RelativePath } from "@kaos-code/core/schema"
+import { Snapshot } from "@kaos-code/core/snapshot"
+import { createLLMEventPublisher } from "@kaos-code/core/session/runner/publish-llm-event"
+import { SessionUsage } from "@kaos-code/core/session/usage"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { it, testEffect } from "./lib/effect"
 import { TestClock } from "effect/testing"
 
@@ -63,7 +63,7 @@ const capture = (
       agent: Agent.ID.make("build"),
       model: {
         id: Model.ID.make("model"),
-        providerID: Provider.ID.opencode,
+        providerID: Provider.ID.kaosCode,
       },
       providerMetadataKey,
       pendingSnapshot: options?.pendingSnapshot,
@@ -169,7 +169,7 @@ testEffect(
         sessionID,
         assistantMessageID,
         agent: Agent.defaultID,
-        model: { id: Model.ID.make("test-model"), providerID: Provider.ID.opencode },
+        model: { id: Model.ID.make("test-model"), providerID: Provider.ID.kaosCode },
         providerMetadataKey: "openai",
         started: 0,
       },

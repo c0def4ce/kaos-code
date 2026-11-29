@@ -288,7 +288,7 @@ const waterfallScript: Script = (frame, setCursor) =>
   })
 
 const anagramsScript: Script = (frame, setCursor) => {
-  // The controls are hidden on the canvas: Play, then back to opencode, pressed by the script.
+  // The controls are hidden on the canvas: Play, then back to kaosCode, pressed by the script.
   const button = (index: number) => `[data-slot="anagram-controls"] button:nth-of-type(${index})`
   return timeline(frame, setCursor, {
     actions: [

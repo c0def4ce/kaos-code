@@ -2,44 +2,51 @@
 
 export * as SkillPlugin from "./skill.js"
 
-import { define, type Context } from "@opencode/plugin/effect/plugin"
-import { Document } from "@opencode/schema/config"
+import { define, type Context } from "@kaos-code/plugin/effect/plugin"
+import { Document } from "@kaos-code/schema/config"
 import { Effect } from "effect"
 import { AbsolutePath } from "../schema.js"
 import { Skill } from "../skill.js"
 import { Config } from "../config.js"
 import { Flag } from "../flag.js"
-import { Global } from "@opencode/util/global"
+import { Global } from "@kaos-code/util/global"
 import os from "os"
-import opencodeContent from "./skill/opencode.md" with { type: "text" }
+import kaosCodeContent from "./skill/kaos-code.md" with { type: "text" }
 import reportContent from "./skill/report.md" with { type: "text" }
-import apiContent from "./skill/opencode-api.md" with { type: "text" }
-import { files } from "./skill/opencode/api.js"
+import apiContent from "./skill/kaos-code-api.md" with { type: "text" }
+import { files } from "./skill/kaos-code/api.js"
 
-export const OpencodeContent = opencodeContent
+export const KaosCodeContent = kaosCodeContent
 export const ReportContent = reportContent
 
-export const OpencodeDescription =
-  "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+/** @deprecated Use `KaosCodeContent` instead. Removed in the next minor. */
+export const OpencodeContent = KaosCodeContent
+
+export const KaosCodeDescription =
+  "Use this skill for any question about KAOS Code itself, including how KAOS Code works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the KAOS Code SDK, clients, server, or API, and contributing to the KAOS Code codebase. Also use it for KAOS Code agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+
+/** @deprecated Use `KaosCodeDescription` instead. Removed in the next minor. */
+export const OpencodeDescription = KaosCodeDescription
+
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
+  "Use when the user wants to report an kaos-code issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
 export const Plugin = define({
-  id: "opencode.skill",
+  id: "kaos-code.skill",
   effect: Effect.fn(function* (ctx) {
     const reportContent = yield* reportContentWithDiagnostics(ctx.app)
-    const api = yield* Flag.enabled("opencode_api")
+    const api = yield* Flag.enabled("kaos_code_api")
     const skills = yield* Skill.Service
     // Skill.Service rather than ctx.skill, whose editor can't add a skill's files.
     yield* skills.transform((editor) => {
       editor.add(
         Skill.Info.make({
-          id: Skill.ID.make("opencode"),
-          name: Skill.Name.make("OpenCode"),
-          description: OpencodeDescription,
-          path: AbsolutePath.make("skill://opencode/SKILL.md"),
-          // With opencode:// fetch, its API section points there instead of the `opencode api` command.
-          content: api ? OpencodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : OpencodeContent,
+          id: Skill.ID.make("kaos-code"),
+          name: Skill.Name.make("KAOS Code"),
+          description: KaosCodeDescription,
+          path: AbsolutePath.make("skill://kaos-code/SKILL.md"),
+          // With kaos-code:// fetch, its API section points there instead of the `kaos-code api` command.
+          content: api ? KaosCodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`) : KaosCodeContent,
         }),
         api ? files : undefined,
       )
@@ -70,7 +77,7 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
     "",
     "These values were captured when the built-in report skill was registered. Verify them before publishing.",
     "",
-    `- opencode version: ${app.version}`,
+    `- kaos-code version: ${app.version}`,
     `- install/channel: ${app.channel}`,
     `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
     `- Terminal: ${terminal()}`,

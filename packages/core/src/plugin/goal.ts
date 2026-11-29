@@ -1,11 +1,11 @@
 export * as GoalPlugin from "./goal.js"
 
-import { isContextOverflowFailure, Message } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionIdleBackground } from "@opencode/plugin/effect/session"
-import { Goal } from "@opencode/schema/goal"
-import { Session } from "@opencode/schema/session"
-import { isExactRootFallback } from "@opencode/util/session-title-fallback"
+import { isContextOverflowFailure, Message } from "@kaos-code/ai/effect"
+import { define } from "@kaos-code/plugin/effect/plugin"
+import type { SessionIdleBackground } from "@kaos-code/plugin/effect/session"
+import { Goal } from "@kaos-code/schema/goal"
+import { Session } from "@kaos-code/schema/session"
+import { isExactRootFallback } from "@kaos-code/util/session-title-fallback"
 import { Cause, Clock, DateTime, Duration, Effect, FiberMap, Option, Schema, Stream } from "effect"
 import CONTINUATION from "./goal/continuation.txt"
 import JUDGE from "./goal/judge.txt"
@@ -38,7 +38,7 @@ const decodeVerdict = Schema.decodeUnknownOption(Schema.fromJsonString(Verdict))
 const USAGE = "Usage: /goal <objective> | pause | resume | clear"
 
 export const Plugin = define({
-  id: "opencode.goal",
+  id: "kaos-code.goal",
   effect: Effect.fn(function* (ctx) {
     const read = Effect.fn("GoalPlugin.read")(function* (sessionID: string) {
       return Option.getOrUndefined(decodeState(yield* ctx.storage.get(PREFIX + sessionID)))

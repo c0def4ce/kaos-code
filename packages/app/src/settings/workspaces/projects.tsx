@@ -1,16 +1,14 @@
 import { Show, createEffect, createMemo, type Component, type JSX } from "solid-js"
 import { Key } from "@solid-primitives/keyed"
 import { createStore } from "solid-js/store"
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
+import { Button } from "@kaos-code/ui/button"
+import { Icon } from "@kaos-code/ui/icon"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useServer } from "@/runtime/server/current"
 import { ServerConnection } from "@/runtime/server/registry"
-import { displayName } from "@opencode/ui/project-avatar"
-import { homeProjectDirectories } from "@/shell/layout/helpers"
+import { displayName } from "@kaos-code/ui/project-avatar"
 import type { LocalProject } from "@/shell/state/layout"
-import { useDirectoryPicker } from "@/workspaces/selection/picker"
-import { addProjects } from "@/home/projects/add"
+import { useAddProjects } from "@/home/projects/add"
 import { SettingsSearchEmpty } from "../search-empty"
 import { SettingsSearchField } from "../search-field"
 import { SettingsProjectRow } from "./project-row"
@@ -27,7 +25,7 @@ export const SettingsProjects: Component<{
   const language = useLanguage()
   // The server provider mounts this page again for a new controller.
   const context = useServer().ctx
-  const pickDirectory = useDirectoryPicker()
+  const add = useAddProjects()
   const [store, setStore] = createStore({ filter: "", others: false })
 
   let focus: string | undefined
@@ -54,16 +52,12 @@ export const SettingsProjects: Component<{
   })
 
   const addProject = () =>
-    pickDirectory({
+    add({
       server: props.server,
       title: language.t("command.project.open"),
       multiple: true,
-      onSelect: (result) => {
-        const directories = homeProjectDirectories(result)
-
-        void addProjects(context, directories).then((project) => {
-          if (project && directories.length === 1) props.onOpenProject(project)
-        })
+      onAdded: (project, directories) => {
+        if (directories.length === 1) props.onOpenProject(project)
       },
     })
 

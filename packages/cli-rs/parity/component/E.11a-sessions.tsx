@@ -6,7 +6,7 @@
 import { mkdtemp, rm } from "fs/promises"
 import os from "os"
 import path from "path"
-import { createSignal, onMount, type JSX } from "solid-js"
+import { createEffect, createSignal, on, type JSX } from "solid-js"
 import { DialogOpen } from "../../../tui/src/component/dialog-open"
 import { DialogSessionList } from "../../../tui/src/component/dialog-session-list"
 import { ConfigProvider } from "../../../tui/src/config"
@@ -14,7 +14,7 @@ import { ArgsProvider } from "../../../tui/src/context/args"
 import { ClientProvider } from "../../../tui/src/context/client"
 import { DataProvider, useData } from "../../../tui/src/context/data"
 import { Keymap } from "../../../tui/src/context/keymap"
-import { LocalProvider } from "../../../tui/src/context/local"
+import { LocalProvider, useLocal } from "../../../tui/src/context/local"
 import { LocationProvider } from "../../../tui/src/context/location"
 import { PermissionProvider } from "../../../tui/src/context/permission"
 import { RouteProvider } from "../../../tui/src/context/route"
@@ -31,7 +31,7 @@ import { createTuiResolvedConfig } from "../../../tui/test/fixture/tui-runtime"
 import { withNewDesigns } from "../lib/app"
 import { renderComponent } from "../lib/component"
 
-const directory = "/tmp/opencode/app"
+const directory = "/tmp/kaos-code/app"
 const noon = (day: number) => Date.UTC(2026, 2, day, 12)
 const session = (id: string, title: string | undefined, updated: number, extra: Record<string, unknown> = {}) => ({
   id,
@@ -46,7 +46,7 @@ const session = (id: string, title: string | undefined, updated: number, extra: 
 const scoped = [
   session("ses_b", "Write docs", noon(3) - 3_600_000),
   session("ses_a", "Fix the parser", noon(3)),
-  session("ses_c", undefined, noon(1), { location: { directory: "/tmp/opencode/app-feature" } }),
+  session("ses_c", undefined, noon(1), { location: { directory: "/tmp/kaos-code/app-feature" } }),
 ]
 const other = session("ses_d", "Other project", noon(2), {
   projectID: "proj_other",
@@ -58,7 +58,7 @@ const recent = [
   session("ses_r1", "Review the plan", now - 5 * 60_000),
   session("ses_r2", "Fix the parser", now - 3 * 3_600_000),
   session("ses_r3", "Explore the worktree", now - 2 * 86_400_000, {
-    location: { directory: "/tmp/opencode/app-feature" },
+    location: { directory: "/tmp/kaos-code/app-feature" },
   }),
 ]
 const recentOther = session("ses_r4", "Other project", now - 40 * 86_400_000, {
@@ -83,7 +83,7 @@ const calls = createFetch((url) => {
   if (url.pathname === "/api/location")
     return json({ directory, project: { id: "proj_app", directory, canonical: directory } })
   if (url.pathname === "/api/project") return json(projects)
-  if (url.pathname === "/api/worktree") return json([{ directory: "/tmp/opencode/app-feature" }])
+  if (url.pathname === "/api/worktree") return json([{ directory: "/tmp/kaos-code/app-feature" }])
   if (url.pathname !== "/api/session") return undefined
   const search = url.searchParams.get("search")
   const all = url.searchParams.get("project") === null && url.searchParams.get("directory") === null
@@ -99,11 +99,19 @@ const calls = createFetch((url) => {
 function Probe(props: { open: () => JSX.Element }) {
   const data = useData()
   const dialog = useDialog()
-  onMount(() => {
-    // The Rust home reads the same sessions into its store before the dialog opens.
-    for (const item of mode === "open" ? recent : scoped) data.session.remember(item as never)
-    dialog.replace(props.open)
-  })
+  const local = useLocal()
+  // The Rust home reads pins and sessions before the dialog opens; wait for the same order, or the
+  // first row keeps the initially selected session once the pins arrive.
+  createEffect(
+    on(
+      () => local.session.ready,
+      (ready) => {
+        if (!ready) return
+        for (const item of mode === "open" ? recent : scoped) data.session.remember(item as never)
+        dialog.replace(props.open)
+      },
+    ),
+  )
   return null
 }
 
@@ -111,7 +119,7 @@ type Act = Parameters<typeof renderComponent>[0]["act"]
 
 // `ready` must hold before and after `act`: renderComponent waits for it on both sides.
 async function render(fixture: string, open: () => JSX.Element, ready: (frame: string) => boolean, act?: Act) {
-  const state = await mkdtemp(path.join(os.tmpdir(), "opencode-e11a-"))
+  const state = await mkdtemp(path.join(os.tmpdir(), "kaos-code-e11a-"))
   await Bun.write(path.join(state, "session.json"), JSON.stringify({ pinned: ["ses_b"] }))
   try {
     await renderComponent({
@@ -119,7 +127,7 @@ async function render(fixture: string, open: () => JSX.Element, ready: (frame: s
       width: 100,
       height: 34,
       bare: () => (
-        <TestTuiContexts paths={{ state, home: "/tmp/opencode/home" }} directory={directory}>
+        <TestTuiContexts paths={{ state, home: "/tmp/kaos-code/home" }} directory={directory}>
           <TuiAppProvider value={{ name: "test", version: "test", channel: "test" }}>
             <StorageProvider>
               <ArgsProvider>

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { fileURLToPath } from "node:url"
 // Fails when a generated file or a committed parity fixture no longer matches the TypeScript it came from.
 // Runs every generator in script/gen and every fixture-writing P-ORACLE in parity/oracle, then lists each file
 // under packages/cli-rs whose content changed. Needs `bun install`.
@@ -9,7 +11,7 @@
 // `--all` adds the two generators, `--recordings` adds the P-COMP and P-APP recordings.
 //
 // Run it on a clean tree. Files already dirty before the run count only if the run changes them again.
-const root = new URL("..", import.meta.url).pathname
+const root = fileURLToPath(new URL("..", import.meta.url))
 const parity = `${root}parity/`
 const all = process.argv.includes("--all")
 const recordings = process.argv.includes("--recordings")
@@ -76,8 +78,9 @@ async function snapshot() {
   return new Map(
     await Promise.all(
       files.map(async (file) => {
-        const handle = Bun.file(`${top}/${file}`)
-        const hash = (await handle.exists()) ? Bun.hash(await handle.arrayBuffer()).toString() : "deleted"
+        const full = `${top}/${file}`
+        // readFile closes its handle; Bun.file().arrayBuffer() can exhaust Windows handles when hundreds run at once.
+        const hash = (await Bun.file(full).exists()) ? Bun.hash(await readFile(full)).toString() : "deleted"
         return [file, hash] as const
       }),
     ),

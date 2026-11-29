@@ -1,9 +1,9 @@
 export * as Browser from "./rpc.js"
 
 import { Schema } from "effect"
-import { Rpc } from "@opencode/schema/rpc"
-import { Session } from "@opencode/schema/session"
-import { optional } from "@opencode/schema/schema"
+import { Rpc } from "@kaos-code/schema/rpc"
+import { Session } from "@kaos-code/schema/session"
+import { optional } from "@kaos-code/schema/schema"
 
 /**
  * Codes of the failures the server acts on, beside the general ones (`operation_failed`, `navigation_failed`,

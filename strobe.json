@@ -2,32 +2,32 @@
   "build": { "command": "bun run build", "cwd": "packages/app", "output": "packages/app/dist" },
   "serve": { "command": "bun e2e/utils/serve.ts --host 127.0.0.1 --port {port}", "cwd": "packages/app" },
   "apps": {
-    "opencode": {
+    "kaos-code": {
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop/OpenCode.exe",
-        "macos": "/Applications/OpenCode.app/Contents/MacOS/OpenCode"
+        "windows": "%LOCALAPPDATA%/Programs/ai.kaos-code.desktop/KAOS Code.exe",
+        "macos": "/Applications/KAOS Code.app/Contents/MacOS/KAOS Code"
       },
-      "unset": ["OPENCODE_*", "OTEL_*", "SENTRY_*"],
+      "unset": ["KAOS_CODE_*", "OTEL_*", "SENTRY_*"],
       "env": {
-        "OPENCODE_DB": "{home}/.local/share/opencode/opencode.db",
-        "OPENCODE_CONFIG_DIR": "{home}/.config/opencode",
+        "KAOS_CODE_DB": "{home}/.local/share/kaos-code/kaos-code.db",
+        "KAOS_CODE_CONFIG_DIR": "{home}/.config/kaos-code",
         "HTTP_PROXY": "http://127.0.0.1:9",
         "HTTPS_PROXY": "http://127.0.0.1:9",
         "NO_PROXY": "localhost,127.0.0.1,::1"
       },
-      "dirs": [".local/share/opencode"],
+      "dirs": [".local/share/kaos-code"],
       "files": {
-        ".config/opencode/service.json": { "port": "{port}" },
-        "AppData/Local/@opencodedesktop-updater": "a file, not a folder: the updater cannot stage a download while strobe measures"
+        ".config/kaos-code/service.json": { "port": "{port}" },
+        "AppData/Local/@kaos-codedesktop-updater": "a file, not a folder: the updater cannot stage a download while strobe measures"
       },
-      "guard": [{ "file": "~/.local/state/opencode/service.json", "pid": "pid", "url": "url" }],
-      "protocols": ["opencode"]
+      "guard": [{ "file": "~/.local/state/kaos-code/service.json", "pid": "pid", "url": "url" }],
+      "protocols": ["kaos-code"]
     },
-    "opencode-beta": {
-      "extends": "opencode",
+    "kaos-code-beta": {
+      "extends": "kaos-code",
       "exe": {
-        "windows": "%LOCALAPPDATA%/Programs/ai.opencode.desktop.beta/OpenCode Beta.exe",
-        "macos": "/Applications/OpenCode Beta.app/Contents/MacOS/OpenCode Beta"
+        "windows": "%LOCALAPPDATA%/Programs/ai.kaos-code.desktop.beta/KAOS Code Beta.exe",
+        "macos": "/Applications/KAOS Code Beta.app/Contents/MacOS/KAOS Code Beta"
       }
     }
   }

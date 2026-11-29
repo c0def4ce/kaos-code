@@ -3,9 +3,9 @@ import type {
   SessionMessageInfo,
   SessionMessageUser,
   SessionStatus,
-} from "@opencode/client/promise"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { SessionTurn } from "@opencode/util/session-turn"
+} from "@kaos-code/client/promise"
+import { useI18n } from "@kaos-code/ui/context/i18n"
+import { SessionTurn } from "@kaos-code/util/session-turn"
 import { Option, Predicate, Schema } from "effect"
 import {
   For,
@@ -21,10 +21,10 @@ import {
   type Accessor,
   type JSX,
 } from "solid-js"
-import { DiffChanges } from "@opencode/ui/diff-changes"
-import { Icon } from "@opencode/ui/icon"
-import { Spring, frameLoop, prefersReducedMotion } from "@opencode/ui/motion"
-import { springStyle } from "@opencode/ui/motion/solid"
+import { DiffChanges } from "@kaos-code/ui/diff-changes"
+import { Icon } from "@kaos-code/ui/icon"
+import { Spring, frameLoop, prefersReducedMotion } from "@kaos-code/ui/motion"
+import { springStyle } from "@kaos-code/ui/motion/solid"
 import { Dynamic } from "solid-js/web"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 import { useData } from "../context"

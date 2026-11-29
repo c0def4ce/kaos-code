@@ -53,7 +53,7 @@ export function createHomeProjectsController(home: HomeController, options?: { a
 
   const utility: HomeProjectsUtility = {
     settings: openSettings,
-    help: () => platform.openExternal("https://opencode.ai/desktop-feedback"),
+    help: () => platform.openExternal("https://kaos-code.ai/desktop-feedback"),
   }
 
   if (options?.automations) utility.automations = options.automations
@@ -98,6 +98,8 @@ export function createHomeProjectsController(home: HomeController, options?: { a
       importingSession: actions.importingSession,
       importSession: actions.importSession,
       edit: actions.edit,
+      manageWorktrees: actions.manageWorktrees,
+      rename: actions.rename,
       hasUnread: actions.hasUnread,
       clearNotifications: actions.clearNotifications,
       choose: (conn: ServerConnection.Any) => {

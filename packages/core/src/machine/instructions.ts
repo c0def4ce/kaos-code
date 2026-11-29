@@ -1,6 +1,6 @@
 export * as MachineInstructions from "./instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { Flag } from "../flag.js"
 import { Instructions } from "../instructions/index.js"
@@ -31,7 +31,7 @@ export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/MachineInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/MachineInstructions") {}
 
 const layer = Layer.effect(
   Service,

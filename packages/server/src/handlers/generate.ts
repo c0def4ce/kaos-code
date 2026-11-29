@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@kaos-code/core/generate"
+import { VideoGeneration } from "@kaos-code/core/video-generation"
+import { Location } from "@kaos-code/core/location"
+import { LocationServiceMap } from "@kaos-code/core/location-services"
+import { AbsolutePath } from "@kaos-code/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,10 +10,10 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
-import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@kaos-code/protocol/errors"
+import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@kaos-code/schema/generate"
+import { Global } from "@kaos-code/util/global"
+import { Model } from "@kaos-code/schema/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

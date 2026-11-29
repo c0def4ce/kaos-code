@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
-import type { SessionMessageAssistant, SessionMessageInfo, ShellInfo } from "@opencode/client/promise"
-import { timelinePresets } from "@opencode/session-ui/timeline/detail"
+import type { SessionMessageAssistant, SessionMessageInfo, ShellInfo } from "@kaos-code/client/promise"
+import { timelinePresets } from "@kaos-code/session-ui/timeline/detail"
 import { createTwoFilesPatch } from "diff"
 import { readSessionDraftText } from "../utils/drafts"
 import { holdRoute } from "../utils/app"
@@ -215,7 +215,7 @@ test.describe("static projection", () => {
       toolPart("prt_skill_second", "skill", "completed", { id: "effect" }),
       toolPart("prt_skill_third", "skill", "completed", { id: "ui-pr-screenshots" }),
       toolPart("prt_skill_break", "read", "completed", { path: "src/a.ts" }),
-      toolPart("prt_skill_last", "skill", "completed", { id: "opencode" }),
+      toolPart("prt_skill_last", "skill", "completed", { id: "kaos-code" }),
     ]
 
     await setupTimeline(page, {
@@ -228,7 +228,7 @@ test.describe("static projection", () => {
     const loaded = group.locator('[data-component="tool-loaded-item"]')
     await expect(loaded).toHaveCount(2)
     await expect(loaded.nth(0)).toHaveAttribute("aria-label", "Loaded ocpr, effect, ui-pr-screenshots skills")
-    await expect(loaded.nth(1)).toHaveAttribute("aria-label", "Loaded opencode skill")
+    await expect(loaded.nth(1)).toHaveAttribute("aria-label", "Loaded kaos-code skill")
   })
 
   test("leaves tools expanded by settings outside the collapsed stack", async ({ page }) => {
@@ -1511,7 +1511,7 @@ test.describe("compaction", () => {
       sessionStatus: { [sessionID]: { type: "busy" } },
     })
 
-    await timeline.send(compactionStarted({ sessionID, reason: "manual", recent: "" }))
+    await timeline.send(compactionStarted({ sessionID, reason: "manual" }))
     const compaction = page.locator('[data-component="session-compaction-message"]')
     await expect(compaction.getByText("Session compaction started", { exact: true })).toBeVisible()
     await expect(compaction.getByRole("status").getByLabel("Compacting", { exact: true })).toBeVisible()
@@ -1543,7 +1543,6 @@ test.describe("compaction", () => {
         sessionID,
         reason: "manual",
         text: "## Checkpoint\n\nFinal implementation details.",
-        recent: "",
       }),
     )
     await expect(compaction).toContainText("Final implementation details.")
@@ -1628,7 +1627,7 @@ test.describe("compaction", () => {
 
       for (const [index, name] of names.entries()) {
         const outcome = outcomes[name]
-        await timeline.send(compactionStarted({ sessionID, reason: outcome.reason, recent: "" }))
+        await timeline.send(compactionStarted({ sessionID, reason: outcome.reason }))
         await timeline.send(compactionDelta({ sessionID, text: outcome.partial }))
         await expect(compactions).toHaveCount(index + 1)
         const compaction = compactions.nth(index)

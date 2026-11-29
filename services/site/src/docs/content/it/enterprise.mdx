@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Controlla quali modelli, provider e integrazioni le persone della tua organizzazione possono usare in OpenCode."
+description: "Controlla quali modelli, provider e integrazioni le persone della tua organizzazione possono usare in KAOS Code."
 ---
 
-Usa le [policy](/policies) per controllare cosa può usare OpenCode sulle macchine della tua organizzazione. Mettile nella configurazione gestita,
+Usa le [policy](/policies) per controllare cosa può usare KAOS Code sulle macchine della tua organizzazione. Mettile nella configurazione gestita,
 così utenti e progetti non possono modificarle.
 
 ## Distribuzione
@@ -12,17 +12,17 @@ Metti le policy nel file di configurazione di sistema:
 
 | Piattaforma | File                                                  |
 | ----------- | ----------------------------------------------------- |
-| macOS       | `/Library/Application Support/opencode/opencode.json` |
-| Linux       | `/etc/opencode/opencode.json`                         |
-| Windows     | `%ProgramData%\opencode\opencode.json`                |
+| macOS       | `/Library/Application Support/kaos-code/kaos-code.json` |
+| Linux       | `/etc/kaos-code/kaos-code.json`                         |
+| Windows     | `%ProgramData%\kaos-code\kaos-code.json`                |
 
-Su macOS, puoi distribuirle anche con MDM come preferenze gestite per il dominio `ai.opencode.managed`. Vedi
+Su macOS, puoi distribuirle anche con MDM come preferenze gestite per il dominio `ai.kaos-code.managed`. Vedi
 [posizioni della configurazione](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/kaos-code/kaos-code.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://kaos-code.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "kaos-code", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ Blocca il piano gratuito senza accesso. Tutto il resto continua a funzionare e l
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "kaos-code", "effect": "deny" }],
 }
 ```
 
-Il piano gratuito è l'integrazione `opencode` senza account. Gli account Console con accesso sono `opencode#<account>`, quindi
+Il piano gratuito è l'integrazione `kaos-code` senza account. Gli account Console con accesso sono `kaos-code#<account>`, quindi
 questa istruzione non li riguarda.
 
 Uno spazio di lavoro Console può anche offrire modelli gratuiti. Per bloccarli:
 
 - Nel tuo spazio di lavoro, disattiva **Free models** nella scheda Models di Console. Vedi
-  [Modelli di OpenCode](/console/providers#opencode-models).
-- Per nascondere i modelli gratuiti in ogni account, imposta `OPENCODE_DISABLE_FREE_MODELS=1` sul servizio OpenCode. Vedi
+  [Modelli di KAOS Code](/console/providers#kaos-code-models).
+- Per nascondere i modelli gratuiti in ogni account, imposta `KAOS_CODE_DISABLE_FREE_MODELS=1` sul servizio KAOS Code. Vedi
   [modelli gratuiti](/models#free-models).
 
 ## Richiedere il tuo spazio di lavoro Console
@@ -57,16 +57,16 @@ Consenti solo lo spazio di lavoro Console della tua organizzazione. Nient'altro 
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "kaos-code", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "kaos-code#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` elenca solo OpenCode Console, così le persone possono accedere.
+- `/connect` elenca solo KAOS Code Console, così le persone possono accedere.
 - Funziona solo il tuo spazio di lavoro. Il piano gratuito, gli account Console personali, le altre organizzazioni, le chiavi API dalle variabili
-  d'ambiente e i provider da `opencode.json` sono bloccati.
+  d'ambiente e i provider da `kaos-code.json` sono bloccati.
 - I modelli, i server MCP e la ricerca web del tuo spazio di lavoro funzionano. Modificali in Console senza ridistribuire la policy.
 
 Sostituisci `org_01M3CAP8H43Z49CER6NT0Y3ZF1` con l'ID organizzazione del tuo spazio di lavoro. Per bloccare anche i modelli gratuiti nello spazio di lavoro,
@@ -80,7 +80,7 @@ Blocca ogni provider, poi consenti quelli approvati. Questo esempio consente sol
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@kaos-code/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },
@@ -113,7 +113,7 @@ Vedi [Server MCP, skill e plugin](/policies#mcp-servers-skills-and-plugins) e [s
 ## Verificare che funzioni
 
 - Esegui `/connect` e `/models` come utente e verifica che compaia solo ciò che hai consentito.
-- Controlla se il log del server contiene avvisi. OpenCode scarta le istruzioni che non superano la validazione e continua ad applicare le altre.
+- Controlla se il log del server contiene avvisi. KAOS Code scarta le istruzioni che non superano la validazione e continua ad applicare le altre.
 - Una chiamata a uno strumento bloccata fallisce con `Blocked by configuration policy`.
 
 ## Versioni

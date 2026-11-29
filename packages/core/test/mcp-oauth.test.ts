@@ -1,14 +1,14 @@
 import { afterAll, describe, expect, test } from "bun:test"
 import { OAuthError, UnauthorizedError, type AuthProvider } from "@modelcontextprotocol/client"
 import path from "path"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Integration } from "@opencode/core/integration"
-import { McpClient } from "@opencode/core/mcp/client"
-import { McpOAuth } from "@opencode/core/mcp/oauth"
-import { McpTarget } from "@opencode/core/mcp/target"
+import { ConfigMCP } from "@kaos-code/schema/config/mcp"
+import { Credential } from "@kaos-code/core/credential"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Integration } from "@kaos-code/core/integration"
+import { McpClient } from "@kaos-code/core/mcp/client"
+import { McpOAuth } from "@kaos-code/core/mcp/oauth"
+import { McpTarget } from "@kaos-code/core/mcp/target"
 import { Cause, Effect, Exit, ManagedRuntime, Result } from "effect"
 import { TestClock } from "effect/testing"
 import { hostEnvironmentLayer } from "./fixture/environment"
@@ -566,9 +566,9 @@ describe("MCP OAuth", () => {
       expect(url.searchParams.get("client_id")).toBe("registered")
       expect(registrations).toHaveLength(1)
       expect(registrations[0]).toMatchObject({
-        client_name: "opencode",
-        client_uri: "https://opencode.ai",
-        logo_uri: "https://opencode.ai/web-app-manifest-512x512.png",
+        client_name: "kaos-code",
+        client_uri: "https://kaos-code.ai",
+        logo_uri: "https://kaos-code.ai/web-app-manifest-512x512.png",
       })
     })
 
@@ -625,7 +625,7 @@ describe("MCP OAuth connections", () => {
   const id = Credential.ID.make("cred_test")
 
   // Each instance has its own database connection, in-process lock table and file lock client over one file,
-  // like two OpenCode processes sharing a database.
+  // like two KAOS Code processes sharing a database.
   const instance = (file: string) =>
     ManagedRuntime.make(
       AppNodeBuilder.build(Credential.node, [Database.node.replace(Database.configured({ path: file }))]),
@@ -636,7 +636,7 @@ describe("MCP OAuth connections", () => {
     input: { expires?: number; metadata?: Record<string, unknown>; config?: typeof ConfigMCP.Remote.Type } = {},
   ) => {
     const tmp = await tmpdir()
-    const file = path.join(tmp.path, "opencode.db")
+    const file = path.join(tmp.path, "kaos-code.db")
     const first = instance(file)
     const second = instance(file)
     const row = credential({ access: "a1", refresh: "r1", url, expires: input.expires ?? Date.now() + 3_600_000 })

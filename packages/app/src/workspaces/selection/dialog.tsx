@@ -1,28 +1,28 @@
 import "@pierre/trees/web-components"
 import { FileTree } from "@pierre/trees"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
-import { Button } from "@opencode/ui/button"
-import { Divider } from "@opencode/ui/divider"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@kaos-code/ui/dialog"
+import { Button } from "@kaos-code/ui/button"
+import { Divider } from "@kaos-code/ui/divider"
+import { Icon } from "@kaos-code/ui/icon"
+import { Menu } from "@kaos-code/ui/menu"
+import { MenuScroll } from "@kaos-code/ui/menu-scroll"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@opencode/ui/project-avatar"
-import { TextInput } from "@opencode/ui/text-input"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { useDialog } from "@opencode/ui/context/dialog"
+} from "@kaos-code/ui/project-avatar"
+import { TextInput } from "@kaos-code/ui/text-input"
+import { Tooltip } from "@kaos-code/ui/tooltip"
+import { useDialog } from "@kaos-code/ui/context/dialog"
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show, untrack } from "solid-js"
 import { useServer } from "@/runtime/server/current"
 import { inferHomeDirectory } from "@/runtime/server/global-sync/bootstrap"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ServerConnection, serverName, useServers } from "@/runtime/server/registry"
 import { pathKey } from "@/workspaces/path-key"
-import type { LocationRef } from "@opencode/client/promise"
+import type { LocationRef } from "@kaos-code/client/promise"
 import {
   absoluteTreePath,
   canonicalPickerPath,

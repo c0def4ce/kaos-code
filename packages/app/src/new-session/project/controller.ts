@@ -1,5 +1,4 @@
 import { createMemo } from "solid-js"
-import { useDirectoryPicker } from "@/workspaces/selection/picker"
 import { type ServerCtx, useGlobal } from "@/runtime/server/runtime"
 import { useServer } from "@/runtime/server/current"
 import { useServerSDK } from "@/runtime/server/client"
@@ -8,6 +7,7 @@ import { isServerFailed } from "@/runtime/server/health-machine"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { workspaceSelectionDestination } from "@/workspaces/paths"
 import { useTabs } from "@/shell/tabs/tabs"
+import { useAddProjects } from "@/home/projects/add"
 import type { PromptProjectControls, PromptServer } from "./selector"
 
 export function createComposerProjectControls(props: { draftId: string; worktree: () => string }) {
@@ -16,7 +16,7 @@ export function createComposerProjectControls(props: { draftId: string; worktree
   const location = useWorkspaceLocation()
   const tabs = useTabs()
   const global = useGlobal()
-  const pickDirectory = useDirectoryPicker()
+  const add = useAddProjects()
   const projectServer = () => serverSDK.server
   const projectServerCtx = useServer().ctx
 
@@ -85,17 +85,11 @@ export function createComposerProjectControls(props: { draftId: string; worktree
       : projectServer()
 
     if (!connection) return
-    pickDirectory({
+    add({
       server: connection,
       location: ServerConnection.key(connection) === ServerConnection.key(projectServer()) ? location().ref : undefined,
       title,
-      onSelect: (result) => {
-        const directory = Array.isArray(result) ? result[0] : result
-
-        if (!directory) return
-        void global.serverCtx(ServerConnection.key(connection))?.projects.add(directory)
-        selectProject(directory, serverKey)
-      },
+      onAdded: (project) => selectProject(project.worktree, serverKey),
     })
   }
 

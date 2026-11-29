@@ -1,11 +1,11 @@
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { Menu } from "@opencode/ui/menu"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { getFilename } from "@opencode/util/path"
+import { Button } from "@kaos-code/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@kaos-code/ui/dialog"
+import { ErrorDetails } from "@kaos-code/ui/error-details"
+import { Icon } from "@kaos-code/ui/icon"
+import { Loader } from "@kaos-code/ui/loader"
+import { Menu } from "@kaos-code/ui/menu"
+import { MenuScroll } from "@kaos-code/ui/menu-scroll"
+import { getFilename } from "@kaos-code/util/path"
 import {
   createMemo,
   createRoot,
@@ -24,7 +24,7 @@ import {
   type MountedSession,
   type Project,
   type ServerRef,
-} from "@opencode/plugin/gui"
+} from "@kaos-code/plugin/gui"
 import {
   createWorkspaceMoveState,
   transitionWorkspaceMove,

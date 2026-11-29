@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-browser",
+  "name": "@kaos-code/plugin-browser",
   "version": "2.4.1",
-  "description": "OpenCode's desktop browser plugin",
+  "description": "KAOS Code's desktop browser plugin",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/kaos-code.git",
     "directory": "packages/plugin-browser"
   },
   "publishConfig": {
@@ -33,9 +33,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@kaos-code/plugin": "workspace:*",
+    "@kaos-code/schema": "workspace:*",
+    "@kaos-code/util": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

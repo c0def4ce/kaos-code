@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=KAOS Code
+Exec=/opt/KAOS\ Code/ai.kaos-code %U
+Terminal=false
+Type=Application
+Icon=ai.kaos-code
+StartupWMClass=ai.kaos-code.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;

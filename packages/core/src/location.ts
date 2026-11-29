@@ -1,12 +1,12 @@
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process"
-import { Info, Ref, response } from "@opencode/schema/location"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Info, Ref, response } from "@kaos-code/schema/location"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { FSUtil } from "@kaos-code/util/fs-util"
 import { EnvironmentUnavailable } from "./environment/unavailable.js"
 import { Project } from "./project.js"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeLocationNode, tags } from "@opencode/util/effect/app-node"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { makeLocationNode, tags } from "@kaos-code/util/effect/app-node"
 
 export * as Location from "./location.js"
 
@@ -16,7 +16,7 @@ export interface Interface extends Info {
   readonly vcs?: Project.Vcs
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Location") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Location") {}
 
 export const node = LayerNode.unbound(Service, tags.values.location)
 

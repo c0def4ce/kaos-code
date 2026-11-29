@@ -1,5 +1,5 @@
-import { base64ToBytes } from "@opencode/util/base64"
-import type { FileContent } from "@opencode/plugin/gui"
+import { base64ToBytes } from "@kaos-code/util/base64"
+import type { FileContent } from "@kaos-code/plugin/gui"
 
 /** Approximate on-disk size of loaded content. */
 export function contentBytes(content: FileContent) {

@@ -1,36 +1,36 @@
 import { expect, test } from "bun:test"
-import { EnvironmentDriver } from "@opencode/core/environment/driver"
-import { EnvironmentFiles } from "@opencode/core/environment/files"
-import { Location as CoreLocation } from "@opencode/core/location"
-import { Identity } from "@opencode/core/machine/identity"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { SessionInbox as CoreSessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage as CoreSessionMessage } from "@opencode/core/session/message"
-import { Agent } from "@opencode/schema/agent"
-import { Config } from "@opencode/schema/config"
-import { Event } from "@opencode/schema/event"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Project } from "@opencode/schema/project"
-import { Provider } from "@opencode/schema/provider"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Session } from "@opencode/schema/session"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Worktree } from "@opencode/schema/worktree"
-import { Api } from "@opencode/server/api"
-import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@opencode/protocol/client"
-import { compile, emitPromise } from "@opencode/httpapi-codegen"
+import { EnvironmentDriver } from "@kaos-code/core/environment/driver"
+import { EnvironmentFiles } from "@kaos-code/core/environment/files"
+import { Location as CoreLocation } from "@kaos-code/core/location"
+import { Identity } from "@kaos-code/core/machine/identity"
+import { WorkerClient } from "@kaos-code/core/machine/worker-client"
+import { WorkspaceDriver } from "@kaos-code/core/workspace/driver"
+import { SessionInbox as CoreSessionInbox } from "@kaos-code/core/session/inbox"
+import { SessionMessage as CoreSessionMessage } from "@kaos-code/core/session/message"
+import { Agent } from "@kaos-code/schema/agent"
+import { Config } from "@kaos-code/schema/config"
+import { Event } from "@kaos-code/schema/event"
+import { Location } from "@kaos-code/schema/location"
+import { Model } from "@kaos-code/schema/model"
+import { Project } from "@kaos-code/schema/project"
+import { Provider } from "@kaos-code/schema/provider"
+import { WebSearch } from "@kaos-code/schema/websearch"
+import { Session } from "@kaos-code/schema/session"
+import { SessionInbox } from "@kaos-code/schema/session-inbox"
+import { SessionMessage } from "@kaos-code/schema/session-message"
+import { Workspace } from "@kaos-code/schema/workspace"
+import { Worktree } from "@kaos-code/schema/worktree"
+import { Api } from "@kaos-code/server/api"
+import { ClientApi, clientNamespace, groupNames, promiseOmitEndpoints } from "@kaos-code/protocol/client"
+import { compile, emitPromise } from "@kaos-code/httpapi-codegen"
 
 const SDK = await import("../src/index")
 const SDKEffect = await import("../src/effect")
-const CoreAgent = await import("@opencode/core/agent")
-const CoreModel = await import("@opencode/core/model")
-const CoreProject = await import("@opencode/core/project")
-const CoreSession = await import("@opencode/core/session")
-const CoreWorktree = await import("@opencode/core/worktree")
+const CoreAgent = await import("@kaos-code/core/agent")
+const CoreModel = await import("@kaos-code/core/model")
+const CoreProject = await import("@kaos-code/core/project")
+const CoreSession = await import("@kaos-code/core/session")
+const CoreWorktree = await import("@kaos-code/core/worktree")
 
 test("re-exports canonical contracts directly from Schema", () => {
   expect(SDK.Agent).toBe(Agent)
@@ -53,7 +53,7 @@ test("re-exports canonical contracts directly from Schema", () => {
     "Integration",
     "Location",
     "Model",
-    "OpenCode",
+    "KAOS Code",
     "Permission",
     "PermissionSaved",
     "Project",
@@ -105,7 +105,7 @@ test("client and Server contracts generate identically", () => {
   expect(emitPromise(client)).toEqual(emitPromise(server))
 })
 
-test("re-exports workspace and environment driver contracts from @opencode/sdk/effect", () => {
+test("re-exports workspace and environment driver contracts from @kaos-code/sdk/effect", () => {
   expect(SDKEffect.WorkspaceDriver).toBe(WorkspaceDriver)
   expect(SDKEffect.EnvironmentDriver).toBe(EnvironmentDriver)
   expect(SDKEffect.EnvironmentFiles).toBe(EnvironmentFiles)

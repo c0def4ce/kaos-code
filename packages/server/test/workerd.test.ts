@@ -2,23 +2,23 @@ import { expect } from "bun:test"
 import { Cause, Effect, Exit, Layer, Sink, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import { TestClock } from "effect/testing"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment, makeFiles, makeMemoryDriver } from "@opencode/core/environment/index"
-import { FileSystem } from "@opencode/core/filesystem"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { Identity } from "@opencode/core/machine/identity"
-import { Project } from "@opencode/core/project"
-import { Pty } from "@opencode/core/pty"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Vcs } from "@opencode/core/vcs"
-import { Workspace } from "@opencode/core/workspace"
-import { Worktree } from "@opencode/core/worktree"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { Npm } from "@opencode/util/npm"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Environment, makeFiles, makeMemoryDriver } from "@kaos-code/core/environment/index"
+import { FileSystem } from "@kaos-code/core/filesystem"
+import { Database } from "@kaos-code/core/database/database"
+import { Location } from "@kaos-code/core/location"
+import { Identity } from "@kaos-code/core/machine/identity"
+import { Project } from "@kaos-code/core/project"
+import { Pty } from "@kaos-code/core/pty"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { AbsolutePath, RelativePath } from "@kaos-code/core/schema"
+import { Snapshot } from "@kaos-code/core/snapshot"
+import { Vcs } from "@kaos-code/core/vcs"
+import { Workspace } from "@kaos-code/core/workspace"
+import { Worktree } from "@kaos-code/core/worktree"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { WorkspaceDriver } from "@kaos-code/core/workspace/driver"
+import { Npm } from "@kaos-code/util/npm"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { location } from "../../core/test/fixture/location"
 import { it } from "../../core/test/lib/effect"
@@ -35,13 +35,13 @@ it.live("boots the workerd profile over durable object storage", () =>
       config: { content: "{}" },
     })
 
-    const unauthorized = yield* Effect.promise(() => handler(new Request("http://opencode.local/api/info")))
+    const unauthorized = yield* Effect.promise(() => handler(new Request("http://kaos-code.local/api/info")))
     expect(unauthorized.status).toBe(401)
 
     const status = yield* Effect.promise(() =>
       handler(
-        new Request("http://opencode.local/api/info", {
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+        new Request("http://kaos-code.local/api/info", {
+          headers: { authorization: `Basic ${btoa("kaos-code:secret")}` },
         }),
       ),
     )

@@ -1,10 +1,10 @@
 {
   "groups": [
     {
-      "name": "OpenCode",
+      "name": "KAOS Code",
       "layers": [
         {
-          "name": "OpenCode",
+          "name": "KAOS Code",
           "image-name": "icon.png",
           "glass": false
         }

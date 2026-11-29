@@ -3,14 +3,14 @@
 
 use std::io::IsTerminal;
 
-use opencode_api::client::Client;
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::{
+use kaos_code_api::client::Client;
+use kaos_code_api::error::Error as ApiError;
+use kaos_code_api::generated::{
     ConflictError, ExperimentalMachineAddInput, ExperimentalMachineRemoveInput, ForbiddenError, InvalidRequestError,
     MachineInfo, MachineInvite, MachineInviteReachItem, MachineNotFoundError, MachineReach, tag,
 };
-use opencode_util::time::{Zone, now_ms};
-use opencode_util::{bail, error};
+use kaos_code_util::time::{Zone, now_ms};
+use kaos_code_util::{bail, error};
 use serde::Deserialize;
 
 use super::Context;
@@ -85,7 +85,7 @@ async fn client(context: &Context) -> error::Result<Connected> {
         bail!("--standalone starts a server for this command only; a machine needs one that keeps running.");
     }
     if context.server.server.is_none() && Local::from_env()?.config().read()?.disabled == Some(true) {
-        bail!("Managing machines requires the background service; run `opencode service unset disabled` first.");
+        bail!("Managing machines requires the background service; run `kaos-code service unset disabled` first.");
     }
     connect(context).await
 }
@@ -95,7 +95,7 @@ fn reach(urls: &[String]) -> Vec<MachineReach> {
     let parsed: Vec<(String, bool)> = urls
         .iter()
         .filter_map(|raw| {
-            let mut url = opencode_api::js::join_url(&opencode_api::js::parse_url(raw).ok()?, LINK_PATH).ok()?;
+            let mut url = kaos_code_api::js::join_url(&kaos_code_api::js::parse_url(raw).ok()?, LINK_PATH).ok()?;
             // As `url.protocol = ...`, a scheme the URL cannot take leaves it as it was.
             let _ = url.set_scheme(if url.scheme() == "https" { "wss" } else { "ws" });
             let loopback = is_loopback(url.host_str().unwrap_or(""));
@@ -123,7 +123,7 @@ fn add_text(invite: &MachineInvite, tty: bool, now: i64, zone: Zone) -> String {
     };
     let reachable = |entry: &MachineInviteReachItem| match entry {
         MachineInviteReachItem::Url(entry) => {
-            opencode_api::js::parse_url(&entry.url).is_ok_and(|url| !is_loopback(url.host_str().unwrap_or("")))
+            kaos_code_api::js::parse_url(&entry.url).is_ok_and(|url| !is_loopback(url.host_str().unwrap_or("")))
         }
         _ => false,
     };
@@ -212,7 +212,7 @@ fn message(error: &error::Error, name: Option<&str>) -> String {
     let Some(declared) = api.declared() else { return api.error_message() };
     let quote = |text: &str| serde_json::to_string(text).unwrap_or_default();
     if declared.is::<ForbiddenError>() {
-        return "Machines are experimental and disabled on this server. Turn them on with OPENCODE_FLAGS=machines or experimental.machines: true in your config.".into();
+        return "Machines are experimental and disabled on this server. Turn them on with KAOS_CODE_FLAGS=machines or experimental.machines: true in your config.".into();
     }
     if declared.decode::<InvalidRequestError>().is_ok_and(|invalid| invalid.kind.as_deref() == Some("invalid_name")) {
         let label = name.map_or_else(|| "That name".to_string(), quote);
@@ -237,7 +237,7 @@ fn message(error: &error::Error, name: Option<&str>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_api::error::DeclaredError;
+    use kaos_code_api::error::DeclaredError;
     use serde_json::json;
 
     fn urls(reach: &[MachineReach]) -> Vec<&str> {
@@ -397,7 +397,7 @@ mod tests {
     fn errors_say_what_to_do() {
         let declared = |status, body| error::Error::new(ApiError::Declared(Box::new(DeclaredError::new(status, body))));
         let forbidden = declared(403, json!({ "_tag": "ForbiddenError", "message": "disabled" }));
-        assert!(message(&forbidden, None).contains("OPENCODE_FLAGS=machines or experimental.machines: true"));
+        assert!(message(&forbidden, None).contains("KAOS_CODE_FLAGS=machines or experimental.machines: true"));
         let invalid = declared(400, json!({ "_tag": "InvalidRequestError", "kind": "invalid_name", "message": "bad" }));
         assert!(message(&invalid, Some("Bad")).starts_with("\"Bad\" is not a valid machine name."));
         assert!(message(&invalid, None).contains("That name is not a valid machine name. Use lowercase letters, digits, and hyphens, starting with a letter, 2 to 63 characters"));
@@ -410,6 +410,6 @@ mod tests {
         assert!(message(&anonymous, None).starts_with("This machine is already paired."));
         let missing = declared(404, json!({ "_tag": "MachineNotFoundError", "machine": "x", "message": "missing" }));
         assert_eq!(message(&missing, Some("x")), "No machine named \"x\".");
-        assert_eq!(message(&opencode_util::err!("plain failure"), None), "plain failure");
+        assert_eq!(message(&kaos_code_util::err!("plain failure"), None), "plain failure");
     }
 }

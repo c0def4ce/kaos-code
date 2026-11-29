@@ -4,10 +4,10 @@ import { Context, Effect, Layer, Schema } from "effect"
 import { and, asc, desc, eq, isNull, sql } from "drizzle-orm"
 import path from "path"
 import { AbsolutePath } from "./schema.js"
-import { FSUtil } from "@opencode/util/fs-util"
+import { FSUtil } from "@kaos-code/util/fs-util"
 import { Git } from "./git.js"
-import { Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Node } from "@kaos-code/util/effect/app-node"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Slug } from "./util/slug.js"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
@@ -15,13 +15,13 @@ import { Location } from "./location.js"
 import type { FileSystem } from "./filesystem.js"
 import { LocationServiceMap } from "./location-service-map.js"
 import { Project } from "./project.js"
-import { Worktree } from "@opencode/schema/worktree"
+import { Worktree } from "@kaos-code/schema/worktree"
 import { WorktreeTable } from "./worktree/sql.js"
 import { canonical, DirectoryUnavailableError } from "./worktree/directory.js"
 import type { EffectDrizzleSqlite } from "./database/drizzle.js"
 import { ProjectTable } from "./project/sql.js"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { AppProcess } from "@opencode/util/process"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { AppProcess } from "@kaos-code/util/process"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { EnvironmentUnavailable } from "./environment/unavailable.js"
 import { WorktreeStrategies } from "./worktree/strategies.js"
@@ -29,7 +29,7 @@ import { WorktreeStrategies } from "./worktree/strategies.js"
 export type { Strategy, Editor } from "./worktree/strategies.js"
 
 export { DirectoryUnavailableError } from "./worktree/directory.js"
-export { OperationError } from "@opencode/schema/worktree"
+export { OperationError } from "@kaos-code/schema/worktree"
 
 export const StrategyID = Worktree.StrategyID
 export type StrategyID = typeof StrategyID.Type
@@ -103,7 +103,7 @@ export interface Interface {
   ) => Effect.Effect<void, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Worktree") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Worktree") {}
 
 const layer = Layer.effect(
   Service,
@@ -247,8 +247,8 @@ const layer = Layer.effect(
             ChildProcess.make(windows ? command : "bash", windows ? [] : ["-lc", command], {
               cwd: result.directory,
               env: {
-                OPENCODE_WORKTREE_BASE: sourceDirectory,
-                OPENCODE_WORKTREE_PATH: result.directory,
+                KAOS_CODE_WORKTREE_BASE: sourceDirectory,
+                KAOS_CODE_WORKTREE_PATH: result.directory,
               },
               extendEnv: true,
               stdin: "ignore",

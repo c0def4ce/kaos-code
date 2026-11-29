@@ -1,26 +1,26 @@
 export * as ServerWorkerd from "./workerd"
 
 import { Context, Effect } from "effect"
-import { BlobStore } from "@opencode/core/blob-store"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { Database } from "@opencode/core/database/database"
-import { sqliteLayer } from "@opencode/core/database/sqlite.workerd"
-import type { DurableObjectStorage } from "@opencode/core/database/sqlite.workerd"
-import { EnvironmentUnavailable } from "@opencode/core/environment/unavailable"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Identity } from "@opencode/core/machine/identity"
-import { Pty } from "@opencode/core/pty"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Workspace } from "@opencode/core/workspace"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
-import { Npm } from "@opencode/util/npm"
+import { BlobStore } from "@kaos-code/core/blob-store"
+import { ConfigPluginSource } from "@kaos-code/core/config/plugin/source"
+import { Database } from "@kaos-code/core/database/database"
+import { sqliteLayer } from "@kaos-code/core/database/sqlite.workerd"
+import type { DurableObjectStorage } from "@kaos-code/core/database/sqlite.workerd"
+import { EnvironmentUnavailable } from "@kaos-code/core/environment/unavailable"
+import { WorkspaceConnector } from "@kaos-code/core/environment/workspace-connector"
+import { Identity } from "@kaos-code/core/machine/identity"
+import { Pty } from "@kaos-code/core/pty"
+import { VideoGeneration } from "@kaos-code/core/video-generation"
+import { Workspace } from "@kaos-code/core/workspace"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import type { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Npm } from "@kaos-code/util/npm"
 import { ServerFetch } from "./fetch"
 import type { ServerOptions } from "./options"
 import { withoutParentSpan } from "./request-tracing"
 
 /**
- * The workerd runtime profile: boots opencode core and server inside a
+ * The workerd runtime profile: boots kaos-code core and server inside a
  * Cloudflare Durable Object, with every intentionally-local service replaced
  * or disabled.
  *
@@ -28,7 +28,7 @@ import { withoutParentSpan } from "./request-tracing"
  * - `Workspace` is configured with `keepWarm: 0`, `pollInterval: null`, and
  *   `storage.setAlarm` scheduling so the Durable Object can hibernate at zero
  *   idle cost. Callers forward the Durable Object's `alarm()` method to
- *   `handler.alarm()` (or `opencode.alarm()` via `@opencode/sdk/workerd`).
+ *   `handler.alarm()` (or `kaosCode.alarm()` via `@kaos-code/sdk/workerd`).
  * - Watcher and fff are disabled through their existing option flags; pty, fff,
  *   and photon native modules resolve to inert stubs under the `workerd` bundle
  *   condition.
@@ -46,15 +46,15 @@ import { withoutParentSpan } from "./request-tracing"
  * (see `script/workerd-probe.ts`).
  */
 export interface Options {
-  /** Durable Object storage whose SQLite database backs the opencode database. */
+  /** Durable Object storage whose SQLite database backs the kaos-code database. */
   readonly storage: DurableObjectStorage
   readonly app?: ServerOptions["app"]
   readonly password?: string
-  /** Inline opencode config content (JSON), same as `ServerOptions.config.content`. */
+  /** Inline kaos-code config content (JSON), same as `ServerOptions.config.content`. */
   readonly config?: { readonly content?: string }
   /** models.dev catalog options. Fetching is off by default, so a wake serves the bundled snapshot with no network. */
   readonly models?: ServerOptions["models"]
-  /** Replaces `globalThis.fetch` for OpenCode's own HTTP requests, e.g. to route them through a Service Binding. */
+  /** Replaces `globalThis.fetch` for KAOS Code's own HTTP requests, e.g. to route them through a Service Binding. */
   readonly fetch?: ServerOptions["fetch"]
 }
 

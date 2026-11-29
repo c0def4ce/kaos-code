@@ -11,8 +11,8 @@ import type {
   FormFields,
   FormValue,
   LocationRef,
-} from "@opencode/client"
-import { openUrl } from "@opencode/util/open"
+} from "@kaos-code/client"
+import { openUrl } from "@kaos-code/util/open"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useNewDesigns } from "../config"
@@ -47,14 +47,15 @@ import {
 } from "../util/form"
 
 const INTEGRATION_PRIORITY: Record<string, number> = {
-  opencode: 0,
-  "opencode-go": 1,
+  "kaos-code": 0,
+  "kaos-code-go": 1,
   openai: 2,
   anthropic: 3,
   "claude-agent": 4,
   "github-copilot": 5,
   google: 6,
 }
+const LOCAL_RUNTIMES = new Set(["ollama", "lmstudio", "vllm"])
 
 type ConnectMethod = Exclude<IntegrationInfo["methods"][number], { type: "env" }>
 type IntegrationAttempt = IntegrationOauthConnectOutput["data"]
@@ -67,10 +68,10 @@ const SUBMIT = Symbol("submit")
 // Device-flow codes such as "R283-GOUEO"; when present they are copied instead of the URL.
 const OAUTH_CODE = /[A-Z0-9]{4}-[A-Z0-9]{4,5}/
 
-// OpenCode Go connects through OpenCode, so it's only listed for people who already saved a Go key.
+// KAOS Code Go connects through KAOS Code, so it's only listed for people who already saved a Go key.
 export function integrationOptions(list: IntegrationInfo[]) {
   return list
-    .filter((integration) => integration.id !== "opencode-go" || credentialConnections(integration).length > 0)
+    .filter((integration) => integration.id !== "kaos-code-go" || credentialConnections(integration).length > 0)
     .toSorted(
       (a, b) =>
         (INTEGRATION_PRIORITY[a.id] ?? 99) - (INTEGRATION_PRIORITY[b.id] ?? 99) ||
@@ -139,7 +140,12 @@ export function DialogIntegration(
       return {
         title: integration.name,
         value: integration.id,
-        description: methods.length === 0 ? "Environment only" : undefined,
+        description:
+          methods.length === 0
+            ? LOCAL_RUNTIMES.has(integration.id)
+              ? "Local runtime; run kaos-code local if models are missing"
+              : "Environment only"
+            : undefined,
         footer: status ? "Sign in required →" : connectionSummary(integration) || undefined,
         footerColor: status ? theme.text.feedback.warning.base : undefined,
         category,
@@ -1314,7 +1320,7 @@ async function connected(
   ])
   toast.show({ variant: "success", message: `Connected ${integration.name}` })
   if (onConnected) {
-    // One integration can serve several providers, such as OpenCode's workspace models and OpenCode Go, so the
+    // One integration can serve several providers, such as KAOS Code's workspace models and KAOS Code Go, so the
     // model picker that follows lists all of them rather than the first.
     onConnected(
       (data.location.provider.list(location) ?? []).some(

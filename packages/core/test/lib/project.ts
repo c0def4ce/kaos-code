@@ -1,7 +1,7 @@
-import { Database } from "@opencode/core/database/database"
-import { Project } from "@opencode/core/project"
-import { upsertProject } from "@opencode/core/project/sql"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Database } from "@kaos-code/core/database/database"
+import { Project } from "@kaos-code/core/project"
+import { upsertProject } from "@kaos-code/core/project/sql"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
 import { Effect, Layer } from "effect"
 
 export const globalProjectNode = makeGlobalNode({

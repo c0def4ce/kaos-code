@@ -1,8 +1,8 @@
 import { lazy, Suspense, type Component } from "solid-js"
-import { Loader } from "@opencode/ui/loader"
-import type { ArtifactKind } from "@opencode/util/artifact"
-import { FileViewer, type FileViewerProps } from "@opencode/plugin/gui/file"
-import { bindPlugin, type Plugin } from "@opencode/plugin/gui"
+import { Loader } from "@kaos-code/ui/loader"
+import type { ArtifactKind } from "@kaos-code/util/artifact"
+import { FileViewer, type FileViewerProps } from "@kaos-code/plugin/gui/file"
+import { bindPlugin, type Plugin } from "@kaos-code/plugin/gui"
 import type MicrosoftOffice from "./index"
 
 /** Every Office Open XML file is a zip archive. */

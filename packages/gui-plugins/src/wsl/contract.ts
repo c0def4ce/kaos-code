@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { Ipc } from "@opencode/plugin/gui"
+import { Ipc } from "@kaos-code/plugin/gui"
 
 export const WslServerConfig = Schema.Struct({ id: Schema.String, distro: Schema.String })
 
@@ -53,7 +53,7 @@ export const WslDistroProbe = Schema.Struct({
 
 export type WslDistroProbe = typeof WslDistroProbe.Type
 
-export const WslOpencodeCheck = Schema.Struct({
+export const WslKaosCodeCheck = Schema.Struct({
   distro: Schema.String,
   resolvedPath: Schema.NullOr(Schema.String),
   version: Schema.NullOr(Schema.String),
@@ -62,7 +62,13 @@ export const WslOpencodeCheck = Schema.Struct({
   error: Schema.NullOr(Schema.String),
 })
 
-export type WslOpencodeCheck = typeof WslOpencodeCheck.Type
+export type WslKaosCodeCheck = typeof WslKaosCodeCheck.Type
+
+/** @deprecated Use `WslKaosCodeCheck` instead. Removed in the next minor. */
+export const WslOpencodeCheck = WslKaosCodeCheck
+
+/** @deprecated Use `WslKaosCodeCheck` instead. Removed in the next minor. */
+export type WslOpencodeCheck = WslKaosCodeCheck
 
 export const WslServerItem = Schema.Struct({ config: WslServerConfig, runtime: WslServerRuntime })
 
@@ -73,7 +79,7 @@ export const WslServersState = Schema.Struct({
   installed: Schema.Array(WslInstalledDistro),
   online: Schema.Array(WslOnlineDistro),
   distroProbes: Schema.Record(Schema.String, WslDistroProbe),
-  opencodeChecks: Schema.Record(Schema.String, WslOpencodeCheck),
+  kaosCodeChecks: Schema.Record(Schema.String, WslKaosCodeCheck),
   pendingRestart: Schema.Boolean,
   servers: Schema.Array(WslServerItem),
   hostJob: Schema.Literals(["idle", "busy"]),
@@ -86,7 +92,7 @@ const Name = Schema.Struct({ name: Schema.NonEmptyString })
 
 const Id = Schema.Struct({ id: Schema.NonEmptyString })
 
-/** WSL runtime, distros, and the OpenCode servers the main process runs inside them. */
+/** WSL runtime, distros, and the KAOS Code servers the main process runs inside them. */
 export const Wsl = Ipc.define({
   id: "wsl",
   state: WslServersState,
@@ -96,6 +102,8 @@ export const Wsl = Ipc.define({
     installWsl: {},
     installDistro: { input: Name },
     probeAddable: { input: Schema.Struct({ distros: Schema.Array(Schema.NonEmptyString) }) },
+    installKaosCode: { input: Name },
+    /** @deprecated Use `installKaosCode` instead. Removed in the next minor. */
     installOpencode: { input: Name },
     addServer: { input: Schema.Struct({ distro: Schema.NonEmptyString }), output: WslServerConfig },
     removeServer: { input: Id },

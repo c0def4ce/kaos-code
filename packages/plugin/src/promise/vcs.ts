@@ -1,6 +1,6 @@
-import type { VcsApi } from "@opencode/client/promise/api"
-import type { FileDiff } from "@opencode/schema/file-diff"
-import type { Vcs } from "@opencode/schema/vcs"
+import type { VcsApi } from "@kaos-code/client/promise/api"
+import type { FileDiff } from "@kaos-code/schema/file-diff"
+import type { Vcs } from "@kaos-code/schema/vcs"
 import type { Transform } from "./registration.js"
 
 export interface VcsScope {

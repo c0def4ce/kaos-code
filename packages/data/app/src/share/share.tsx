@@ -516,7 +516,7 @@ export function ShareDialog(props: { updatedAt: string | null; url: string }) {
     last = now
   })
   // The remembered settings, in this browser: all but the date, which belongs to its section.
-  const settingsKey = "opencode-data-share-settings"
+  const settingsKey = "kaos-code-data-share-settings"
   const saveSettings = (value: ReturnType<typeof settings>) => {
     const { section, day, ...kept } = value
     try {
@@ -1651,7 +1651,7 @@ function link(card: ShareCard) {
 }
 
 function fileName(card: ShareCard, extension: string) {
-  return `opencode-data-${card.id}-${new Date().toISOString().slice(0, 10)}.${extension}`
+  return `kaos-code-data-${card.id}-${new Date().toISOString().slice(0, 10)}.${extension}`
 }
 
 function download(file: File) {

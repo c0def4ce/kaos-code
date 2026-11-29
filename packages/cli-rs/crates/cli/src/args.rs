@@ -36,7 +36,7 @@ pub struct Flag {
     /// `Flag.withOptionalValue`: the flag takes a value only after `=`, and is this value without one.
     pub optional_value: Option<&'static str>,
     pub check: Check,
-    /// opencode-native's own, which the TypeScript CLI does not have: the tests that hold the table, the help and the
+    /// kaos-code-native's own, which the TypeScript CLI does not have: the tests that hold the table, the help and the
     /// completions to TypeScript's leave it out (`D01-no-plugins`).
     pub own: bool,
 }
@@ -301,7 +301,7 @@ const MCP_NAME: &str = "Name of the MCP server";
 const MACHINE_NAME: &str = "Name of the machine";
 const KEY: &str = "Service setting or env";
 
-pub static ROOT: Spec = Spec::new("opencode", "OpenCode command line interface")
+pub static ROOT: Spec = Spec::new("kaos-code", "KAOS Code command line interface")
     .globals(&[PRINT_LOGS])
     .params(&[
         Param::Flag(STANDALONE),
@@ -309,18 +309,18 @@ pub static ROOT: Spec = Spec::new("opencode", "OpenCode command line interface")
         AUTO,
         YOLO,
         DANGEROUSLY,
-        Param::Arg(optional("directory", "Directory to start OpenCode in")),
+        Param::Arg(optional("directory", "Directory to start KAOS Code in")),
         CONTINUE,
         SESSION,
         PROMPT,
         NO_PLUGINS,
     ])
     .commands(&[
-        Spec::new("upgrade", "Upgrade OpenCode to the latest or a specific version").alias("update").params(&[
+        Spec::new("upgrade", "Upgrade KAOS Code to the latest or a specific version").alias("update").params(&[
             Param::Arg(optional("target", "Version to upgrade to (with or without a leading v)")),
             Param::Flag(choice("method", "Installation method to use", UPGRADE_METHODS).alias(&["m"])),
         ]),
-        Spec::new("uninstall", "Uninstall OpenCode, keeping session data, configuration, and state").params(&[
+        Spec::new("uninstall", "Uninstall KAOS Code, keeping session data, configuration, and state").params(&[
             Param::Flag(boolean("dry-run", "Show what would be removed without removing")),
             Param::Flag(boolean("force", "Skip confirmation prompts").alias(&["f"])),
         ]),
@@ -400,6 +400,9 @@ pub static ROOT: Spec = Spec::new("opencode", "OpenCode command line interface")
                 .params(&[Param::Arg(arg("package", "configured package specifier"))]),
         ]),
         Spec::new("models", "List all available models").globals(SERVER_FLAGS),
+        Spec::new("local", "Check local model runtimes").globals(SERVER_FLAGS).params(&[
+            Param::Arg(optional("provider", "Runtime to check: ollama, lmstudio, or vllm; omit to check all")),
+        ]),
         Spec::new("stats", "Show shareable usage statistics").globals(SERVER_FLAGS).params(&[
             Param::Flag(int("days", "Show the last N days; 0 means today").check(Check::AtLeast(0))),
             Param::Flag(int("year", "Show a calendar year").check(Check::Between(1970, 9999))),
@@ -430,7 +433,7 @@ pub static ROOT: Spec = Spec::new("opencode", "OpenCode command line interface")
             PROMPT,
             Param::Flag(boolean("demo", "").hidden()),
         ]),
-        Spec::new("run", "Run OpenCode with a message").globals(SERVER_FLAGS).params(&[
+        Spec::new("run", "Run KAOS Code with a message").globals(SERVER_FLAGS).params(&[
             Param::Arg(variadic("message", "Message to send", 0, None)),
             CONTINUE,
             SESSION,
@@ -641,6 +644,7 @@ pub enum Command {
     Mcp(McpArgs),
     Plugin(PluginArgs),
     Models,
+    Local(LocalArgs),
     Stats(StatsArgs),
     Mini(MiniArgs),
     Run(RunArgs),
@@ -785,6 +789,11 @@ pub enum PluginCommand {
     Check,
     Update,
     Remove,
+}
+
+#[derive(Debug)]
+pub struct LocalArgs {
+    pub provider: Option<String>,
 }
 
 #[derive(Debug)]
@@ -1057,6 +1066,7 @@ fn command(path: &[&str], v: &mut Values) -> Option<Command> {
             },
         }),
         ["models"] => Command::Models,
+        ["local"] => Command::Local(LocalArgs { provider: v.string("provider") }),
         ["stats"] => Command::Stats(StatsArgs {
             days: v.int("days").map(saturate),
             year: v.int("year").map(saturate),

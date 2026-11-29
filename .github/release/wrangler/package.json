@@ -1,4 +1,5 @@
 {
+  "name": "kaos-code-wrangler-lock",
   "private": true,
   "description": "The pinned wrangler CLI deploy-files.sh and deploy-update.sh run; npm ci --ignore-scripts installs exactly package-lock.json.",
   "dependencies": {

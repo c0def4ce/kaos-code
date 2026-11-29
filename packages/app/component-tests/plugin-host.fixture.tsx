@@ -1,8 +1,8 @@
-import type { PluginInfo, SessionMessageInfo } from "@opencode/client/promise"
-import { DialogProvider, useDialog } from "@opencode/ui/context/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Toast } from "@opencode/ui/toast"
+import type { PluginInfo, SessionMessageInfo } from "@kaos-code/client/promise"
+import { DialogProvider, useDialog } from "@kaos-code/ui/context/dialog"
+import { Icon } from "@kaos-code/ui/icon"
+import { Menu } from "@kaos-code/ui/menu"
+import { Toast } from "@kaos-code/ui/toast"
 import {
   Panel,
   type Appearance,
@@ -20,8 +20,8 @@ import {
   type Storage,
   type StoreOptions,
   type Workspaces,
-} from "@opencode/plugin/gui"
-import type { BuiltinLayout, BuiltinLocale } from "@opencode/plugin/gui/builtin"
+} from "@kaos-code/plugin/gui"
+import type { BuiltinLayout, BuiltinLocale } from "@kaos-code/plugin/gui/builtin"
 import {
   createComponent,
   createMemo,
@@ -42,14 +42,14 @@ import { Persist, persisted } from "@/runtime/persistence/storage"
 import { ServerScope } from "@/runtime/server/scope"
 import { PluginHostProvider, usePluginHost, type HostApiFactories, type PluginInput } from "../src/runtime/plugin/host"
 import { createHostApis } from "../src/runtime/plugin/host-apis"
-import type { Bridge, Entry } from "@opencode/plugin/gui/host"
+import type { Bridge, Entry } from "@kaos-code/plugin/gui/host"
 import { createRegion, RegionContent } from "../src/runtime/plugin/panels"
 import { createSessionScreenLayout } from "../src/session/screen-layout"
 import type { SessionModel } from "../src/session/model"
 import { createClosedTabs } from "../src/runtime/plugin/closed-tabs"
 import { PluginLinks, PluginSlot, PluginThemes } from "../src/runtime/plugin/render"
-import { Markdown } from "@opencode/session-ui/markdown"
-import { ThemeProvider, useTheme, type ColorScheme } from "@opencode/ui/theme/context"
+import { Markdown } from "@kaos-code/session-ui/markdown"
+import { ThemeProvider, useTheme, type ColorScheme } from "@kaos-code/ui/theme/context"
 import { persistedHandle } from "../src/runtime/plugin/stores"
 import { LanguageProvider } from "../src/runtime/i18n/language"
 import { ExtensionPlugins } from "../src/runtime/plugin/extension-plugins"
@@ -69,7 +69,7 @@ export {
   Slot,
   Store,
   Theme,
-} from "@opencode/plugin/gui"
+} from "@kaos-code/plugin/gui"
 
 export { Schema }
 
@@ -105,7 +105,7 @@ const layout: BuiltinLayout = {
   command() {},
 }
 
-const about: App = { name: "opencode", version: "", channel: "dev", platform: "desktop", packaged: false }
+const about: App = { name: "kaos-code", version: "", channel: "dev", platform: "desktop", packaged: false }
 
 const locale: BuiltinLocale = { locale: () => "en", direction: () => "ltr", setDirection() {} }
 

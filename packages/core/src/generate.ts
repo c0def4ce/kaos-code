@@ -11,19 +11,19 @@ import {
   type VideoAspectRatio,
   type VideoModel,
   type VideoStatus,
-} from "@opencode/ai/effect"
+} from "@kaos-code/ai/effect"
 import type {
   DecisionRequest,
   DecisionResult,
   ImageRequest,
   ImageResult,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Money } from "@opencode/schema/money"
-import { SessionID } from "@opencode/schema/session-id"
+} from "@kaos-code/schema/generate"
+import { Money } from "@kaos-code/schema/money"
+import { SessionID } from "@kaos-code/schema/session-id"
 import { Context, Effect, Layer, Schema, Stream } from "effect"
-import { RequestExecutor } from "@opencode/ai/route"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { RequestExecutor } from "@kaos-code/ai/route"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
 import { llmClient, requestExecutor } from "./effect/app-node-platform.js"
 import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
@@ -134,7 +134,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Generate") {}
 
 // Image and decision clients are built here, on the shared request executor, so only Generate depends on them.
 export const layer = Layer.effect(
@@ -178,7 +178,7 @@ export const layer = Layer.effect(
             model: resolved.model,
             prompt: input.prompt,
             // Gateways require session attribution even for a stateless call; no Session is stored.
-            headers: { "x-opencode-session": SessionID.create() },
+            headers: { "x-kaos-code-session": SessionID.create() },
           }),
         )
         .pipe(
@@ -360,7 +360,7 @@ function resolutionError(ref: Model.Ref, type: string, error: ModelResolver.Erro
       providerID: ref.providerID,
       modelID: ref.id,
       capability: type,
-      message: `${ref.providerID}/${ref.id} has no ${type} API opencode can call (package ${error.package})`,
+      message: `${ref.providerID}/${ref.id} has no ${type} API KAOS Code can call (package ${error.package})`,
     })
   return new InvalidRequestError({ message: error.message, field: "model" })
 }

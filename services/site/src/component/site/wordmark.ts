@@ -93,7 +93,7 @@ function timeAt(share: number) {
 // The word's letters: each one's two paths (counter, then shape), its contours for the entrance,
 // and its corners for the optional node points (each with the share of the entrance at which the
 // outline reaches it). Letters sit every 30 units: 24 wide with a one-module gap.
-const WORD = "opencode"
+const WORD = "kaoscode"
 export const SLOT = 30
 export const letters = [...WORD].map((char, index) => {
   const own = contours.filter((contour) => contour.letter === index)
@@ -114,7 +114,7 @@ export const letters = [...WORD].map((char, index) => {
   }
 })
 const home = letters.map((_, index) => index)
-// On phones (site.css, max-width 40rem) the word stacks in two lines of COLUMNS letters, "open"
+// On phones (site.css, max-width 40rem) the word stacks in two lines of COLUMNS letters, "kaos"
 // over "code", scaled up to the full width. The lines are LINE units apart, a letter's full height,
 // so the "p" descender ends level with the top of the "d" ascender. They interlock without
 // touching in any order: a descender is a letter's left stem and an ascender its right.

@@ -1,7 +1,7 @@
 export * as Workspace from "./workspace.js"
 
-import { Workspace } from "@opencode/schema/workspace"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Workspace } from "@kaos-code/schema/workspace"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
 import { eq } from "drizzle-orm"
 import {
   Cause,
@@ -116,7 +116,7 @@ export interface Options {
   readonly onIdleScheduled?: (atMs: number) => Effect.Effect<void, unknown>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Workspace") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Workspace") {}
 
 interface Connection {
   readonly driver: WorkspaceDriver.Interface

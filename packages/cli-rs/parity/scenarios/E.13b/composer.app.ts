@@ -4,7 +4,7 @@
 // output dialog, Ctrl+D kills the shell, the Terminals tab offers a new terminal, and Escape gives the prompt back.
 import { assistant, defineApp, location, session, user } from "../../lib/app"
 
-const directory = "/tmp/opencode/packages/tui"
+const directory = "/tmp/kaos-code/packages/tui"
 
 const child = (id: string, parentID: string, title: string, updated: number, agent?: string) => ({
   ...session(id, title, { updated }),
@@ -46,6 +46,7 @@ export default defineApp({
   routes: [
     { path: "/api/session/ses_p", json: { data: sessions[0] } },
     { path: "/api/session/ses_c1", json: { data: sessions[1] } },
+    { path: "/api/session/ses_c3", json: { data: sessions[3] } },
     { path: "/api/session", json: { data: sessions, cursor: {} } },
     { path: "/api/session/active", json: { data: { ses_c1: { type: "running" }, ses_c3: { type: "running" } } } },
     ...transcript("ses_p", "Ship it"),

@@ -5,8 +5,8 @@ type Provider = {
 }
 
 export function consoleProviderGroup<T extends Provider>(providers: readonly T[]) {
-  const root = providers.find((provider) => provider.id === "opencode" && provider.integrationID === "opencode")
-  const suffix = " / OpenCode"
+  const root = providers.find((provider) => provider.id === "kaos-code" && provider.integrationID === "kaos-code")
+  const suffix = " / KAOS Code"
 
   if (!root?.name.endsWith(suffix)) return
   const workspace = root.name.slice(0, -suffix.length).trim()
@@ -19,16 +19,16 @@ export function consoleProviderGroup<T extends Provider>(providers: readonly T[]
     workspace,
     prefix,
     providers: providers.filter(
-      (provider) => provider.integrationID === "opencode" && provider.name.startsWith(prefix),
+      (provider) => provider.integrationID === "kaos-code" && provider.name.startsWith(prefix),
     ),
   }
 }
 
-// A signed-in Console workspace adds its own providers next to the free `opencode` catalog.
+// A signed-in Console workspace adds its own providers next to the free `kaosCode` catalog.
 export function consoleCatalogLoaded(providers: readonly Provider[]) {
   return (
     consoleProviderGroup(providers) !== undefined ||
-    providers.some((provider) => provider.integrationID === "opencode" && provider.id !== "opencode")
+    providers.some((provider) => provider.integrationID === "kaos-code" && provider.id !== "kaos-code")
   )
 }
 

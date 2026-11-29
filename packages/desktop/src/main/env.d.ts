@@ -1,6 +1,6 @@
 interface ImportMetaEnv {
-  readonly OPENCODE_CHANNEL: string
-  readonly OPENCODE_VERSION?: string
+  readonly KAOS_CODE_CHANNEL: string
+  readonly KAOS_CODE_VERSION?: string
 }
 
 interface ImportMeta {

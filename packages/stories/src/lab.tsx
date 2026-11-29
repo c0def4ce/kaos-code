@@ -50,5 +50,5 @@ function StandaloneLab() {
   )
 }
 
-document.title = "OpenCode Lab"
+document.title = "KAOS Code Lab"
 render(StandaloneLab, document.getElementById("story-root")!)

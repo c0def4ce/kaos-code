@@ -1,4 +1,4 @@
-use opencode_api::generated::*;
+use kaos_code_api::generated::*;
 
 use crate::changes::Touched;
 use crate::core::{Effect, List, Ticket};

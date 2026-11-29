@@ -1,13 +1,14 @@
 import { createEffect, createMemo, onCleanup, untrack } from "solid-js"
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { getFilename } from "@opencode/util/path"
+import { Button } from "@kaos-code/ui/button"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@kaos-code/ui/dialog"
+import { getFilename } from "@kaos-code/util/path"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
 import { useTabs } from "@/shell/tabs/tabs"
+import { addProjects } from "@/home/projects/add"
 import {
   INITIAL_DEEP_LINK_STATE,
   transitionDeepLinks,
@@ -16,7 +17,7 @@ import {
   type DeepLinkEvent,
 } from "./machine"
 
-/** Opens the `opencode://` links the desktop app receives, for as long as the shell lives. */
+/** Opens the `kaos-code://` links the desktop app receives, for as long as the shell lives. */
 export function useDeepLinks() {
   const platform = usePlatform()
   const servers = useServers()
@@ -72,7 +73,7 @@ export function useDeepLinks() {
     if (!ctx) return
 
     opening.last = opening.last.then(async () => {
-      const project = await ctx.projects.add(link.directory)
+      const project = await addProjects(ctx, [link.directory])
 
       if (!project) return
 

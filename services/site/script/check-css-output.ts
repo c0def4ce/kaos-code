@@ -20,7 +20,8 @@ const shells: string[] = []
 for await (const file of new Glob("**/*.css").scan(root)) {
   const css = await Bun.file(path.join(root, file)).text()
   if (css.includes("--lightningcss-")) lowered.push(file)
-  if (!file.startsWith("_build/assets/")) continue
+  const asset = file.split(path.sep).join("/")
+  if (!asset.startsWith("_build/assets/")) continue
   const shell = path.basename(file).startsWith("shell-")
   if (shell) shells.push(file)
   const size = Bun.gzipSync(css, { level: 9 }).length

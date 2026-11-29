@@ -1,8 +1,8 @@
 //! Full-size image preview with navigation between attachments.
 
-use opencode_api::generated::{ExperimentalMediaGetInput, MediaHash};
-use opencode_ui::dialog::{DialogCx, FooterAction, FooterProps, layout};
-use opencode_ui::prompt_input::attach::data_uri;
+use kaos_code_api::generated::{ExperimentalMediaGetInput, MediaHash};
+use kaos_code_ui::dialog::{DialogCx, FooterAction, FooterProps, layout};
+use kaos_code_ui::prompt_input::attach::data_uri;
 use opentui::native::ImageFit;
 use opentui::widget::ImageView;
 

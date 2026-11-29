@@ -97,6 +97,7 @@ export function createInlineRename(options: {
     saving: () => selectInlineRenameSaving(state()),
     menuOpen: () => selectInlineRenameMenuOpen(state()),
     start: (value: string) => dispatch({ type: "started", value }),
+    submit: () => dispatch({ type: "submitted", currentValue: options.current() }),
     setMenu: (open: boolean) => dispatch({ type: "menu.changed", open }),
     input: (draft: string) => dispatch({ type: "input", draft }),
     blur: () => dispatch({ type: "blurred", policy: options.blurPolicy, currentValue: options.current() }),

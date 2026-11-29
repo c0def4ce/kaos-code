@@ -21,14 +21,14 @@ export function renderLlmsTxt(site: URL, set: DocsSet = latestDocs, navigation: 
   return [
     ...(set.id === "latest"
       ? [
-          "# OpenCode V2 Documentation",
+          "# KAOS Code V2 Documentation",
           "",
-          "> Official documentation for using, configuring, and building with OpenCode V2.",
+          "> Official documentation for using, configuring, and building with KAOS Code V2.",
         ]
       : [
-          "# OpenCode V1 Documentation",
+          "# KAOS Code V1 Documentation",
           "",
-          "> Documentation for OpenCode V1. The latest docs, for OpenCode V2, are at https://opencode.ai/docs/llms.txt.",
+          "> Documentation for KAOS Code V1. The latest docs, for KAOS Code V2, are at https://kaos-code.ai/docs/llms.txt.",
         ]),
     "",
     ...sections,

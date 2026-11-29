@@ -17,7 +17,7 @@ Every message has `v` and `type`. A message that shows a notification has this e
 | `sessionID` | when it is about a session            | The top-level session: the one to open on tap, and the one bells apply to.                                                      |
 | `directory` | when it is about a session            | The folder that session works in.                                                                                               |
 | `attention` | when it asks the person for something | `true`: the notification waits for an answer, as a permission or a form does. Phones whose level is `attention` get only these. |
-| `title`     | always                                | A plain title to fall back on. Today the session's title, or "OpenCode".                                                        |
+| `title`     | always                                | A plain title to fall back on. Today the session's title, or "KAOS Code".                                                        |
 | `body`      | always                                | Plain text to fall back on, at most 200 Unicode code points and never empty.                                                    |
 | `data`      | always                                | Facts for the app to build its own text from, different for each type.                                                          |
 

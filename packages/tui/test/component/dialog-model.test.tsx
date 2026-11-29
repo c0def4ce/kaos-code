@@ -9,7 +9,7 @@ test("lists models of a provider declared only in config", async () => {
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "kaos-code",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -33,10 +33,10 @@ test("lists models of a provider declared only in config", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "kaos-code",
+              name: "KAOS Code",
               activation: "auto",
-              package: "opencode",
+              package: "kaos-code",
             },
             {
               id: "ollama",
@@ -61,7 +61,7 @@ test("opens the free models list without a connection or a configured provider",
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "kaos-code",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -72,10 +72,10 @@ test("opens the free models list without a connection or a configured provider",
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "kaos-code",
+              name: "KAOS Code",
               activation: "auto",
-              package: "opencode",
+              package: "kaos-code",
             },
           ],
         })
@@ -97,7 +97,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { ...model("free"), providerID: "opencode", name: "Free Model", cost: [freeCost] },
+            { ...model("free"), providerID: "kaos-code", name: "Free Model", cost: [freeCost] },
             ...(inSession ? [{ ...model("paid"), providerID: "deepseek", name: "Paid Model" }] : []),
           ],
         })
@@ -119,7 +119,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode", activation: "auto", package: "opencode" },
+            { id: "kaos-code", name: "KAOS Code", activation: "auto", package: "kaos-code" },
             ...(inSession
               ? [{ id: "deepseek", name: "DeepSeek", integrationID: "deepseek", activation: "enabled", package: "deepseek" }]
               : []),
@@ -140,8 +140,8 @@ test("lists every provider of the integration just connected", async () => {
   await using setup = await renderLocal({
     config: { experimental: { "new-designs": true } },
     models: [
-      { ...model("zen"), providerID: "opencode", name: "Zen Model" },
-      { ...model("go"), providerID: "opencode-go", name: "Go Model" },
+      { ...model("zen"), providerID: "kaos-code", name: "Zen Model" },
+      { ...model("go"), providerID: "kaos-code-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
     fetch: (url) => {
@@ -150,9 +150,9 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
-              methods: [{ type: "oauth", label: "OpenCode account" }],
+              id: "kaos-code",
+              name: "KAOS Code",
+              methods: [{ type: "oauth", label: "KAOS Code account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
           ],
@@ -162,25 +162,25 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "Personal / OpenCode",
-              integrationID: "opencode",
+              id: "kaos-code",
+              name: "Personal / KAOS Code",
+              integrationID: "kaos-code",
               activation: "enabled",
-              package: "opencode",
+              package: "kaos-code",
             },
             {
-              id: "opencode-go",
-              name: "OpenCode Go",
-              integrationID: "opencode",
+              id: "kaos-code-go",
+              name: "KAOS Code Go",
+              integrationID: "kaos-code",
               activation: "enabled",
-              package: "opencode",
+              package: "kaos-code",
             },
             { id: "ollama", name: "Ollama", activation: "enabled", package: "openai-compatible" },
           ],
         })
     },
   })
-  setup.dialog.replace(() => <DialogModel integrationID="opencode" />)
+  setup.dialog.replace(() => <DialogModel integrationID="kaos-code" />)
   await setup.renderOnce()
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Zen Model")

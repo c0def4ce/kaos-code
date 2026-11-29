@@ -2,28 +2,28 @@ import { describe, expect } from "bun:test"
 import { SqliteClient } from "@effect/sql-sqlite-bun"
 import { DateTime, Effect, Exit, Layer, Schema, SchemaAST } from "effect"
 import { and, eq, sql } from "drizzle-orm"
-import { Agent } from "@opencode/core/agent"
-import { DatabaseMigration } from "@opencode/core/database/migration"
-import { migrations } from "@opencode/core/database/migration.gen"
-import { EffectDrizzleSqlite } from "@opencode/core/database/drizzle"
-import { KVTable } from "@opencode/core/kv/sql"
-import { Model } from "@opencode/core/model"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSearchIndex } from "@opencode/core/session/search-index"
-import { SessionMessageTable, SessionPartTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionID } from "@opencode/schema/session-id"
-import { Skill } from "@opencode/schema/skill"
-import { Global } from "@opencode/util/global"
+import { Agent } from "@kaos-code/core/agent"
+import { DatabaseMigration } from "@kaos-code/core/database/migration"
+import { migrations } from "@kaos-code/core/database/migration.gen"
+import { EffectDrizzleSqlite } from "@kaos-code/core/database/drizzle"
+import { KVTable } from "@kaos-code/core/kv/sql"
+import { Model } from "@kaos-code/core/model"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { Provider } from "@kaos-code/core/provider"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { SessionSearchIndex } from "@kaos-code/core/session/search-index"
+import { SessionMessageTable, SessionPartTable, SessionTable } from "@kaos-code/core/session/sql"
+import { SessionID } from "@kaos-code/schema/session-id"
+import { Skill } from "@kaos-code/schema/skill"
+import { Global } from "@kaos-code/util/global"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(
   Layer.mergeAll(
     SqliteClient.layer({ filename: ":memory:", disableWAL: true }),
-    Layer.succeed(Global.Service, Global.make({ data: "/nonexistent/opencode-session-search" })),
+    Layer.succeed(Global.Service, Global.make({ data: "/nonexistent/kaos-code-session-search" })),
   ),
 )
 

@@ -14,8 +14,8 @@ import {
   RcMap,
   Scope,
 } from "effect"
-import { Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Node } from "@kaos-code/util/effect/app-node"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Instance } from "./instance.js"
 import { Location } from "./location.js"
 import { LocationLifecycle } from "./location-lifecycle.js"

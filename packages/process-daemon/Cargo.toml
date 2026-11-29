@@ -1,11 +1,11 @@
 [package]
-name = "opencode-pty"
+name = "kaos-code-pty"
 version = "0.6.0"
 edition = "2024"
 rust-version = "1.90"
-description = "Persistent PTY service for OpenCode"
+description = "Persistent PTY service for KAOS Code"
 license = "MIT"
-repository = "https://github.com/anomalyco/opencode"
+repository = "https://github.com/anomalyco/kaos-code"
 links = "ghostty-vt"
 
 [dependencies]

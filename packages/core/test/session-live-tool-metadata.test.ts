@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { SessionMessage } from "@opencode/core/session/message"
-import { LiveToolMetadata } from "@opencode/core/session/runner/live-tool-metadata"
+import { Agent } from "@kaos-code/core/agent"
+import { Model } from "@kaos-code/core/model"
+import { Provider } from "@kaos-code/core/provider"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { LiveToolMetadata } from "@kaos-code/core/session/runner/live-tool-metadata"
 import { DateTime } from "effect"
 
 const id = SessionMessage.ID.create()

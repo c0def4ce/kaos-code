@@ -1,8 +1,8 @@
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use kaos_code_api::client::Client;
+use kaos_code_api::generated::{
     FileDiffInfo, FileReadInput, SessionDiffInput, SessionID, VcsBaseInput, VcsBaseOutput, VcsDiffInput, VcsDiffOutput,
 };
-use opencode_plugin::abi::{self, Host, RequestId};
+use kaos_code_plugin::abi::{self, Host, RequestId};
 
 use super::Diffs;
 use super::viewer::{Base, File, Load, Mode, Preview, Viewer, is_image};

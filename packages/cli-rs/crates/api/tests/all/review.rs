@@ -1,5 +1,5 @@
-use opencode_api::error::{DeclaredError, TaggedError};
-use opencode_api::generated::*;
+use kaos_code_api::error::{DeclaredError, TaggedError};
+use kaos_code_api::generated::*;
 use serde_json::json;
 
 #[test]

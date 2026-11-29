@@ -17,7 +17,7 @@ export const content = {
       body: "En hurtig terminalbrugerflade, der virker i enhver shell, i enhver editor og på enhver fjernserver.",
       action: "Installer",
     },
-    sdk: { body: "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer.", action: "Læs docs" },
+    sdk: { body: "Styr KAOS Code fra dine egne scripts, CI-jobs og værktøjer.", action: "Læs docs" },
     mini: {
       body: "En enkel terminalbrugerflade. Svarene lander i din scrollback, med én prompt nederst.",
       action: "Installer",
@@ -25,9 +25,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Desktopapp til macOS, Windows og Linux",
+      title: "KAOS Code | Desktopapp til macOS, Windows og Linux",
       description:
-        "Kør så mange OpenCode-agenter parallelt, som du vil, følg alle ændringer i browseren ved siden af, og fortsæt på en hvilken som helst enhed. Til macOS, Windows og Linux.",
+        "Kør så mange KAOS Code-agenter parallelt, som du vil, følg alle ændringer i browseren ved siden af, og fortsæt på en hvilken som helst enhed. Til macOS, Windows og Linux.",
       intro:
         "Kør flere agenter samtidig, hver session i sin egen fane. Gennemgå alle ændringer som diffs, kommentér på de linjer, du vil, og se resultatet i den indbyggede browser. Til macOS, Windows og Linux.",
       showcase: {
@@ -45,16 +45,16 @@ export const content = {
         },
         "extend-it": {
           title: "Udvid den",
-          body: "Forbind dine værktøjer og tjenester, så agenten kan arbejde med hvad som helst. Eller lad OpenCode bygge sine egne plugins med hver sin brugerflade i sidebaren.",
+          body: "Forbind dine værktøjer og tjenester, så agenten kan arbejde med hvad som helst. Eller lad KAOS Code bygge sine egne plugins med hver sin brugerflade i sidebaren.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile – dine kodningssessioner på telefonen",
+      title: "KAOS Code | Mobile – dine kodningssessioner på telefonen",
       description:
-        "Start og styr OpenCode-sessioner fra din telefon. Tal med agenten, mens den kører på din computer.",
+        "Start og styr KAOS Code-sessioner fra din telefon. Tal med agenten, mens den kører på din computer.",
       intro:
-        "Start og styr sessioner fra telefonen, uanset hvor du er. Ring til en session, og tal med agenten, eller åbn en session, og fortsæt, hvor du slap. OpenCode kører stadig på din egen computer.",
+        "Start og styr sessioner fra telefonen, uanset hvor du er. Ring til en session, og tal med agenten, eller åbn en session, og fortsæt, hvor du slap. KAOS Code kører stadig på din egen computer.",
       features: {
         "notify-when-done": {
           title: "Besked når færdig",
@@ -62,7 +62,7 @@ export const content = {
         },
         "pair-from-anywhere": {
           title: "Par hvor som helst",
-          body: "Forbind fra ethvert netværk med opencode pair --remote.",
+          body: "Forbind fra ethvert netværk med kaos-code pair --remote.",
         },
         "every-computer": { title: "Alle computere", body: "Skift mellem dine parrede computere med ét tryk." },
         "siri-and-shortcuts": {
@@ -70,7 +70,7 @@ export const content = {
           body: "Start et opkald eller en session fra Siri eller Kontrolcenter.",
         },
         "follow-along": { title: "Følg med", body: "Se tidslinjen opdatere, mens agenten arbejder." },
-        "your-computer": { title: "Din computer", body: "Forbinder til OpenCode, der kører på din egen maskine." },
+        "your-computer": { title: "Din computer", body: "Forbinder til KAOS Code, der kører på din egen maskine." },
         "share-sheet": { title: "Delingsmenu", body: "Del hvad som helst med en session uden at åbne appen." },
         "mute-sessions": { title: "Slå lyd fra", body: "Behold en session på listen uden at få dens notifikationer." },
       },
@@ -81,9 +81,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Terminal-UI til open source-kodningsagenten",
+      title: "KAOS Code | Terminal-UI til open source-kodningsagenten",
       description:
-        "En hurtig terminalbrugerflade til OpenCode, der virker i enhver shell, editor og på enhver fjernserver. Beskriv, hvad du vil have, se alle ændringer som diffs, og godkend kommandoer.",
+        "En hurtig terminalbrugerflade til KAOS Code, der virker i enhver shell, editor og på enhver fjernserver. Beskriv, hvad du vil have, se alle ændringer som diffs, og godkend kommandoer.",
       intro:
         "En hurtig terminalbrugerflade, der virker i enhver shell, editor og på enhver fjernserver. Beskriv med egne ord, hvad du vil have, se hver ændring som et diff med det samme, og vælg, hvilke kommandoer der kører automatisk.",
       features: {
@@ -99,7 +99,7 @@ export const content = {
           title: "Fortsæt senere",
           body: "Fortsæt den seneste session med -c eller en valgfri session med -s.",
         },
-        "one-off-runs": { title: "Enkeltkørsler", body: "opencode run sender én besked og udskriver svaret." },
+        "one-off-runs": { title: "Enkeltkørsler", body: "kaos-code run sender én besked og udskriver svaret." },
         "agents-and-commands": {
           title: "Agenter og kommandoer",
           body: "Skift agent med shift+tab, og åbn kommandolisten med ctrl+p.",
@@ -108,8 +108,8 @@ export const content = {
           title: "Autogodkend",
           body: "Kør med --auto for at tillade alle handlinger, du ikke har afvist.",
         },
-        "any-server": { title: "Enhver server", body: "Opret forbindelse til en OpenCode-server via dens URL med --server." },
-        "usage-stats": { title: "Forbrugsstatistik", body: "opencode stats viser forbrugsstatistik, du kan dele." },
+        "any-server": { title: "Enhver server", body: "Opret forbindelse til en KAOS Code-server via dens URL med --server." },
+        "usage-stats": { title: "Forbrugsstatistik", body: "kaos-code stats viser forbrugsstatistik, du kan dele." },
       },
       showcase: {
         "ask-in-plain-words": {
@@ -124,30 +124,30 @@ export const content = {
           title: "Tilpas terminalen",
           body: "Skift tema med et tastetryk. Vælg mellem standardtemaet, tokyonight og flere andre.",
         },
-        mini: { title: "Mini", body: "Kør opencode mini, så lander svarene direkte i din scrollback." },
+        mini: { title: "Mini", body: "Kør kaos-code mini, så lander svarene direkte i din scrollback." },
       },
     },
     sdk: {
-      title: "OpenCode | TypeScript-SDK til scripts, CI-jobs og værktøjer",
+      title: "KAOS Code | TypeScript-SDK til scripts, CI-jobs og værktøjer",
       description:
-        "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer. Den typesikre TypeScript-klient opretter sessioner, sender prompts og streamer alle hændelser i realtid.",
+        "Styr KAOS Code fra dine egne scripts, CI-jobs og værktøjer. Den typesikre TypeScript-klient opretter sessioner, sender prompts og streamer alle hændelser i realtid.",
       intro:
-        "Styr OpenCode fra dine egne scripts, CI-jobs og værktøjer. SDK'et kører OpenCode i din proces med din konfiguration og dine modeller. Den typesikre klient opretter sessioner, sender prompts og streamer alle hændelser.",
+        "Styr KAOS Code fra dine egne scripts, CI-jobs og værktøjer. SDK'et kører KAOS Code i din proces med din konfiguration og dine modeller. Den typesikre klient opretter sessioner, sender prompts og streamer alle hændelser.",
       features: {
         "typescript-client": {
           title: "TypeScript-klient",
-          body: "Anmodninger og hændelser med typer og samme værdier som @opencode/client.",
+          body: "Anmodninger og hændelser med typer og samme værdier som @kaos-code/client.",
         },
         "sessions-from-code": {
           title: "Sessioner fra kode",
           body: "Opret sessioner, og send prompts fra et hvilket som helst script.",
         },
-        "any-model": { title: "Enhver model", body: "Bruger de modeller, du har sat op i OpenCode." },
+        "any-model": { title: "Enhver model", body: "Bruger de modeller, du har sat op i KAOS Code." },
         "npm-or-bun": {
           title: "npm eller bun",
-          body: "Installer det med npm i @opencode/sdk eller bun add @opencode/sdk.",
+          body: "Installer det med npm i @kaos-code/sdk eller bun add @kaos-code/sdk.",
         },
-        "in-process-host": { title: "In-process-host", body: "Kører OpenCode i hukommelsen, uden at gå via netværket." },
+        "in-process-host": { title: "In-process-host", body: "Kører KAOS Code i hukommelsen, uden at gå via netværket." },
         "your-plugins": {
           title: "Dine plugins",
           body: "Send dine egne plugins med, når du opretter in-process-hosten.",
@@ -158,13 +158,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Kør OpenCode i et Cloudflare Durable Object på Workers.",
+          body: "Kør KAOS Code i et Cloudflare Durable Object på Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Ret CI-fejl fra kode",
-          body: "Et kort script beder OpenCode rette de tests, der fejler, og kører dem igen.",
+          body: "Et kort script beder KAOS Code rette de tests, der fejler, og kører dem igen.",
         },
         "follow-every-step": {
           title: "Følg hvert trin",
@@ -172,20 +172,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Byg dine egne værktøjer",
-          body: "Kobl OpenCode til bots, dashboards og arbejdsgange med få linjer kode.",
+          body: "Kobl KAOS Code til bots, dashboards og arbejdsgange med få linjer kode.",
         },
         "in-your-process": {
           title: "I din proces",
-          body: "Kører OpenCode i din proces med din konfiguration og dine modeller.",
+          body: "Kører KAOS Code i din proces med din konfiguration og dine modeller.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, en minimal terminalbrugerflade til agenten",
+      title: "KAOS Code | Mini, en minimal terminalbrugerflade til agenten",
       description:
-        "Mini kører OpenCode i en enkel terminalbrugerflade. Svarene lander i terminalens egen scrollback, så kun en prompt og en statuslinje bliver stående nederst.",
+        "Mini kører KAOS Code i en enkel terminalbrugerflade. Svarene lander i terminalens egen scrollback, så kun en prompt og en statuslinje bliver stående nederst.",
       intro:
-        "En enkel terminalbrugerflade til OpenCode. Kør opencode mini, så lander svarene direkte i terminalens egen scrollback. Rul, søg og kopiér som med alt andet output. Kun prompten og en statuslinje bliver stående nederst.",
+        "En enkel terminalbrugerflade til KAOS Code. Kør kaos-code mini, så lander svarene direkte i terminalens egen scrollback. Rul, søg og kopiér som med alt andet output. Kun prompten og en statuslinje bliver stående nederst.",
       features: {
         "your-scrollback": { title: "Din scrollback", body: "Svarene vises i terminalens almindelige historik." },
         "one-prompt": { title: "Én prompt", body: "Agent, model, kontekst og pris på én statuslinje." },
@@ -198,7 +198,7 @@ export const content = {
           title: "Fortsæt senere",
           body: "Fortsæt den seneste session med -c eller en valgfri session med -s.",
         },
-        "same-opencode": { title: "Samme OpenCode", body: "Samme server, agenter og modeller som de andre apps." },
+        "same-kaos-code": { title: "Samme KAOS Code", body: "Samme server, agenter og modeller som de andre apps." },
         agents: { title: "Agenter", body: "Skift agent direkte fra prompten." },
         compact: { title: "Komprimer", body: "Komprimer en lang session med /compact." },
       },
@@ -206,15 +206,15 @@ export const content = {
   },
   extensionCard: {
     name: "Udvidelser",
-    body: "Brug OpenCode i VS Code eller i Zed og andre editorer via ACP.",
+    body: "Brug KAOS Code i VS Code eller i Zed og andre editorer via ACP.",
     action: "Installer",
   },
   extensions: {
     browse: {
       body: "Giv agenter adgang til den browser, du bruger til daglig.",
-      title: "OpenCode | Browse giver kodningsagenter adgang til din egen browser",
+      title: "KAOS Code | Browse giver kodningsagenter adgang til din egen browser",
       description:
-        "Med Browse kan OpenCode og andre MCP-klienter bruge din egen browser. Agenter kan læse, klikke, skrive, tage skærmbilleder og optage faner. Du tager selv over, når du skal logge ind eller bekræfte med 2FA.",
+        "Med Browse kan KAOS Code og andre MCP-klienter bruge din egen browser. Agenter kan læse, klikke, skrive, tage skærmbilleder og optage faner. Du tager selv over, når du skal logge ind eller bekræfte med 2FA.",
       intro:
         "En MCP-server og en Chromium-udvidelse, så dine agenter kan bruge din egen browser med dine faner, login og udvidelser. Agenterne åbner grupper af faner i baggrunden, så de ikke forstyrrer dig. De kan læse sider, klikke, skrive, tage skærmbilleder og optage faner. Skal du logge ind, bekræfte med 2FA eller betale, får du fanen tilbage. Agenterne fortsætter, når du klikker på Continue.",
       features: {
@@ -234,7 +234,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Enhver MCP-klient",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed og mange flere.",
+          body: "KAOS Code, Claude Code, Cursor, Codex, Zed og mange flere.",
         },
         "all-your-logins": {
           title: "Allerede logget ind",
@@ -257,9 +257,9 @@ export const content = {
   },
   getStarted: {
     title: "Kom i gang",
-    lead: "Download OpenCode, og brug de gratis modeller. Det er den nemmeste måde at starte på, og du behøver ingen konto. Brug dit eget abonnement eller OpenCode Go, hvis du vil have mere.",
+    lead: "Download KAOS Code, og brug de gratis modeller. Det er den nemmeste måde at starte på, og du behøver ingen konto. Brug dit eget abonnement eller KAOS Code Go, hvis du vil have mere.",
     phrases: {
-      "download-opencode": { text: "downloade OpenCode" },
+      "download-kaos-code": { text: "downloade KAOS Code" },
       "free-models": { text: "gratis modeller" },
       "your-own-subscription": { text: "dit eget abonnement" },
       "a-subscription-you-already-have": { text: "et abonnement, du allerede har" },
@@ -269,30 +269,30 @@ export const content = {
       download: { title: "Download", line: "Desktop, terminal eller mobil." },
       "use-free-models": {
         title: "Brug gratis modeller",
-        line: "OpenCode har gratis modeller, du kan bruge uden en konto.",
+        line: "KAOS Code har gratis modeller, du kan bruge uden en konto.",
       },
       "add-more-models": {
         title: "Tilføj flere modeller",
-        line: "Brug dit eget abonnement, eller få udvalgte modeller med OpenCode Go fra $10/måned.",
+        line: "Brug dit eget abonnement, eller få udvalgte modeller med KAOS Code Go fra $10/måned.",
       },
     },
     sentence:
-      "Download OpenCode, og start med de gratis modeller. Brug dit eget abonnement eller OpenCode Go, når du vil have mere.",
+      "Download KAOS Code, og start med de gratis modeller. Brug dit eget abonnement eller KAOS Code Go, når du vil have mere.",
   },
   byos: {
     title: "Brug dit eget abonnement",
     headline: "Brug de abonnementer, du allerede har.",
-    line: "Log ind med dit abonnement på ChatGPT Plus, ChatGPT Pro eller GitHub Copilot. Du kan også bruge et OpenCode-abonnement.",
+    line: "Log ind med dit abonnement på ChatGPT Plus, ChatGPT Pro eller GitHub Copilot. Du kan også bruge et KAOS Code-abonnement.",
     yours: { label: "Dit abonnement", items: { "chatgpt-plus-pro": { name: "ChatGPT Plus/Pro" } } },
-    planLinks: ["OpenCode-abonnement"],
-    ours: { label: "OpenCode-abonnementer" },
+    planLinks: ["KAOS Code-abonnement"],
+    ours: { label: "KAOS Code-abonnementer" },
   },
   brand: {
     hero: { copy: { text: "Regler til din agent", copied: "Regler kopieret" } },
     naming: {
       title: "Navn",
-      body: "Skriv OpenCode i ét ord med stort O og stort C. Skriv ikke Opencode, Open Code, OpenCode AI eller Open-Code.",
-      code: "Brug kun `opencode` med små bogstaver i kode og pakkenavne, som `opencode-figma` eller `@acme/opencode-plugin`.",
+      body: "Skriv KAOS Code i ét ord med stort O og stort C. Skriv ikke Opencode, Open Code, KAOS Code AI eller Open-Code.",
+      code: "Brug kun `kaos-code` med små bogstaver i kode og pakkenavne, som `kaos-code-figma` eller `@acme/kaos-code-plugin`.",
     },
     families: {
       logo: {
@@ -307,7 +307,7 @@ export const content = {
       },
       wordmark: {
         title: "Ordmærke",
-        body: "Det fulde navn skrevet med OpenCodes egne bogstaver. Brug ordmærket, hvor der er plads til hele navnet.",
+        body: "Det fulde navn skrevet med KAOS Codes egne bogstaver. Brug ordmærket, hvor der er plads til hele navnet.",
         assets: { light: { name: "Lyst" }, dark: { name: "Mørkt" } },
       },
       "simple-wordmark": {
@@ -407,49 +407,49 @@ export const content = {
     },
     integrations: {
       title: "Integrationer",
-      body: "Hvis dit plugin, din udbyder eller dit værktøj virker med OpenCode, eller dit projekt er bygget med det, må du gerne skrive det. Brug et badge eller en kombination med partnerlogo, og vælg et navn, der gør det klart, at projektet er dit.",
+      body: "Hvis dit plugin, din udbyder eller dit værktøj virker med KAOS Code, eller dit projekt er bygget med det, må du gerne skrive det. Brug et badge eller en kombination med partnerlogo, og vælg et navn, der gør det klart, at projektet er dit.",
       badges: {
-        body: "Sæt et badge i din README, i dokumentationen eller på dit website, og lad det linke til opencode.ai. Vælg den lyse eller mørke fil efter din baggrund (HTML-versionen skifter automatisk). Ændr ikke farverne eller teksten.",
+        body: "Sæt et badge i din README, i dokumentationen eller på dit website, og lad det linke til kaos-code.ai. Vælg den lyse eller mørke fil efter din baggrund (HTML-versionen skifter automatisk). Ændr ikke farverne eller teksten.",
         sizes: "Alle varianter fås i 20, 32 og 44px (Shields kun i 20px) som SVG og som PNG i 2× opløsning.",
-        mono: "Hver fil fås også med tekst i OpenMono. Sæt -mono før filendelsen, som i opencode-works-with-a-light-20-mono.svg, eller -mono-caps for store bogstaver i OpenMono.",
+        mono: "Hver fil fås også med tekst i OpenMono. Sæt -mono før filendelsen, som i kaos-code-works-with-a-light-20-mono.svg, eller -mono-caps for store bogstaver i OpenMono.",
         groups: {
           "works-with": {
             title: "Virker med",
-            alt: "Virker med OpenCode",
-            body: "Til plugins, udbydere og værktøjer, der kører med OpenCode.",
+            alt: "Virker med KAOS Code",
+            body: "Til plugins, udbydere og værktøjer, der kører med KAOS Code.",
           },
-          "built-with": { title: "Bygget med", alt: "Bygget med OpenCode", body: "Til projekter lavet med OpenCode." },
+          "built-with": { title: "Bygget med", alt: "Bygget med KAOS Code", body: "Til projekter lavet med KAOS Code." },
         },
         styles: { a: { name: "Ramme" }, c: { name: "Celler" }, f: { name: "Udfyldt" }, g: { name: "Shields" } },
       },
       lockup: {
         title: "Kombination med partnerlogo",
-        body: "Sæt OpenCode-logoet og partnerens logo ved siden af hinanden med et × imellem. Lad der være 3 stregers afstand på hver side af ×, skalér partnerens logo, så det ser lige så højt ud som OpenCode-logoet, og hold frirum omkring hele kombinationen.",
+        body: "Sæt KAOS Code-logoet og partnerens logo ved siden af hinanden med et × imellem. Lad der være 3 stregers afstand på hver side af ×, skalér partnerens logo, så det ser lige så højt ud som KAOS Code-logoet, og hold frirum omkring hele kombinationen.",
       },
       naming: {
         title: "Navngiv dit projekt",
         body: "Start med dit eget navn, så det er tydeligt, at projektet er dit.",
-        rule: "Skriv `Linear for OpenCode`, eller kald pakken `opencode-linear`. Skriv ikke `OpenCode Linear` eller `Linear by OpenCode`.",
+        rule: "Skriv `Linear for KAOS Code`, eller kald pakken `kaos-code-linear`. Skriv ikke `KAOS Code Linear` eller `Linear by KAOS Code`.",
       },
     },
     trademarks: {
       title: "Varemærker",
-      body: "OpenCode og OpenCode-logoet er Anomalys varemærker. Brug dem ikke til at antyde, at Anomaly støtter eller sponsorerer dig, i dit produkt- eller firmanavn eller på merchandise uden tilladelse.",
+      body: "KAOS Code og KAOS Code-logoet er Anomalys varemærker. Brug dem ikke til at antyde, at Anomaly støtter eller sponsorerer dig, i dit produkt- eller firmanavn eller på merchandise uden tilladelse.",
       contact: { before: "Spørgsmål kan sendes til " },
     },
   },
   press: {
-    title: "OpenCode | Pressekit med fakta og brandmateriale",
+    title: "KAOS Code | Pressekit med fakta og brandmateriale",
     description:
-      "OpenCodes pressekit med fakta om OpenCode og virksomheden bag, Anomaly. Her finder du også logoer og ordmærker til download og kontaktoplysninger til pressen.",
-    hero: { title: "Presse", body: "Fakta, brandmateriale og kontaktoplysninger til dig, der skriver om OpenCode og Anomaly." },
+      "KAOS Codes pressekit med fakta om KAOS Code og virksomheden bag, Anomaly. Her finder du også logoer og ordmærker til download og kontaktoplysninger til pressen.",
+    hero: { title: "Presse", body: "Fakta, brandmateriale og kontaktoplysninger til dig, der skriver om KAOS Code og Anomaly." },
     company: {
       title: "Om Anomaly",
-      lead: "Anomaly er virksomheden bag OpenCode. Anomaly bygger open source-værktøjer til udviklere.",
+      lead: "Anomaly er virksomheden bag KAOS Code. Anomaly bygger open source-værktøjer til udviklere.",
       more: "Andre projekter er bl.a. SST og OpenTUI, alle open source på [GitHub](github).",
       learnMore: "Læs mere på [anoma.ly](site).",
       projects: {
-        opencode: {
+        "kaos-code": {
           body: "Open source-kodningsagenten med apps til desktop, terminal og mobil og et SDK. MIT-licenseret, over 220.000 GitHub-stjerner.",
         },
         sst: {
@@ -457,7 +457,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Et bibliotek til terminalbrugerflader i TypeScript, React eller Solid med en kerne i Zig. OpenCode bruger det i produktion. Over 13.000 GitHub-stjerner.",
+          body: "Et bibliotek til terminalbrugerflader i TypeScript, React eller Solid med en kerne i Zig. KAOS Code bruger det i produktion. Over 13.000 GitHub-stjerner.",
         },
         "models-dev": {
           body: "En open source-database med specifikationer, priser og funktioner for AI-modeller og et offentligt API. Den indeholder over 8.900 modeller fra over 200 udbydere.",
@@ -471,30 +471,30 @@ export const content = {
       },
     },
     about: {
-      title: "Om OpenCode",
-      body: "Korte og lange beskrivelser af OpenCode og produkterne, lige til at kopiere.",
+      title: "Om KAOS Code",
+      body: "Korte og lange beskrivelser af KAOS Code og produkterne, lige til at kopiere.",
       boilerplate: {
-        long: "OpenCode er en open source-kodningsagent. Den findes som desktopapp, terminal-UI, mobilapp og SDK og virker med modeller fra enhver udbyder, bl.a. Claude, GPT og Gemini. OpenCode er MIT-licenseret og lavet af Anomaly. Den har over 220.000 GitHub-stjerner og mere end 1.000 bidragydere, og over 22 millioner udviklere bruger den hver måned.",
+        long: "KAOS Code er en open source-kodningsagent. Den findes som desktopapp, terminal-UI, mobilapp og SDK og virker med modeller fra enhver udbyder, bl.a. Claude, GPT og Gemini. KAOS Code er MIT-licenseret og lavet af Anomaly. Den har over 220.000 GitHub-stjerner og mere end 1.000 bidragydere, og over 22 millioner udviklere bruger den hver måned.",
         short:
-          "OpenCode er en open source-kodningsagent fra Anomaly med apps til desktop, terminal og mobil og et SDK.",
+          "KAOS Code er en open source-kodningsagent fra Anomaly med apps til desktop, terminal og mobil og et SDK.",
       },
       products: {
-        "opencode-console": {
-          name: "OpenCode Console",
-          long: "OpenCode Console er webappen, hvor udviklere og teams køber og styrer adgangen til AI-modeller for OpenCode og andre kodningsagenter. Her får du inferens til frontier- og open weight-modeller, afregnet pr. anmodning fra forudbetalt kredit, samt OpenCode Go-abonnementer. Teams får arbejdsområder med rollerne Member, Admin og Owner, forbrugsgrænser for hele arbejdsområdet og pr. bruger, single sign-on med Okta, Microsoft Entra ID eller Google Workspace samt SCIM. Console understøtter over 30 udbydere, så teams kan forbinde de udbyderkonti, de allerede har. Det er valgfrit at bruge OpenCodes inferens. Find Console på opencode.ai/console.",
+        "kaos-code-console": {
+          name: "KAOS Code Console",
+          long: "KAOS Code Console er webappen, hvor udviklere og teams køber og styrer adgangen til AI-modeller for KAOS Code og andre kodningsagenter. Her får du inferens til frontier- og open weight-modeller, afregnet pr. anmodning fra forudbetalt kredit, samt KAOS Code Go-abonnementer. Teams får arbejdsområder med rollerne Member, Admin og Owner, forbrugsgrænser for hele arbejdsområdet og pr. bruger, single sign-on med Okta, Microsoft Entra ID eller Google Workspace samt SCIM. Console understøtter over 30 udbydere, så teams kan forbinde de udbyderkonti, de allerede har. Det er valgfrit at bruge KAOS Codes inferens. Find Console på kaos-code.ai/console.",
           short:
-            "OpenCode Console er Anomalys webapp med adgang til AI-modeller betalt efter forbrug, OpenCode Go-abonnementer og værktøjer til teams som budgetter og single sign-on.",
+            "KAOS Code Console er Anomalys webapp med adgang til AI-modeller betalt efter forbrug, KAOS Code Go-abonnementer og værktøjer til teams som budgetter og single sign-on.",
         },
-        "opencode-go": {
-          long: "OpenCode Go er et abonnement til udviklere, der vil have kodningsmodeller til en fast månedspris. Go koster $10/måned, Go Plus koster $40/måned med højere grænser, og Go Teams koster $20/medlem/måned. Hvert abonnement har et udvalg af modeller testet til agentisk kodning. Forbrugsgrænserne er månedlige beløb i dollars for hver model med rullende kvoter på 20 % af månedsgrænsen pr. 5 timer og 50 % pr. uge. Du kan tilføje kredit, betale ekstra forbrug fra din saldo og opsige når som helst. Go virker med OpenCode og andre agenter. Find det på opencode.ai/console/go.",
+        "kaos-code-go": {
+          long: "KAOS Code Go er et abonnement til udviklere, der vil have kodningsmodeller til en fast månedspris. Go koster $10/måned, Go Plus koster $40/måned med højere grænser, og Go Teams koster $20/medlem/måned. Hvert abonnement har et udvalg af modeller testet til agentisk kodning. Forbrugsgrænserne er månedlige beløb i dollars for hver model med rullende kvoter på 20 % af månedsgrænsen pr. 5 timer og 50 % pr. uge. Du kan tilføje kredit, betale ekstra forbrug fra din saldo og opsige når som helst. Go virker med KAOS Code og andre agenter. Find det på kaos-code.ai/console/go.",
           short:
-            "OpenCode Go er et månedligt abonnement fra Anomaly til udviklere. Fra $10/måned får du månedlige forbrugsgrænser for et udvalg af kodningsmodeller.",
+            "KAOS Code Go er et månedligt abonnement fra Anomaly til udviklere. Fra $10/måned får du månedlige forbrugsgrænser for et udvalg af kodningsmodeller.",
         },
-        "opencode-data": {
-          name: "OpenCode Data",
-          long: "OpenCode Data er et offentligt dashboard, der viser, hvilke AI-modeller udviklere bruger i OpenCode, og hvordan fordelingen ændrer sig over tid. Det viser en rangliste over de mest brugte modeller, tokenforbrug, omkostninger pr. session og token, cacheandele, markedsandele og tal fordelt på lande. Tallene samles hver time, og dage og uger opgøres i UTC. Antallet af brugere og sessioner er omtrentligt. Omkostningerne beregnes ud fra listepriserne i OpenCodes modelkatalog. Journalister kan citere kilden som OpenCode Data (opencode.ai/data) med det opdateringstidspunkt, der står på siden.",
+        "kaos-code-data": {
+          name: "KAOS Code Data",
+          long: "KAOS Code Data er et offentligt dashboard, der viser, hvilke AI-modeller udviklere bruger i KAOS Code, og hvordan fordelingen ændrer sig over tid. Det viser en rangliste over de mest brugte modeller, tokenforbrug, omkostninger pr. session og token, cacheandele, markedsandele og tal fordelt på lande. Tallene samles hver time, og dage og uger opgøres i UTC. Antallet af brugere og sessioner er omtrentligt. Omkostningerne beregnes ud fra listepriserne i KAOS Codes modelkatalog. Journalister kan citere kilden som KAOS Code Data (kaos-code.ai/data) med det opdateringstidspunkt, der står på siden.",
           short:
-            "OpenCode Data er et offentligt dashboard på opencode.ai/data, der rangerer AI-modeller efter faktisk forbrug i OpenCode. Tal for tokens, omkostninger og markedsandele opdateres hver time.",
+            "KAOS Code Data er et offentligt dashboard på kaos-code.ai/data, der rangerer AI-modeller efter faktisk forbrug i KAOS Code. Tal for tokens, omkostninger og markedsandele opdateres hver time.",
         },
       },
     },
@@ -511,23 +511,23 @@ export const content = {
       items: {
         "first-release-v0-0-1": { date: "apr. 2025", text: "Første version, v0.0.1" },
         "1-million-downloads": { date: "okt. 2025", text: "Over 1 million downloads" },
-        "opencode-1-0": { date: "okt. 2025", text: "OpenCode 1.0" },
+        "kaos-code-1-0": { date: "okt. 2025", text: "KAOS Code 1.0" },
         "desktop-app-ships": { date: "dec. 2025", text: "Desktopappen udkommer" },
         "10-million-downloads": { date: "jan. 2026", text: "Over 10 millioner downloads" },
-        "opencode-2-0": { date: "sep. 2026", text: "OpenCode 2.0" },
+        "kaos-code-2-0": { date: "sep. 2026", text: "KAOS Code 2.0" },
         "220-000-github-stars": { date: "nov. 2026", text: "Over 220.000 GitHub-stjerner" },
       },
     },
     news: {
       title: "Seneste versioner",
-      intro: "OpenCode udkommer ofte. Her er de nyeste versioner med nye funktioner.",
+      intro: "KAOS Code udkommer ofte. Her er de nyeste versioner med nye funktioner.",
       changelog: { text: "Hele ændringsloggen" },
       feed: { text: "RSS-feed" },
     },
     media: {
       title: "Medier",
       intro:
-        "Stillbilleder og korte videoer fra hver app, optaget direkte i produktet. Du kan bruge dem, når du skriver om OpenCode.",
+        "Stillbilleder og korte videoer fra hver app, optaget direkte i produktet. Du kan bruge dem, når du skriver om KAOS Code.",
       note: "Alt materiale er optaget med det mørke tema. Stillbilleder og plakatbilleder er JPG'er på op til 1920 × 1080 eller 1080 × 1350 i højformat. Videoerne er MP4-klip uden lyd.",
       products: {
         desktop: {
@@ -609,10 +609,10 @@ export const content = {
     brand: {
       title: "Brand",
       before:
-        "Download OpenCode-logoerne og -ordmærkerne i én ZIP-fil. Enkelte filer, varianter og regler for brug finder du på ",
+        "Download KAOS Code-logoerne og -ordmærkerne i én ZIP-fil. Enkelte filer, varianter og regler for brug finder du på ",
       link: { text: "brandsiden" },
       usage:
-        "Du kan bruge filerne, når du skriver om OpenCode. Ændr dem ikke, og antyd ikke, at OpenCode støtter dit arbejde.",
+        "Du kan bruge filerne, når du skriver om KAOS Code. Ændr dem ikke, og antyd ikke, at KAOS Code støtter dit arbejde.",
     },
     product: {
       title: "Produkt",
@@ -623,7 +623,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "Den nyeste OpenCode-app. Ring til en session for at tale med agenten. Gennemgå og godkend derefter ændringerne fra telefonen, uanset hvor du er.",
+          body: "Den nyeste KAOS Code-app. Ring til en session for at tale med agenten. Gennemgå og godkend derefter ændringerne fra telefonen, uanset hvor du er.",
         },
         terminal: {
           name: "Terminal",
@@ -640,7 +640,7 @@ export const content = {
         press: { title: "Presse", body: "Til journalister og analytikere. Vi svarer kun på henvendelser fra medier." },
         support: {
           title: "Support",
-          body: "Få hjælp til OpenCode ved at oprette et issue eller spørge i fællesskabet. Skriv til os med spørgsmål om konto og fakturering.",
+          body: "Få hjælp til KAOS Code ved at oprette et issue eller spørge i fællesskabet. Skriv til os med spørgsmål om konto og fakturering.",
           links: { "github-issues": { text: "GitHub-issues" }, "help-anoma-ly": { text: "help@anoma.ly" } },
         },
         security: {
@@ -673,18 +673,18 @@ export const content = {
     sdk: { more: { label: "Læs SDK-dokumentationen" } },
     mini: {
       commands: { curl: { name: "Script" } },
-      lead: "Mini følger med OpenCode CLI. Brug en af disse installationsmetoder, og kør derefter opencode mini.",
+      lead: "Mini følger med KAOS Code CLI. Brug en af disse installationsmetoder, og kør derefter kaos-code mini.",
     },
   },
   pair: {
     title: "Forbind din telefon",
     cardTitle: "Par telefonen med én kommando",
     intro:
-      "OpenCode Mobile er en fjernbetjening til OpenCode på din computer. Dine sessioner fortsætter på computeren, mens du følger og styrer dem fra appen.",
+      "KAOS Code Mobile er en fjernbetjening til KAOS Code på din computer. Dine sessioner fortsætter på computeren, mens du følger og styrer dem fra appen.",
     steps: {
       "get-the-app": {
         title: "Hent appen",
-        body: "Installer OpenCode på din iPhone fra App Store, eller på din Android-telefon fra Google Play.",
+        body: "Installer KAOS Code på din iPhone fra App Store, eller på din Android-telefon fra Google Play.",
       },
       "run-this-on-your-computer": {
         title: "Kør dette på din computer",
@@ -695,12 +695,12 @@ export const content = {
         body: "Scan QR-koden med appen, eller indsæt linket. Så vises computerens seneste sessioner på telefonen.",
       },
     },
-    note: "Med --remote går forbindelsen via en OpenTunnel-adresse og virker derfor fra ethvert netværk. Er du på samme Wi-Fi, så kør opencode service set hostname 0.0.0.0 én gang og derefter opencode pair.",
+    note: "Med --remote går forbindelsen via en OpenTunnel-adresse og virker derfor fra ethvert netværk. Er du på samme Wi-Fi, så kør kaos-code service set hostname 0.0.0.0 én gang og derefter kaos-code pair.",
     facts: [
       "Parringen virker fra ethvert netværk, fordi --remote forbinder via en OpenTunnel-adresse.",
       "Linket og koden virker én gang og udløber efter 5 minutter.",
       "Lad computeren være tændt, for agenten kører der og ikke på telefonen.",
-      "Er du på samme Wi-Fi, så kør opencode service set hostname 0.0.0.0 én gang og derefter opencode pair.",
+      "Er du på samme Wi-Fi, så kør kaos-code service set hostname 0.0.0.0 én gang og derefter kaos-code pair.",
     ],
   },
   announcements: {
@@ -712,7 +712,7 @@ export const content = {
     "agents-can-now-generate-images": { text: "Agenter kan nu generere billeder.", link: "Se v2.2.1" },
     "steer-your-sessions-from-your-phone": {
       text: "Styr dine sessioner fra din telefon.",
-      link: "Mød OpenCode Mobile",
+      link: "Mød KAOS Code Mobile",
     },
     "a-refreshed-desktop-app": { text: "En fornyet desktopapp.", link: "Se nyhederne i 2.2" },
   },

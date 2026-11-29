@@ -1,15 +1,15 @@
 export * as EmbeddedHost from "./host"
 
-import { Instance } from "@opencode/core/instance/service"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import type { Plugin } from "@opencode/plugin/effect/plugin"
-import { Session } from "@opencode/core/session"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { ServerFetch } from "@opencode/server/fetch"
-import { createEmbeddedRoutes } from "@opencode/server/routes"
-import type { AppOptions, ServerOptions } from "@opencode/server/options"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { Instance } from "@kaos-code/core/instance/service"
+import { SdkPlugins } from "@kaos-code/core/plugin/sdk"
+import type { Plugin } from "@kaos-code/plugin/effect/plugin"
+import { Session } from "@kaos-code/core/session"
+import { Workspace } from "@kaos-code/core/workspace"
+import { WorkspaceDriver } from "@kaos-code/core/workspace/driver"
+import { ServerFetch } from "@kaos-code/server/fetch"
+import { createEmbeddedRoutes } from "@kaos-code/server/routes"
+import type { AppOptions, ServerOptions } from "@kaos-code/server/options"
+import type { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Context, Effect, Layer, ManagedRuntime, Scope } from "effect"
 import { layer, type LogOptions } from "../logging"
 import { OwnedFetch } from "./fetch"
@@ -25,11 +25,11 @@ export interface CreateOptions<R = never> extends AppOptions {
    * WebSocket origin checks. Removed in the next minor.
    */
   readonly cors?: ServerOptions["cors"]
-  /** @deprecated The server's `OPENCODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
+  /** @deprecated The server's `KAOS_CODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
   readonly simulation?: ServerOptions["simulation"]
 }
 
-/** Host hooks for embedding opencode on a non-default runtime profile. */
+/** Host hooks for embedding kaos-code on a non-default runtime profile. */
 export interface EmbedOptions {
   readonly overrides?: LayerNode.Replacements
 }

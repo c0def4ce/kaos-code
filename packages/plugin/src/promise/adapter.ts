@@ -1,7 +1,7 @@
-import { Tool } from "@opencode/schema/tool"
-import type { Rpc } from "@opencode/schema/rpc"
-import type { OpenCodeEvent } from "@opencode/client"
-import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@opencode/client/promise/api"
+import { Tool } from "@kaos-code/schema/tool"
+import type { Rpc } from "@kaos-code/schema/rpc"
+import type { KaosCodeEvent } from "@kaos-code/client"
+import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@kaos-code/client/promise/api"
 import { Effect, Schema, SchemaAST, Stream } from "effect"
 import type { Scope } from "effect"
 import { HttpApiEndpoint, HttpApiSchema } from "effect/http-api"
@@ -219,10 +219,10 @@ export function fromPromise(plugin: Plugin) {
     id: plugin.id,
     effect: (host) =>
       Effect.gen(function* () {
-        const [{ ClientApi }, { OpenCodeEvent }] = yield* Effect.promise(() =>
-          Promise.all([import("@opencode/protocol/client"), import("@opencode/protocol/groups/event")]),
+        const [{ ClientApi }, { KaosCodeEvent }] = yield* Effect.promise(() =>
+          Promise.all([import("@kaos-code/protocol/client"), import("@kaos-code/protocol/groups/event")]),
         )
-        const encodeOpenCodeEvent = Schema.encodeUnknownEffect(OpenCodeEvent)
+        const encodeKaosCodeEvent = Schema.encodeUnknownEffect(KaosCodeEvent)
         const AgentEndpoints = ClientApi.groups["server.agent"].endpoints
         const CommandEndpoints = ClientApi.groups["server.command"].endpoints
         const CredentialEndpoints = ClientApi.groups["server.credential"].endpoints
@@ -369,14 +369,14 @@ export function fromPromise(plugin: Plugin) {
           },
           event: {
             subscribe: <
-              Type extends Exclude<OpenCodeEvent["type"], "server.connected" | `experimental.space.${string}`>,
+              Type extends Exclude<KaosCodeEvent["type"], "server.connected" | `experimental.space.${string}`>,
             >(
               options?: SubscribeOptions<Type>,
             ) =>
               streams(
                 host.event.subscribe({ types: options?.types }).pipe(
-                  Stream.mapEffect((event) => encodeOpenCodeEvent(event)),
-                  Stream.map((event) => event as SelectedEvent<OpenCodeEvent, Type>),
+                  Stream.mapEffect((event) => encodeKaosCodeEvent(event)),
+                  Stream.map((event) => event as SelectedEvent<KaosCodeEvent, Type>),
                 ),
                 options,
               ),

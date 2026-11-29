@@ -1,6 +1,6 @@
-import { Environment } from "@opencode/core/environment/index"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Environment } from "@kaos-code/core/environment/index"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 

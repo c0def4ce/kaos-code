@@ -1,5 +1,5 @@
-import type { FileContent } from "@opencode/plugin/gui"
-import { artifactKind, type ArtifactKind } from "@opencode/util/artifact"
+import type { FileContent } from "@kaos-code/plugin/gui"
+import { artifactKind, type ArtifactKind } from "@kaos-code/util/artifact"
 
 export type ArtifactMode = "preview" | "source"
 

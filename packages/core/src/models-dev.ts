@@ -1,16 +1,16 @@
 import { Cause, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { ConfigProvider } from "@opencode/schema/config/provider"
-import { MaxTokensField, MediaInput } from "@opencode/schema/model-compatibility"
-import { ModelsDev } from "@opencode/schema/models-dev"
-import { Money } from "@opencode/schema/money"
-import { FreeformFormat } from "@opencode/schema/tool"
+import { ConfigProvider } from "@kaos-code/schema/config/provider"
+import { MaxTokensField, MediaInput } from "@kaos-code/schema/model-compatibility"
+import { ModelsDev } from "@kaos-code/schema/models-dev"
+import { Money } from "@kaos-code/schema/money"
+import { FreeformFormat } from "@kaos-code/schema/tool"
 import { App } from "./app.js"
-import { Hash } from "@opencode/util/hash"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Hash } from "@kaos-code/util/hash"
+import { FSUtil } from "@kaos-code/util/fs-util"
 import { Bus } from "./bus.js"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
+import { httpClient } from "@kaos-code/util/effect/app-node-platform"
 import { Model } from "./model.js"
 import { AISDKNative } from "./aisdk-native.js"
 import { Provider } from "./provider.js"
@@ -19,7 +19,7 @@ import { KV } from "./kv.js"
 import snapshotText from "./models-dev/snapshot.txt" with { type: "text" }
 import { isV1, toV2 } from "./models-dev/v1.js"
 
-// Only the fields opencode reads are decoded. Unknown keys are ignored, and a model that
+// Only the fields kaos-code reads are decoded. Unknown keys are ignored, and a model that
 // doesn't match is skipped rather than failing the whole catalog.
 const Price = Money.USDPerMillionTokens
 const CacheWrite = Schema.Union([Price, Schema.Record(Schema.String, Price)])
@@ -80,7 +80,12 @@ const SourceApi = Schema.Struct({
     }),
   ),
   sdk: Schema.optional(
-    Schema.Struct({ aisdk: Schema.optional(Schema.String), opencodeai: Schema.optional(Schema.String) }),
+    Schema.Struct({
+      aisdk: Schema.optional(Schema.String),
+      kaosCodeai: Schema.optional(Schema.String),
+      "kaos-codeai": Schema.optional(Schema.String),
+      opencodeai: Schema.optional(Schema.String),
+    }),
   ),
   compatibility: Schema.optional(
     Schema.Struct({
@@ -90,6 +95,7 @@ const SourceApi = Schema.Struct({
     }),
   ),
 })
+type SourceApi = typeof SourceApi.Type
 
 const SourceMode = Schema.Struct({
   service_tier: Schema.optional(Schema.String),
@@ -138,7 +144,7 @@ const SourceProvider = Schema.Struct({
   models: Schema.Record(Schema.String, Schema.Unknown),
 })
 
-// The model types opencode keeps. Only chat models are offered for sessions; the others are listed by type, realtime
+// The model types kaos-code keeps. Only chat models are offered for sessions; the others are listed by type, realtime
 // ones that answer in speech also as voice models.
 const TYPES: readonly string[] = ["chat", "decision", "image", "video", "realtime", "embedding", "transcription"]
 
@@ -200,19 +206,19 @@ type Route = {
 // These packages build their URL from provider settings (region, resource, account, project…), which
 // only happens when no baseURL is set. The catalog's URL for them is a template or SDK default.
 const BUILDS_OWN_URL = new Set([
-  "@opencode/ai/providers/amazon-bedrock",
-  "@opencode/ai/providers/azure/chat",
-  "@opencode/ai/providers/azure/images",
-  "@opencode/ai/providers/azure/messages",
-  "@opencode/ai/providers/azure/responses",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/cloudflare-workers-ai/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai/images",
-  "@opencode/ai/providers/google-vertex/gemini",
-  "@opencode/ai/providers/google-vertex/images",
-  "@opencode/ai/providers/google-vertex/messages",
+  "@kaos-code/ai/providers/amazon-bedrock",
+  "@kaos-code/ai/providers/azure/chat",
+  "@kaos-code/ai/providers/azure/images",
+  "@kaos-code/ai/providers/azure/messages",
+  "@kaos-code/ai/providers/azure/responses",
+  "@kaos-code/ai/providers/cloudflare-ai-gateway",
+  "@kaos-code/ai/providers/cloudflare-ai-gateway/decisions",
+  "@kaos-code/ai/providers/cloudflare-workers-ai",
+  "@kaos-code/ai/providers/cloudflare-workers-ai/decisions",
+  "@kaos-code/ai/providers/cloudflare-workers-ai/images",
+  "@kaos-code/ai/providers/google-vertex/gemini",
+  "@kaos-code/ai/providers/google-vertex/images",
+  "@kaos-code/ai/providers/google-vertex/messages",
   "aisdk:@jerome-benoit/sap-ai-provider-v2",
   "aisdk:watsonx-ai-provider",
 ])
@@ -279,7 +285,7 @@ const normalize = Effect.fnUntraced(function* (catalog: Record<string, unknown>,
       )
       const modes = entries(source.model.experimental?.modes, decodeMode)
       // Each service tier is a model of its own ("gpt-5.5-fast"), marked as a speed of this one. Only the request
-      // code of an @opencode/ai package knows where a tier goes in the request.
+      // code of an @kaos-code/ai package knows where a tier goes in the request.
       const tiers = Provider.isAISDK(source.route.package)
         ? []
         : [...(source.model.capabilities.service_tier ?? [])].sort((a, b) => tierRank(a) - tierRank(b))
@@ -365,6 +371,11 @@ function entries<A>(record: Record<string, unknown> | undefined, decode: (input:
   )
 }
 
+// The bundled models.dev catalog still uses its upstream key; rebranded catalogs use the KAOS Code spellings.
+function native(api: SourceApi): string | undefined {
+  return api.sdk?.kaosCodeai ?? api.sdk?.["kaos-codeai"] ?? api.sdk?.opencodeai
+}
+
 function route(
   providerID: Provider.ID,
   model: SourceModel,
@@ -372,10 +383,10 @@ function route(
   recommended: boolean,
 ): Route | undefined {
   // A chat model uses its first API with a package. Other types (image, decision…) only run through the
-  // opencode entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
+  // native entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
   // without one: a chat entrypoint loads a chat model, which can't generate images or decisions.
   const apis = entries(model.api, decodeApi).map(
-    ([protocol, entry]) => [protocol, entry, loadable(entry.sdk?.opencodeai, unknown)] as const,
+    ([protocol, entry]) => [protocol, entry, loadable(native(entry), unknown)] as const,
   )
   // A voice session starts through the model's first API, by the API's name, with no package.
   if (model.type === "realtime") {
@@ -386,22 +397,23 @@ function route(
   // A transcription model names the transcription protocol of its `transcriptions` API
   // (`protocols/openai-transcription`), which isn't a provider package: it's kept for the model's caller to load.
   if (model.type === "transcription") {
-    const api = apis.find(([protocol, entry]) => protocol === "transcriptions" && entry.sdk?.opencodeai)?.[1]
-    if (!api?.sdk?.opencodeai) return undefined
+    const api = apis.find(([protocol, entry]) => protocol === "transcriptions" && native(entry))?.[1]
+    const nativePackage = api && native(api)
+    if (!nativePackage) return undefined
     return {
       protocol: "transcriptions",
-      package: api.sdk.opencodeai,
+      package: nativePackage,
       ...(api.base_url ? { baseURL: api.base_url } : {}),
     }
   }
-  const eligible = ([, entry, opencodeai]: (typeof apis)[number]) =>
-    model.type === "chat" ? opencodeai || entry.sdk?.aisdk : opencodeai?.endsWith(`/${model.type}s`)
+  const eligible = ([, entry, nativePackage]: (typeof apis)[number]) =>
+    model.type === "chat" ? nativePackage || entry.sdk?.aisdk : nativePackage?.endsWith(`/${model.type}s`)
   const preferred = recommended ? apis.find((api) => api[0] === model.recommended_api && eligible(api)) : undefined
-  const [protocol, api, opencodeai] = preferred ?? apis.find(eligible) ?? []
+  const [protocol, api, nativePackage] = preferred ?? apis.find(eligible) ?? []
   if (!protocol || !api) return undefined
   const aisdk = api.sdk?.aisdk
   const packageName =
-    opencodeai ??
+    nativePackage ??
     (aisdk &&
       (AISDKNative.native(aisdk, {
         providerID,
@@ -431,10 +443,10 @@ function route(
   }
 }
 
-// Newer catalogs may name @opencode/ai entrypoints that older builds don't ship, so those count as no package.
-function loadable(opencodeai: string | undefined, unknown: Set<string>) {
-  const name = Provider.packageName(opencodeai)
-  if (!name?.startsWith("@opencode/ai/") || Provider.builtinPackages.has(name)) return opencodeai
+// Newer catalogs may name @kaos-code/ai entrypoints that older builds don't ship, so those count as no package.
+function loadable(kaosCodeai: string | undefined, unknown: Set<string>) {
+  const name = Provider.packageName(kaosCodeai)
+  if (!name?.startsWith("@kaos-code/ai/") || Provider.builtinPackages.has(name)) return kaosCodeai
   unknown.add(name)
   return undefined
 }
@@ -453,12 +465,12 @@ function released(date: string) {
   return Number.isFinite(time) ? time : 0
 }
 
-const COMPATIBLE = new Set(["@opencode/ai/providers/openai-compatible", "@opencode/ai/providers/anthropic-compatible"])
+const COMPATIBLE = new Set(["@kaos-code/ai/providers/openai-compatible", "@kaos-code/ai/providers/anthropic-compatible"])
 
 const zero = Money.USDPerMillionTokens.zero
 
 // Only per-token text prices are kept: per-image, per-second and similar prices have
-// no place in opencode's cost yet. Context overrides become tiers; other conditions
+// no place in KAOS Code's cost yet. Context overrides become tiers; other conditions
 // (service tier, time of day…) are left out.
 function cost(input: SourceCost | undefined): Model.Info["cost"] {
   const text = perTokenText(input)
@@ -499,7 +511,7 @@ function cost(input: SourceCost | undefined): Model.Info["cost"] {
   return [base, ...tiers.values()]
 }
 
-// Both text prices, when both are set and per token; otherwise opencode can't price the model.
+// Both text prices, when both are set and per token; otherwise KAOS Code can't price the model.
 function perTokenText(source: SourceCost | undefined) {
   const text = source?.text
   const perToken = (unit: string | undefined) => unit === undefined || unit === "token"
@@ -507,7 +519,7 @@ function perTokenText(source: SourceCost | undefined) {
   return { input: text.input, output: text.output }
 }
 
-// opencode has one cache write price: the first TTL listed, else the explicit cache's.
+// KAOS Code has one cache write price: the first TTL listed, else the explicit cache's.
 function cacheWrite(cache: typeof CachePrices.Type | undefined) {
   const first = (write: typeof CacheWrite.Type | undefined) =>
     typeof write === "object" ? Object.values(write)[0] : write
@@ -596,12 +608,12 @@ function factorAt(factor: Factor, path: readonly string[]): number {
   )
   if (node === undefined) return 1
   if (typeof node === "number") return node
-  // A cache write factor is keyed by TTL; opencode keeps the first one.
+  // A cache write factor is keyed by TTL; KAOS Code keeps the first one.
   const first = Object.values(node)[0]
   return typeof first === "number" ? first : 1
 }
 
-// v2 lists exact MIME types; opencode's capabilities use the broad kind.
+// v2 lists exact MIME types; KAOS Code's capabilities use the broad kind.
 function modality(value: string) {
   if (value === "application/pdf") return "pdf"
   const kind = value.split("/")[0]
@@ -672,7 +684,7 @@ function modelInfo(
   }
 }
 
-export { Event } from "@opencode/schema/models-dev"
+export { Event } from "@kaos-code/schema/models-dev"
 
 export interface Interface {
   readonly get: (recommended?: boolean) => Effect.Effect<readonly Snapshot[]>
@@ -687,7 +699,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/ModelsDev") {}
 
 const CatalogJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
 const decodeCatalog = (text: string) => Schema.decodeUnknownEffect(CatalogJson)(text)
@@ -703,9 +715,9 @@ const CacheMeta = Schema.Struct({
   digest: Schema.optional(Schema.String),
   etag: Schema.optional(Schema.String),
 })
-const defaultSource = "https://models.opencode.ai"
+const defaultSource = "https://models.kaos-code.ai"
 
-// The experimental v2 API, limited to the model types opencode keeps, with the hidden OpenAI subscription lists included.
+// The experimental v2 API, limited to the model types KAOS Code keeps, with the hidden OpenAI subscription lists included.
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}&include=${OPENAI_SUBSCRIPTIONS.join(",")}`
 
 export const decodeSnapshot = (text: string, recommended = false) =>

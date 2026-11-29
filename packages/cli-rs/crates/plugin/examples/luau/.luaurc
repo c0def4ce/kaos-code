@@ -1,6 +1,6 @@
 {
     "languageMode": "strict",
     "aliases": {
-        "opencode": "../../src/luau/opencode"
+        "kaos-code": "../../src/luau/kaos-code"
     }
 }

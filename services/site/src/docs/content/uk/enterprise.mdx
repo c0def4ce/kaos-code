@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Керуйте тим, які моделі, провайдери й інтеграції люди у вашій організації можуть використовувати в OpenCode."
+description: "Керуйте тим, які моделі, провайдери й інтеграції люди у вашій організації можуть використовувати в KAOS Code."
 ---
 
-Використовуйте [політики](/policies), щоб керувати тим, що OpenCode може використовувати на машинах вашої
+Використовуйте [політики](/policies), щоб керувати тим, що KAOS Code може використовувати на машинах вашої
 організації. Розміщуйте їх у керованій конфігурації, щоб користувачі й проєкти не могли їх змінити.
 
 ## Розгортання
@@ -12,17 +12,17 @@ description: "Керуйте тим, які моделі, провайдери �
 
 | Платформа | Файл                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/kaos-code/kaos-code.json` |
+| Linux    | `/etc/kaos-code/kaos-code.json`                         |
+| Windows  | `%ProgramData%\kaos-code\kaos-code.json`                |
 
-На macOS їх також можна розгорнути через MDM як керовані налаштування для домену `ai.opencode.managed`. Дивіться
+На macOS їх також можна розгорнути через MDM як керовані налаштування для домену `ai.kaos-code.managed`. Дивіться
 [розташування конфігурації](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/kaos-code/kaos-code.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://kaos-code.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "kaos-code", "effect": "deny" }],
 }
 ```
 
@@ -36,19 +36,19 @@ description: "Керуйте тим, які моделі, провайдери �
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "kaos-code", "effect": "deny" }],
 }
 ```
 
-Безкоштовний тариф — це інтеграція `opencode` без облікового запису. Облікові записи Console зі входом мають вигляд
-`opencode#<account>`, тому це правило їх не стосується.
+Безкоштовний тариф — це інтеграція `kaos-code` без облікового запису. Облікові записи Console зі входом мають вигляд
+`kaos-code#<account>`, тому це правило їх не стосується.
 
 Робочий простір Console також може пропонувати безкоштовні моделі. Щоб заблокувати їх:
 
 - У своєму робочому просторі вимкніть **Free models** на вкладці Models у Console. Дивіться
-  [Моделі OpenCode](/console/providers#opencode-models).
-- Щоб приховати безкоштовні моделі в кожному обліковому записі, задайте `OPENCODE_DISABLE_FREE_MODELS=1` у службі
-  OpenCode. Дивіться [безкоштовні моделі](/models#free-models).
+  [Моделі KAOS Code](/console/providers#kaos-code-models).
+- Щоб приховати безкоштовні моделі в кожному обліковому записі, задайте `KAOS_CODE_DISABLE_FREE_MODELS=1` у службі
+  KAOS Code. Дивіться [безкоштовні моделі](/models#free-models).
 
 ## Доступ лише до робочого простору вашої організації в Console
 
@@ -58,16 +58,16 @@ description: "Керуйте тим, які моделі, провайдери �
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "kaos-code", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "kaos-code#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` показує лише OpenCode Console, щоб люди могли увійти.
+- `/connect` показує лише KAOS Code Console, щоб люди могли увійти.
 - Працює лише ваш робочий простір. Безкоштовний тариф, особисті облікові записи Console, інші організації, API-ключі
-  зі змінних середовища й провайдери з `opencode.json` заблоковані.
+  зі змінних середовища й провайдери з `kaos-code.json` заблоковані.
 - Моделі, MCP-сервери й вебпошук вашого робочого простору працюють. Змінюйте їх у Console без повторного розгортання
   політики.
 
@@ -83,7 +83,7 @@ OpenAI.
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@kaos-code/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

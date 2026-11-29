@@ -1,6 +1,6 @@
-import { showToast } from "@opencode/ui/toast"
+import { showToast } from "@kaos-code/ui/toast"
 import { Show } from "solid-js"
-import { usePlugin } from "@opencode/plugin/gui"
+import { usePlugin } from "@kaos-code/plugin/gui"
 import { UpdaterPreferences } from "./contract"
 import type definition from "./index"
 import type en from "./i18n/en"

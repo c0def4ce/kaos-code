@@ -6,9 +6,9 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_tui::Deps;
-use opencode_ui::path::Flavor;
-use opencode_ui::prompt_input::parse::file_url;
+use kaos_code_tui::Deps;
+use kaos_code_ui::path::Flavor;
+use kaos_code_ui::prompt_input::parse::file_url;
 use serde_json::{Value, json};
 
 fn fake() -> Fake {
@@ -80,17 +80,17 @@ fn fake() -> Fake {
 struct Setup {
     harness: Harness,
     seen: Log,
-    home: opencode_util::temp::TempDir,
+    home: kaos_code_util::temp::TempDir,
 }
 
 deref_harness!(Setup);
 
 impl Setup {
     fn new() -> Self {
-        Self::with_home(opencode_util::temp::tempdir().unwrap())
+        Self::with_home(kaos_code_util::temp::tempdir().unwrap())
     }
 
-    fn with_home(home: opencode_util::temp::TempDir) -> Self {
+    fn with_home(home: kaos_code_util::temp::TempDir) -> Self {
         let fake = fake();
         let seen = fake.log();
         let deps =
@@ -324,7 +324,7 @@ fn a_mention_keeps_its_part_through_a_theme_switch() {
     assert_eq!(after.len(), 1);
     assert_eq!(after[0].range(), before.range());
     assert!(after[0].options.atomic);
-    let style = opencode_ui::code::syntax_theme(&setup.tui.page()).get("extmark.agent");
+    let style = kaos_code_ui::code::syntax_theme(&setup.tui.page()).get("extmark.agent");
     assert_eq!(after[0].options.style, style);
     assert_ne!(after[0].options.style, before.options.style);
     setup.app.type_text("now");
@@ -475,9 +475,9 @@ fn cd_completes_directories_moves_the_session_and_keeps_recents() {
 
 #[test]
 fn an_open_cd_picker_shows_the_recents_a_write_merges_back() {
-    use opencode_local::lock;
+    use kaos_code_local::lock;
 
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = kaos_code_util::temp::tempdir().unwrap();
     let state = home.path().join("state");
     std::fs::create_dir_all(state.join("latest/tui")).unwrap();
     std::fs::write(
@@ -552,7 +552,7 @@ fn an_open_list_stays_open_when_the_route_mounts_again() {
     setup.wait_for("/sessions");
     setup.app.press("down");
     let before = setup.app.render().text();
-    opencode_plugin::Host::remount(&*opencode_tui::plugins::host::host(&setup.tui));
+    kaos_code_plugin::Host::remount(&*kaos_code_tui::plugins::host::host(&setup.tui));
     assert_eq!(setup.app.render().text(), before);
     setup.app.type_text("ssions");
     setup.wait_for("/sessions");
@@ -567,7 +567,7 @@ fn a_list_typed_before_a_remounted_composer_lays_out_shows_every_row() {
         let setup = Setup::new();
         setup.app.render();
         if remount {
-            opencode_plugin::Host::remount(&*opencode_tui::plugins::host::host(&setup.tui));
+            kaos_code_plugin::Host::remount(&*kaos_code_tui::plugins::host::host(&setup.tui));
         }
         setup.app.type_text("/se");
         setup.wait_for("Open settings");
@@ -586,7 +586,7 @@ fn the_replay_settles_a_list_typed_before_its_composer_laid_out() {
         let setup = Setup::new();
         setup.app.render();
         if remount {
-            opencode_plugin::Host::remount(&*opencode_tui::plugins::host::host(&setup.tui));
+            kaos_code_plugin::Host::remount(&*kaos_code_tui::plugins::host::host(&setup.tui));
         }
         setup.app.type_text("/se");
         setup.wait_for("Open settings");
@@ -606,16 +606,16 @@ fn an_open_list_keeps_its_height_across_two_remounts_in_one_turn() {
     setup.wait_for("/sessions");
     setup.app.press("down");
     let before = setup.app.render().text();
-    let host = opencode_tui::plugins::host::host(&setup.tui);
-    opencode_plugin::Host::remount(&*host);
-    opencode_plugin::Host::remount(&*host);
+    let host = kaos_code_tui::plugins::host::host(&setup.tui);
+    kaos_code_plugin::Host::remount(&*host);
+    kaos_code_plugin::Host::remount(&*host);
     assert_eq!(setup.app.render().text(), before);
 }
 
 #[test]
 fn a_dialog_over_an_open_list_keeps_its_keys_across_a_remount() {
     let setup = Setup::new();
-    let remount = || opencode_plugin::Host::remount(&*opencode_tui::plugins::host::host(&setup.tui));
+    let remount = || kaos_code_plugin::Host::remount(&*kaos_code_tui::plugins::host::host(&setup.tui));
     setup.app.type_text("/se");
     setup.wait_for("/sessions");
     for close in ["escape", "ctrl+c"] {
@@ -644,7 +644,7 @@ fn a_file_list_keeps_its_results_and_selection_across_a_remount() {
         let searches = setup.requests("GET", "/api/fs/find").len();
         setup.app.press("down");
         if remount {
-            opencode_plugin::Host::remount(&*opencode_tui::plugins::host::host(&setup.tui));
+            kaos_code_plugin::Host::remount(&*kaos_code_tui::plugins::host::host(&setup.tui));
         }
         let again =
             setup.app.wait_until(Duration::from_millis(200), || setup.requests("GET", "/api/fs/find").len() > searches);
@@ -681,18 +681,24 @@ fn frecency_file_is_shared_with_typescript() {
         &[&state, Path::new("/project")],
         &json!(["src/main.rs", "README.md"]),
     );
-    assert_eq!(frequencies, json!({ "/project/src/main.rs": 3, "/project/README.md": 1 }));
+    let main = Flavor::NATIVE.resolve(&["/project", "src/main.rs"]);
+    let readme = Flavor::NATIVE.resolve(&["/project", "README.md"]);
+    let mut expected = serde_json::Map::new();
+    expected.insert(main.clone(), json!(3));
+    expected.insert(readme, json!(1));
+    assert_eq!(frequencies, Value::Object(expected));
     let typescript = std::fs::read_to_string(state.join("frecency.jsonl")).unwrap();
     assert_eq!(typescript.lines().next(), rust.lines().nth(1));
     assert_eq!(typescript.lines().count(), 3, "{typescript}");
 
-    let home = opencode_util::temp::TempDir::new().unwrap();
+    let home = kaos_code_util::temp::TempDir::new().unwrap();
     std::fs::create_dir_all(home.path().join("state")).unwrap();
     std::fs::copy(state.join("frecency.jsonl"), home.path().join("state/frecency.jsonl")).unwrap();
     let again = Setup::with_home(home);
     mention_main(&again);
     let written = again.wait_file("frecency.jsonl", "\"frequency\":4");
     let last: Value = serde_json::from_str(written.lines().last().unwrap()).unwrap();
-    assert_eq!((last["path"].clone(), last["frequency"].clone()), (json!("/project/src/main.rs"), json!(4)));
+    let main = Flavor::NATIVE.resolve(&["/project", "src/main.rs"]);
+    assert_eq!((last["path"].clone(), last["frequency"].clone()), (json!(main), json!(4)));
     assert_eq!(written.lines().count(), 3, "{written}");
 }

@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
-import type { Job } from "@opencode/core/job"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { SubagentCompletion } from "@opencode/core/session/subagent-completion"
+import type { Job } from "@kaos-code/core/job"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { SessionSchema } from "@kaos-code/core/session/schema"
+import { SubagentCompletion } from "@kaos-code/core/session/subagent-completion"
 import { Effect } from "effect"
 import { it } from "./lib/effect"
 

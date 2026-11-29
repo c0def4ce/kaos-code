@@ -1,9 +1,9 @@
 // `vite dev` without the database variables: the home page reads the live site's public JSON
-// (opencode.ai/data/index.json) and maps it back to HomePageData, so UI work needs no credentials.
+// (kaos-code.ai/data/index.json) and maps it back to HomePageData, so UI work needs no credentials.
 // The JSON leaves out new models and lab paths, so those sections render empty.
 import type { HomePageData } from "./page-data"
 
-const source = "https://opencode.ai/data/index.json"
+const source = "https://kaos-code.ai/data/index.json"
 const DAY_MS = 86_400_000
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 

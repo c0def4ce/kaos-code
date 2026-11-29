@@ -1,7 +1,7 @@
 //! Jump to, revert, copy, or fork from a user message.
 
-use opencode_api::generated::{SessionMessageAssistantContentItem, SessionMessageID, SessionRevertStageInput};
-use opencode_ui::dialog::Dialogs;
+use kaos_code_api::generated::{SessionMessageAssistantContentItem, SessionMessageID, SessionRevertStageInput};
+use kaos_code_ui::dialog::Dialogs;
 
 use crate::prelude::*;
 

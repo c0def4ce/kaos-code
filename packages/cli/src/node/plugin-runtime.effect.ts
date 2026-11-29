@@ -9,10 +9,10 @@ import {
   Provider,
   Reference,
   Skill,
-} from "@opencode/plugin/effect"
-import { Tool } from "@opencode/schema/tool"
+} from "@kaos-code/plugin/effect"
+import { Tool } from "@kaos-code/schema/tool"
 
-const key = Symbol.for("opencode.plugin.v2.effect")
+const key = Symbol.for("kaos-code.plugin.v2.effect")
 ;(globalThis as typeof globalThis & { [key]?: unknown })[key] = {
   Agent,
   Command,

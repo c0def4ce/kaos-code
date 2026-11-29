@@ -1,32 +1,32 @@
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Stream } from "effect"
-import { Config } from "@opencode/core/config"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ArtifactTools } from "@opencode/core/tool/plugin/artifact"
-import { AutomationTools } from "@opencode/core/tool/plugin/automation"
-import { ImageGenerateTool } from "@opencode/core/tool/plugin/image-generate"
-import { VideoGenerateTool } from "@opencode/core/tool/plugin/video-generate"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { SessionInterruptTool } from "@opencode/core/tool/plugin/session-interrupt"
+import { Config } from "@kaos-code/core/config"
+import { Document, Event, Info } from "@kaos-code/schema/config"
+import { ConfigExperimental } from "@kaos-code/schema/config/experimental"
+import { PluginHost } from "@kaos-code/core/plugin/host"
+import { ArtifactTools } from "@kaos-code/core/tool/plugin/artifact"
+import { AutomationTools } from "@kaos-code/core/tool/plugin/automation"
+import { ImageGenerateTool } from "@kaos-code/core/tool/plugin/image-generate"
+import { VideoGenerateTool } from "@kaos-code/core/tool/plugin/video-generate"
+import { WebSearchTool } from "@kaos-code/core/tool/plugin/websearch"
+import { SessionInterruptTool } from "@kaos-code/core/tool/plugin/session-interrupt"
 import { PluginTestLayer } from "./fixture"
 import { drain } from "../lib/clock"
-import { App } from "@opencode/core/app"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Flag } from "@opencode/core/flag"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Plugin } from "@opencode/core/plugin"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Tool } from "@opencode/core/tool"
-import { TodoTool } from "@opencode/core/tool/plugin/todo"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
+import { App } from "@kaos-code/core/app"
+import { ConfigPluginSource } from "@kaos-code/core/config/plugin/source"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Flag } from "@kaos-code/core/flag"
+import { Instance } from "@kaos-code/core/instance"
+import { Location } from "@kaos-code/core/location"
+import { LocationServiceMap } from "@kaos-code/core/location-services"
+import { Plugin } from "@kaos-code/core/plugin"
+import { SdkPlugins } from "@kaos-code/core/plugin/sdk"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Tool } from "@kaos-code/core/tool"
+import { TodoTool } from "@kaos-code/core/tool/plugin/todo"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Global } from "@kaos-code/util/global"
+import { Npm } from "@kaos-code/util/npm"
 import { Bus } from "../../src/bus"
 import { Database } from "../../src/database/database"
 import { tempGlobalLayer } from "../fixture/global"
@@ -104,7 +104,7 @@ describe("PluginInternal flags", () => {
         Effect.provide(locations.get(Location.Ref.make({ directory: AbsolutePath.make(directory.path) }))),
       )
 
-      expect(registered).toContain("opencode_artifact_create")
+      expect(registered).toContain("kaos_code_artifact_create")
       expect(registered).toContain("shell")
       expect(registered).not.toContain(TodoTool.name)
       expect(direct).not.toContain("shell")
@@ -155,7 +155,7 @@ describe("Flag-driven tool reloads", () => {
       yield* drain
       expect(builds.count).toBe(initial + 1)
       expect((yield* tools.list()).map((tool) => tool.id)).toContain(TodoTool.name)
-      expect((yield* tools.list()).map((tool) => tool.id)).toContain("opencode_artifact_create")
+      expect((yield* tools.list()).map((tool) => tool.id)).toContain("kaos_code_artifact_create")
       expect((yield* toolDefinitions(tools)).map((tool) => tool.name)).not.toContain("websearch")
 
       yield* config.setEntries([])

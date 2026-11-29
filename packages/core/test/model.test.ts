@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
+import { Model } from "@kaos-code/core/model"
+import { Provider } from "@kaos-code/core/provider"
 
 describe("Model.parse", () => {
   test.each([

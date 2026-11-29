@@ -19,7 +19,7 @@ const slugs = {
     "nb/config",
   ],
 }
-const route = (path: string, accept = "text/html") => docsRoute(new URL(path, "https://opencode.ai"), accept, slugs)
+const route = (path: string, accept = "text/html") => docsRoute(new URL(path, "https://kaos-code.ai"), accept, slugs)
 const page = (slug: string, markdown = false, locale: "en" | "zh" | "ar" | "ja" = "en") => ({
   type: "page" as const,
   set: latestDocs,
@@ -155,13 +155,13 @@ describe("V1 docs routes", () => {
       expect(route(path)).toEqual({ type: "missing" })
   })
 
-  test("send docs.opencode.ai's addresses to the same path under /docs", () => {
+  test("send docs.kaos-code.ai's addresses to the same path under /docs", () => {
     const host = (url: string) => docsHostRedirect(new URL(url))
-    expect(host("https://docs.opencode.ai/")).toBe("https://opencode.ai/docs/")
-    expect(host("https://docs.opencode.ai/docs")).toBe("https://opencode.ai/docs/")
-    expect(host("https://docs.opencode.ai/docs/ide/?x=1")).toBe("https://opencode.ai/docs/ide/?x=1")
-    expect(host("https://docs.opencode.ai/s/abc")).toBe("https://opencode.ai/docs/s/abc")
-    expect(host("https://docs.dev.opencode.ai/docs/ja/")).toBe("https://dev.opencode.ai/docs/ja/")
-    expect(host("https://opencode.ai/docs/")).toBeUndefined()
+    expect(host("https://docs.kaos-code.ai/")).toBe("https://kaos-code.ai/docs/")
+    expect(host("https://docs.kaos-code.ai/docs")).toBe("https://kaos-code.ai/docs/")
+    expect(host("https://docs.kaos-code.ai/docs/ide/?x=1")).toBe("https://kaos-code.ai/docs/ide/?x=1")
+    expect(host("https://docs.kaos-code.ai/s/abc")).toBe("https://kaos-code.ai/docs/s/abc")
+    expect(host("https://docs.dev.kaos-code.ai/docs/ja/")).toBe("https://dev.kaos-code.ai/docs/ja/")
+    expect(host("https://kaos-code.ai/docs/")).toBeUndefined()
   })
 })

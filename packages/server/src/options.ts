@@ -1,8 +1,8 @@
-import { Database } from "@opencode/core/database/database"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { PersistentPty } from "@opencode/core/persistent-pty"
+import { Database } from "@kaos-code/core/database/database"
+import { ModelsDev } from "@kaos-code/core/models-dev"
+import { PersistentPty } from "@kaos-code/core/persistent-pty"
 import { Schema } from "effect"
-import type { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
+import type { LayerNodePlatform } from "@kaos-code/util/effect/app-node-platform"
 
 /** The application runtime: everything the service graph reads, with or without an HTTP listener in front. */
 export const AppOptions = Schema.Struct({
@@ -22,7 +22,7 @@ export const AppOptions = Schema.Struct({
   ),
   models: Schema.optional(ModelsDev.Options),
   /**
-   * Replaces `globalThis.fetch` for OpenCode's own HTTP requests: OpenCode Console config, model requests, web fetch
+   * Replaces `globalThis.fetch` for KAOS Code's own HTTP requests: KAOS Code Console config, model requests, web fetch
    * and search, well-known config, and remote MCP servers. Agent code in Code Mode keeps `globalThis.fetch`. For
    * example, a Cloudflare Worker can route requests through a Service Binding.
    */
@@ -68,7 +68,7 @@ export type HttpListenerOptions = typeof HttpListenerOptions.Type
 export const ServerOptions = Schema.Struct({
   ...AppOptions.fields,
   ...HttpListenerOptions.fields,
-  // Swaps the service graph for the simulation backend (`OPENCODE_SIMULATE`).
+  // Swaps the service graph for the simulation backend (`KAOS_CODE_SIMULATE`).
   simulation: Schema.optional(Schema.Boolean),
 })
 export type ServerOptions = typeof ServerOptions.Type
