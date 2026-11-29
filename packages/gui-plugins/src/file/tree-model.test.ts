@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { FileNode } from "@opencode/plugin/gui"
+import type { FileNode } from "@kaos-code/plugin/gui"
 import {
   buildAllowedTreeInput,
   buildKindsStatus,

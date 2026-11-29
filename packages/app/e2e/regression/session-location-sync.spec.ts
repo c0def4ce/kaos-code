@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
-import { base64Encode } from "@opencode/util/encode"
+import { base64Encode } from "@kaos-code/util/encode"
+import { project } from "../utils/app"
 import { fixture } from "../utils/session-fixture"
-import { mockOpenCodeServer } from "../utils/mock-server"
+import { mockKaosCodeServer } from "../utils/mock-server"
 import { installSseTransport } from "../utils/sse-transport"
 
 for (const endpoint of ["/api/location", "/api/agent"]) {
@@ -10,7 +11,7 @@ for (const endpoint of ["/api/location", "/api/agent"]) {
       const recovery = recoveryRequests(page)
       const directory = "/projects/working-tree"
       const sessionID = "ses_location_sync_failure"
-      await mockOpenCodeServer(page, {
+      await mockKaosCodeServer(page, {
         directory: fixture.directory,
         project: fixture.project,
         provider: fixture.provider,
@@ -75,7 +76,7 @@ test("replaces the composer when the location is not found and recovers by movin
   const session = { id: sessionID, projectID: fixture.project.id, directory, title: "Missing location" }
   const moves: unknown[] = []
   const transport = await installSseTransport(page, { server: fixture.serverKey })
-  await mockOpenCodeServer(page, {
+  await mockKaosCodeServer(page, {
     directory: fixture.directory,
     project: fixture.project,
     provider: fixture.provider,
@@ -150,6 +151,65 @@ test("replaces the composer when the location is not found and recovers by movin
   await expect(page.getByText("Keep this session history", { exact: true })).toBeVisible()
 })
 
+test("registers the chosen directory after recovering a missing session location", async ({ page }) => {
+  const directory = "/projects/deleted-worktree"
+  const destination = "/projects/recovered-tree"
+  const sessionID = "ses_location_choose_directory"
+  const moves: unknown[] = []
+  const recovered = project({ id: "proj_recovered", directory: destination, name: "recovered-tree" })
+  const projects: unknown[] = [fixture.project]
+
+  await mockKaosCodeServer(page, {
+    directory: fixture.directory,
+    project: fixture.project,
+    projects: () => projects,
+    provider: fixture.provider,
+    sessions: [{ id: sessionID, projectID: fixture.project.id, directory, title: "Missing location" }],
+    fileList: () => [],
+    onLocationGet: (requested) => {
+      if (requested === destination && !projects.includes(recovered)) projects.push(recovered)
+    },
+    pageMessages: () => ({ items: [] }),
+  })
+  await page.route("**/api/location?**", (route) => {
+    if (new URL(route.request().url()).searchParams.get("location[directory]") !== directory) return route.fallback()
+
+    return route.fulfill({
+      status: 404,
+      // SAFETY: the server's wire body for a missing Location, which the client decodes into its own error.
+      // oxlint-disable-next-line anti-slop-effect/no-manual-tagged-construction -- see SAFETY above
+      json: { _tag: "LocationNotFoundError", location: { directory }, message: `Location not found: ${directory}` },
+      headers: { "access-control-allow-origin": "*" },
+    })
+  })
+  await page.route("**/api/session/*/move", (route) => {
+    if (route.request().method() !== "POST") return route.fallback()
+    moves.push(route.request().postDataJSON())
+
+    return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*" } })
+  })
+
+  await page.goto(`/server/${base64Encode(fixture.serverKey)}/session/${sessionID}`)
+  const status = page.getByRole("group", { name: "Session location unavailable", exact: true })
+  await expect(status).toContainText(directory)
+  await page.getByRole("button", { name: "Choose directory", exact: true }).click()
+  const picker = page.getByRole("dialog").filter({ has: page.getByRole("button", { name: "Select folder" }) })
+  await picker.getByRole("combobox").fill(destination)
+  await picker.getByRole("combobox").press("Enter")
+  const select = picker.getByRole("button", { name: "Select folder", exact: true })
+  await expect(select).toBeEnabled()
+  await select.click()
+
+  await expect.poll(() => moves).toEqual([{ directory: destination }])
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => JSON.parse(localStorage.getItem("kaos-code.global.dat:server") ?? "{}").usedProjectIDs?.local ?? [],
+      ),
+    )
+    .toContain("proj_recovered")
+})
+
 test("follows a live session move while the agent catalog is still loading", async ({ page }) => {
   const recovery = recoveryRequests(page)
   const directory = "/projects/old-tree"
@@ -165,7 +225,7 @@ test("follows a live session move while the agent catalog is still loading", asy
     )
   })
   const transport = await installSseTransport(page, { server: fixture.serverKey })
-  await mockOpenCodeServer(page, {
+  await mockKaosCodeServer(page, {
     directory: fixture.directory,
     project: fixture.project,
     provider: fixture.provider,
@@ -232,7 +292,7 @@ test("keeps the side panel's tabs and selection when the session moves", async (
   const sessionID = "ses_location_moved_tabs"
   const session = { id: sessionID, projectID: fixture.project.id, directory, title: "Moved tabs" }
   const transport = await installSseTransport(page, { server: fixture.serverKey })
-  await mockOpenCodeServer(page, {
+  await mockKaosCodeServer(page, {
     directory: fixture.directory,
     project: fixture.project,
     provider: fixture.provider,
@@ -303,7 +363,7 @@ test("refreshes a session moved during disconnection without losing the draft", 
   const sessionID = "ses_location_reconnect"
   const session = { id: sessionID, projectID: fixture.project.id, directory, title: "Reconnected session" }
   const transport = await installSseTransport(page, { server: fixture.serverKey })
-  await mockOpenCodeServer(page, {
+  await mockKaosCodeServer(page, {
     directory: fixture.directory,
     project: fixture.project,
     provider: fixture.provider,
@@ -346,7 +406,7 @@ test("ignores an old failed location read after reconnecting", async ({ page }) 
   const requested = Promise.withResolvers<void>()
   const release = Promise.withResolvers<void>()
   const transport = await installSseTransport(page, { server: fixture.serverKey })
-  await mockOpenCodeServer(page, {
+  await mockKaosCodeServer(page, {
     directory: fixture.directory,
     project: fixture.project,
     provider: fixture.provider,

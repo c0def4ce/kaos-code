@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { AgentListOutput, ModelListOutput, Project, ProviderListOutput } from "@opencode/client/promise"
+import type { AgentListOutput, ModelListOutput, Project, ProviderListOutput } from "@kaos-code/client/promise"
 import { directoryKey, normalizeAgentList, normalizeProjectInfo, normalizeProviderList } from "./utils"
 
 describe("normalizeAgentList", () => {
@@ -101,14 +101,14 @@ describe("normalizeProviderList", () => {
     ["disabled-only none variant", [{ id: "none" }], undefined, false],
   ] as const)("derives reasoning capability from %s", (_, variants, compatibility, expected) => {
     const providers: ProviderListOutput["data"] = [
-      { id: "opencode", name: "OpenCode", activation: "auto", package: "@opencode/ai/providers/openai-compatible" },
+      { id: "kaos-code", name: "KAOS Code", activation: "auto", package: "@kaos-code/ai/providers/openai-compatible" },
     ]
 
     const models: ModelListOutput["data"] = [
       {
         id: "model",
         modelID: "model",
-        providerID: "opencode",
+        providerID: "kaos-code",
         name: "Model",
         compatibility,
         capabilities: { tools: true, input: ["text"], output: ["text"] },
@@ -123,7 +123,7 @@ describe("normalizeProviderList", () => {
 
     const result = normalizeProviderList(providers, models)
 
-    expect(result.all.get("opencode")?.models.model?.capabilities.reasoning).toBe(expected)
+    expect(result.all.get("kaos-code")?.models.model?.capabilities.reasoning).toBe(expected)
   })
 })
 
@@ -143,10 +143,10 @@ describe("normalizeProjectInfo", () => {
 })
 
 test.each([
-  ["C:\\Repos\\sst\\opencode", "C:/Repos/sst/opencode"],
-  ["C:/Repos/sst/opencode", "C:/Repos/sst/opencode"],
+  ["C:\\Repos\\sst\\kaos-code", "C:/Repos/sst/kaos-code"],
+  ["C:/Repos/sst/kaos-code", "C:/Repos/sst/kaos-code"],
   ["/tmp/foo\\bar", "/tmp/foo\\bar"],
-  ["C:/Repos/sst/opencode/", "C:/Repos/sst/opencode"],
+  ["C:/Repos/sst/kaos-code/", "C:/Repos/sst/kaos-code"],
   ["C:/", "C:/"],
   ["/", "/"],
 ])("directoryKey(%p) is %p", (input, expected) => {

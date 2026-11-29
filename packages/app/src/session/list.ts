@@ -1,4 +1,4 @@
-import type { SessionApi, SessionInfo, SessionListInput } from "@opencode/client/promise"
+import type { SessionApi, SessionInfo, SessionListInput } from "@kaos-code/client/promise"
 
 export async function listAllSessions(
   api: Pick<SessionApi, "list">,

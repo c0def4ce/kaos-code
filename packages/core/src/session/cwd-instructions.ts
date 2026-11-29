@@ -1,7 +1,7 @@
 export * as SessionCwdInstructions from "./cwd-instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
+import { FSUtil } from "@kaos-code/util/fs-util"
 import { eq } from "drizzle-orm"
 import { Context, Effect, Layer, Option, Result, Schema } from "effect"
 import { Database } from "../database/database.js"
@@ -37,7 +37,7 @@ export interface Interface {
   ) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCwdInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/SessionCwdInstructions") {}
 
 const source = (read: Effect.Effect<InstructionDiscovery.File | Instructions.Unavailable | Instructions.Removed>) =>
   Instructions.make<InstructionDiscovery.File>({

@@ -1,5 +1,5 @@
 [package]
-name = "opencode-tui"
+name = "kaos-code-tui"
 description = "The full-screen TUI (T.1)."
 version.workspace = true
 edition.workspace = true
@@ -11,13 +11,13 @@ workspace = true
 
 [dependencies]
 opentui.workspace = true
-opencode-api.workspace = true
-opencode-local.workspace = true
-opencode-ui.workspace = true
-opencode-store.workspace = true
-opencode-plugin.workspace = true
-opencode-drive.workspace = true
-opencode-util = { workspace = true, features = ["ring"] }
+kaos-code-api.workspace = true
+kaos-code-local.workspace = true
+kaos-code-ui.workspace = true
+kaos-code-store.workspace = true
+kaos-code-plugin.workspace = true
+kaos-code-drive.workspace = true
+kaos-code-util = { workspace = true, features = ["ring"] }
 base64.workspace = true
 futures-util.workspace = true
 indexmap.workspace = true
@@ -33,18 +33,18 @@ rand.workspace = true
 
 [features]
 # TypeScript TUI plugins on the JS host: the pipe carrier, the JS host and its embedded `host.ts` and `compat.js`
-# (ts-feature). On by default; `OPENCODE_PLUGIN_JS=0` still turns the host off at run time.
+# (ts-feature). On by default; `KAOS_CODE_PLUGIN_JS=0` still turns the host off at run time.
 default = ["ts", "luau"]
-ts = ["opencode-plugin/ts"]
-# Luau plugins, in process. On by default; `OPENCODE_PLUGIN_LUAU=0` turns them off at run time.
-luau = ["opencode-plugin/luau"]
+ts = ["kaos-code-plugin/ts"]
+# Luau plugins, in process. On by default; `KAOS_CODE_PLUGIN_LUAU=0` turns them off at run time.
+luau = ["kaos-code-plugin/luau"]
 
 [dev-dependencies]
 bytes.workspace = true
 # The performance scenarios (`tests/all/perf.rs`): the process's CPU time and the thread's instruction counter.
 libc.workspace = true
-opencode-latex.workspace = true
-opencode-mermaid.workspace = true
-opencode-parity.workspace = true
+kaos-code-latex.workspace = true
+kaos-code-mermaid.workspace = true
+kaos-code-parity.workspace = true
 # The board plugin's source, linked into the carrier tests as a plugin crate links it.
-opencode-plugin-abi.workspace = true
+kaos-code-plugin-abi.workspace = true

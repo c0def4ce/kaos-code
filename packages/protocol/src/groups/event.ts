@@ -1,8 +1,8 @@
-import { Space } from "@opencode/schema/space"
-import { Event } from "@opencode/schema/event"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Location } from "@opencode/schema/location"
-import type { Definition } from "@opencode/schema/event"
+import { Space } from "@kaos-code/schema/space"
+import { Event } from "@kaos-code/schema/event"
+import { EventManifest } from "@kaos-code/schema/event-manifest"
+import { Location } from "@kaos-code/schema/location"
+import type { Definition } from "@kaos-code/schema/event"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 
@@ -87,8 +87,8 @@ export const makeEventGroup = <const Definitions extends ReadonlyArray<Definitio
 
 const event = make(EventManifest.ServerDefinitions)
 export const EventGroup = event.group
-export const OpenCodeEvent = event.schema
-export type OpenCodeEvent = typeof OpenCodeEvent.Type
-export type OpenCodeEventEncoded = typeof OpenCodeEvent.Encoded
-export const isOpenCodeEvent = (event: { readonly type: string }): event is OpenCodeEvent =>
+export const KaosCodeEvent = event.schema
+export type KaosCodeEvent = typeof KaosCodeEvent.Type
+export type KaosCodeEventEncoded = typeof KaosCodeEvent.Encoded
+export const isKaosCodeEvent = (event: { readonly type: string }): event is KaosCodeEvent =>
   event.type === "server.connected" || EventManifest.isServer(event) || event.type.startsWith("rpc.")

@@ -1,4 +1,4 @@
-import type { MountedSession } from "@opencode/plugin/gui"
+import type { MountedSession } from "@kaos-code/plugin/gui"
 import { SessionServerPanel, type McpControllers } from "./server-panel"
 
 export type DetailsPanelProps = {

@@ -1,5 +1,5 @@
-use opencode_service::delegate;
-use opencode_util::error;
+use kaos_code_service::delegate;
+use kaos_code_util::error;
 
 use super::Context;
 use crate::args::UninstallArgs;

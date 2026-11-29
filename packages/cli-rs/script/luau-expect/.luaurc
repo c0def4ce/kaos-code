@@ -1,6 +1,6 @@
 {
     "languageMode": "strict",
     "aliases": {
-        "opencode": "../../crates/plugin/src/luau/opencode"
+        "kaos-code": "../../crates/plugin/src/luau/kaos-code"
     }
 }

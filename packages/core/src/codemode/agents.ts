@@ -1,8 +1,8 @@
 export * as CodeModeAgents from "./agents.js"
 
-import { Extension } from "@opencode/codemode"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { isRecord } from "@opencode/util/record"
+import { Extension } from "@kaos-code/codemode"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
+import { isRecord } from "@kaos-code/util/record"
 import {
   Context,
   Effect,
@@ -96,7 +96,7 @@ export interface Interface {
   readonly current: Effect.Effect<Implementation | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeAgents") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/CodeModeAgents") {}
 
 export const layer = Layer.effect(
   Service,

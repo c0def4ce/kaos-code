@@ -1,6 +1,6 @@
-import type { RpcApi } from "@opencode/client/effect/api"
-export type { RpcClient } from "@opencode/client/effect/api"
-import type { Rpc } from "@opencode/schema/rpc"
+import type { RpcApi } from "@kaos-code/client/effect/api"
+export type { RpcClient } from "@kaos-code/client/effect/api"
+import type { Rpc } from "@kaos-code/schema/rpc"
 import type { Effect, Scope } from "effect"
 import type { Registration } from "./registration.js"
 

@@ -13,12 +13,12 @@ import {
 } from "solid-js"
 import { createStore, produce, type Store } from "solid-js/store"
 import type { Schema } from "effect"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { useTheme } from "@opencode/ui/theme/context"
-import { toaster } from "@opencode/ui/toast"
-import { writeClipboard } from "@opencode/session-ui/copy"
-import { base64Encode } from "@opencode/util/encode"
-import { uuid } from "@opencode/util/uuid"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { useTheme } from "@kaos-code/ui/theme/context"
+import { toaster } from "@kaos-code/ui/toast"
+import { writeClipboard } from "@kaos-code/session-ui/copy"
+import { base64Encode } from "@kaos-code/util/encode"
+import { uuid } from "@kaos-code/util/uuid"
 import {
   type App,
   type Layout,
@@ -34,8 +34,8 @@ import {
   type Storage,
   type StorageScope,
   type Tabs,
-} from "@opencode/plugin/gui"
-import { BuiltinPanel, BuiltinPromptGate, type BuiltinOpenOptions, type BuiltinStoreFrom, type BuiltinStoreOptions } from "@opencode/plugin/gui/builtin"
+} from "@kaos-code/plugin/gui"
+import { BuiltinPanel, BuiltinPromptGate, type BuiltinOpenOptions, type BuiltinStoreFrom, type BuiltinStoreOptions } from "@kaos-code/plugin/gui/builtin"
 import { usePlatform } from "@/runtime/platform/platform"
 import { startDragOut } from "@/runtime/platform/drag-out"
 import { same } from "@/runtime/persistence/equality"
@@ -43,7 +43,7 @@ import { Persist, persisted, removePersisted } from "@/runtime/persistence/stora
 import { useGlobal, type ServerCtx } from "@/runtime/server/runtime"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
 import { isServerIncompatible } from "@/runtime/server/health-machine"
-import { useDirectoryPicker } from "@/workspaces/selection/picker"
+import { useAddProjects } from "@/home/projects/add"
 import { SessionRouteKey, SessionStateKey, type ServerScope } from "@/runtime/server/scope"
 import { findSessionTab, tabKey, useTabs, type Tab } from "@/shell/tabs/tabs"
 import { openNotificationSession } from "@/shell/notifications/notification"
@@ -352,10 +352,10 @@ export function createHostApis() {
           }
         : undefined,
     app: () => ({
-      name: "opencode",
+      name: "kaos-code",
       version: platform.version ?? "",
-      // SAFETY: the build sets VITE_OPENCODE_CHANNEL to one of the release channels, or leaves it unset locally.
-      channel: (import.meta.env.VITE_OPENCODE_CHANNEL ?? "local") as App["channel"],
+      // SAFETY: the build sets VITE_KAOS_CODE_CHANNEL to one of the release channels, or leaves it unset locally.
+      channel: (import.meta.env.VITE_KAOS_CODE_CHANNEL ?? "local") as App["channel"],
       platform: platform.platform,
       packaged: platform.plugins?.packaged ?? false,
     }),
@@ -984,7 +984,7 @@ export function createPluginAttachment(apis: HostApis) {
 
   // An open-project request waits until its server is listed (e.g. an SSH server that just connected), for at most
   // `PROJECT_REQUEST_TTL_MS`; a newer request replaces it.
-  const picker = useDirectoryPicker()
+  const add = useAddProjects()
   const [projectState, setProjectState] = createSignal(createProjectRequestState())
   let projectTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -1006,16 +1006,12 @@ export function createPluginAttachment(apis: HostApis) {
 
       if (!server) return
       untrack(() =>
-        picker({
+        add({
           server,
           title: effect.title,
-          onSelect: (value) => {
-            const directory = Array.isArray(value) ? value[0] : value
-
-            if (!directory) return
+          onAdded: (project) => {
             const key = ServerConnection.key(server)
-            void global.serverCtx(key)?.projects.add(directory)
-            void tabs.newDraft({ server: key, directory })
+            void tabs.newDraft({ server: key, directory: project.worktree })
           },
         }),
       )

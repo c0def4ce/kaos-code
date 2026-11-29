@@ -1,14 +1,14 @@
-import { Button } from "@opencode/ui/button"
-import { Badge } from "@opencode/ui/badge"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { RadioGroup, RadioItem } from "@opencode/ui/radio"
-import { Checkbox } from "@opencode/ui/checkbox"
-import { Loader } from "@opencode/ui/loader"
-import { Field } from "@opencode/ui/field"
-import { DialogBody, DialogHeader, DialogTitle, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
-import { RedirectPasteForm } from "@opencode/ui/redirect-paste"
-import { TextInput } from "@opencode/ui/text-input"
+import { Button } from "@kaos-code/ui/button"
+import { Badge } from "@kaos-code/ui/badge"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Icon } from "@kaos-code/ui/icon"
+import { RadioGroup, RadioItem } from "@kaos-code/ui/radio"
+import { Checkbox } from "@kaos-code/ui/checkbox"
+import { Loader } from "@kaos-code/ui/loader"
+import { Field } from "@kaos-code/ui/field"
+import { DialogBody, DialogHeader, DialogTitle, DialogTitleGroup, Dialog } from "@kaos-code/ui/dialog"
+import { RedirectPasteForm } from "@kaos-code/ui/redirect-paste"
+import { TextInput } from "@kaos-code/ui/text-input"
 import { type Component, createMemo, createUniqueId, For, type JSX, Match, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useParams } from "@solidjs/router"
@@ -23,7 +23,7 @@ import { decode64 } from "@/runtime/persistence/base64"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
 import { Schema } from "effect"
-import type { FormField, IntegrationInfo } from "@opencode/client/promise"
+import type { FormField, IntegrationInfo } from "@kaos-code/client/promise"
 import { createProviderDialogController } from "./controller"
 import { CONSOLE_INTEGRATION, type ProviderDialogBody } from "./dialog-machine"
 import { connectMethods, selectProviderConnectView, type ProviderConnectMethod } from "./machine"
@@ -35,9 +35,9 @@ import { authServerName, RemoteServerLabel } from "./remote"
 import { ConnectedModelPicker } from "./connected-models"
 import { providerAccounts } from "@/settings/providers/accounts"
 import { AccountNameInput } from "@/settings/providers/account-name"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Menu } from "@opencode/ui/menu"
-import { writeClipboard } from "@opencode/session-ui/copy"
+import { IconButton } from "@kaos-code/ui/icon-button"
+import { Menu } from "@kaos-code/ui/menu"
+import { writeClipboard } from "@kaos-code/session-ui/copy"
 import { showToast } from "@/shell/notifications/toast"
 import "@/shell/search-list.css"
 
@@ -97,7 +97,7 @@ export const DialogConnectProvider: Component<{
   const holdFocus = () => focusHost?.focus({ preventScroll: true })
 
   const providerName = () =>
-    consoleSelected() ? language.t("provider.connect.opencode.name") : controller.providerName()
+    consoleSelected() ? language.t("provider.connect.kaos-code.name") : controller.providerName()
 
   // A Console sign-in through another server is stored on that server, so the header names it.
   const sdk = useServerSDK()
@@ -262,6 +262,8 @@ export const DialogConnectProvider: Component<{
 }
 
 const CLAUDE_CODE_SETUP_URL = "https://code.claude.com/docs/en/setup"
+const LOCAL_RUNTIMES = new Set(["ollama", "lmstudio", "vllm"])
+const LOCAL_SETUP_COMMAND = "kaos-code local"
 
 const STEP_CLASS =
   "flex flex-col items-start gap-5 px-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted"
@@ -277,7 +279,7 @@ const METHOD_ICON = {
 } as const satisfies Record<ProviderConnectMethod["type"], string>
 
 const providerNote = (id: string) => {
-  if (id === "opencode-go") return "dialog.provider.opencodeGo.tagline" as const
+  if (id === "kaos-code-go") return "dialog.provider.kaos-codeGo.tagline" as const
 }
 
 function ProviderPicker(props: { directory?: string; onSelect: (provider: string) => void; onPrepare?: () => void }) {
@@ -291,7 +293,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
     filter: "",
   })
 
-  // MCP servers are connected and managed from the MCP dialog, not here. OpenCode Go connects through OpenCode, so
+  // MCP servers are connected and managed from the MCP dialog, not here. KAOS Code Go connects through KAOS Code, so
   // it's only listed for people who already saved a Go key.
   const all = createMemo(() => {
     const query = store.filter.trim().toLowerCase()
@@ -299,7 +301,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
     return integrations
       .list()
       .filter((row) => row.metadata?.source !== "mcp")
-      .filter((row) => row.id !== "opencode-go" || row.connections.some((item) => item.type === "credential"))
+      .filter((row) => row.id !== "kaos-code-go" || row.connections.some((item) => item.type === "credential"))
       .filter((row) => !query || `${row.id} ${row.name}`.toLowerCase().includes(query))
   })
 
@@ -333,6 +335,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   const disabled = (row: IntegrationInfo) => connectMethods(row).length === 0 && providerAccounts(row).length === 0
 
   const rows = createMemo(() => [...connected(), ...popular(), ...services()].filter((row) => !disabled(row)))
+  const localRuntimes = createMemo(() => all().some((row) => LOCAL_RUNTIMES.has(row.id)))
 
   let picker: HTMLDivElement | undefined
   let search: HTMLInputElement | undefined
@@ -463,6 +466,12 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
               </Show>
             )}
           </For>
+          <Show when={localRuntimes()}>
+            <div class="flex flex-col gap-1 px-2 pt-2 pb-1 text-[12px] leading-[18px] tracking-[0.05px] text-v2-text-text-faint">
+              <span>{language.t("dialog.provider.localHint")}</span>
+              <code class="font-mono text-v2-text-text-muted">{LOCAL_SETUP_COMMAND}</code>
+            </div>
+          </Show>
           <Show when={all().length === 0}>
             <div class="flex h-24 items-center justify-center text-[13px] font-[440] text-v2-text-text-muted">
               {language.t("dialog.provider.empty")}
@@ -1311,7 +1320,7 @@ function ProviderSteps(props: { provider: string; controller: ProviderDialogCont
         </div>
         <StepActions>
           <Show when={!input.body.catalogPending}>
-            <Button variant="ghost" onClick={() => platform.openExternal("https://opencode.ai/console")}>
+            <Button variant="ghost" onClick={() => platform.openExternal("https://kaos-code.ai/console")}>
               {language.t("provider.connect.console.openAgain")}
             </Button>
           </Show>

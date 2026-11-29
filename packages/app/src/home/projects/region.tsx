@@ -53,6 +53,8 @@ export function HomeProjects(props: {
       importingSession={props.projects.project.importingSession()}
       onImportSession={props.projects.project.importSession}
       onEditProject={props.projects.project.edit}
+      onManageWorktrees={props.projects.project.manageWorktrees}
+      onRenameProject={props.projects.project.rename}
       onRevealProject={props.projects.project.reveal}
       onClearNotifications={props.projects.project.clearNotifications}
       onHideProject={props.projects.project.hide}

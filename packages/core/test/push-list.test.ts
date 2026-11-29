@@ -2,13 +2,13 @@ import { describe, expect } from "bun:test"
 import { createECDH } from "node:crypto"
 import { Effect, Exit, Stream } from "effect"
 import { TestClock } from "effect/testing"
-import { Bus } from "@opencode/core/bus"
-import { KV } from "@opencode/core/kv"
-import { PushList } from "@opencode/core/push/list"
-import { Push } from "@opencode/schema/push"
-import { Session } from "@opencode/schema/session"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Bus } from "@kaos-code/core/bus"
+import { KV } from "@kaos-code/core/kv"
+import { PushList } from "@kaos-code/core/push/list"
+import { Push } from "@kaos-code/schema/push"
+import { Session } from "@kaos-code/schema/session"
+import { SessionEvent } from "@kaos-code/schema/session-event"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 import { waitUntil } from "./lib/eventually"
 
@@ -98,12 +98,12 @@ describe("PushList", () => {
       const list = yield* PushList.Service
       const key = phoneKey()
       const urls = [
-        "http://opencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
+        "http://kaos-code-notify-relay.anomalyco.workers.dev/v2/notify/x",
         "https://relay.example.com/v2/notify/x",
         `${PushList.relays[0]}/v1/notify/x`,
         `${PushList.relays[0]}/v2/notify/x?debug=1`,
         `${PushList.relays[0]}/v2/notify/x.`,
-        "https://user:pass@opencode-notify-relay.anomalyco.workers.dev/v2/notify/x",
+        "https://user:pass@kaos-code-notify-relay.anomalyco.workers.dev/v2/notify/x",
       ]
       for (const url of urls) {
         const exit = yield* list.register(id, { ...input(key), callbackURL: url }).pipe(Effect.exit)

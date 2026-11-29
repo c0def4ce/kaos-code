@@ -10,7 +10,7 @@ import { letters, SLOT, wordmark, wordmarkTiming } from "./wordmark"
  * top left corner while its hatch wipes in from there, each node fading in as the outline passes
  * it; "hatch only" starts from the drawn outlines. Reduced motion shows the mark.
  *
- * On phones the word stacks in two lines, "open" over "code" (CSS only, so it is stacked from the
+ * On phones the word stacks in two lines, "kaos" over "code" (CSS only, so it is stacked from the
  * server's markup).
  *
  * With `play`, the letters are a reorderable list: drag one sideways (or pick it up with Space and
@@ -26,7 +26,7 @@ export function Wordmark(props: {
   entrance?: "draw" | "hatch only" | "off"
   speed?: number
   play?: boolean
-  /** Called with whether the letters are out of their "opencode" order, once each move settles. */
+  /** Called with whether the letters are out of their "kaos-code" order, once each move settles. */
   onOrder?: (reordered: boolean) => void
 }) {
   let svg!: SVGSVGElement

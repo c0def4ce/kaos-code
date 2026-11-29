@@ -1,7 +1,7 @@
 export * as Environments from "./environments.js"
 
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import { Machines } from "../machine/machines.js"
@@ -29,7 +29,7 @@ export interface Interface {
   readonly ready: (id: Environment.ID) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Environments") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Environments") {}
 
 const layer = Layer.effect(
   Service,

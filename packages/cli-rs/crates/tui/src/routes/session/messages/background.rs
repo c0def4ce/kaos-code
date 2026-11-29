@@ -1,7 +1,7 @@
 //! Offer to background a running shell after three seconds. Subagents already run in the background.
 
-use opencode_api::generated::{SessionMessageAssistantContentItem, SessionMessageAssistantToolState};
-use opencode_ui::tool_info::ToolKind;
+use kaos_code_api::generated::{SessionMessageAssistantContentItem, SessionMessageAssistantToolState};
+use kaos_code_ui::tool_info::ToolKind;
 
 use crate::prelude::*;
 

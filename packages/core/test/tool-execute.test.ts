@@ -1,21 +1,21 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { CodeModeDiffs } from "@opencode/core/codemode/diffs"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { ai, LanguageModel } from "@opencode/ai/effect"
-import { OpenAI } from "@opencode/ai/providers"
-import { compileRequest } from "@opencode/ai/testing"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Permission } from "@opencode/core/permission"
-import { Tool } from "@opencode/core/tool"
-import { definition, execute } from "@opencode/core/tool/runtime"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import type { Info } from "@opencode/schema/tool"
+import { CodeModeDiffs } from "@kaos-code/core/codemode/diffs"
+import { CodeModeApi } from "@kaos-code/core/codemode/api"
+import { CodeModeTool } from "@kaos-code/core/codemode/tool"
+import { ai, LanguageModel } from "@kaos-code/ai/effect"
+import { OpenAI } from "@kaos-code/ai/providers"
+import { compileRequest } from "@kaos-code/ai/testing"
+import { Location } from "@kaos-code/core/location"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Permission } from "@kaos-code/core/permission"
+import { Tool } from "@kaos-code/core/tool"
+import { definition, execute } from "@kaos-code/core/tool/runtime"
+import { Agent } from "@kaos-code/schema/agent"
+import { Session } from "@kaos-code/schema/session"
+import { SessionMessage } from "@kaos-code/schema/session-message"
+import type { Info } from "@kaos-code/schema/tool"
 import { Context, Deferred, Effect, Fiber, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { codeModeServices } from "./fixture/codemode"
@@ -800,8 +800,8 @@ describe("fetch permissions", () => {
   })
 })
 
-describe("Code Mode opencode:// fetch", () => {
-  // Only the API and a Location, without the full_codemode file services: opencode:// doesn't need them.
+describe("Code Mode kaos-code:// fetch", () => {
+  // Only the API and a Location, without the full_codemode file services: kaos-code:// doesn't need them.
   const api = (handle: CodeModeApi.Interface["fetch"]) =>
     Context.make(CodeModeApi.Service, { fetch: handle }).pipe(
       Context.add(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make("/workspace/demo") }))),
@@ -819,7 +819,7 @@ describe("Code Mode opencode:// fetch", () => {
             received.push({
               method: request.method,
               url: request.url,
-              directory: request.headers.get("x-opencode-directory"),
+              directory: request.headers.get("x-kaos-code-directory"),
               body: await request.text(),
             })
             return Response.json({ ok: true })
@@ -827,13 +827,13 @@ describe("Code Mode opencode:// fetch", () => {
         ),
       ).execute(
         {
-          code: `const a = await (await fetch("opencode:///api/session/current/message?limit=1")).json()
-            const b = await (await fetch("opencode:///api/session", {
+          code: `const a = await (await fetch("kaos-code:///api/session/current/message?limit=1")).json()
+            const b = await (await fetch("kaos-code:///api/session", {
               method: "POST",
-              headers: { "x-opencode-directory": encodeURIComponent("/custom/dir") },
+              headers: { "x-kaos-code-directory": encodeURIComponent("/custom/dir") },
               body: JSON.stringify({ title: "demo" }),
             })).json()
-            const c = await (await fetch("opencode:///api/vcs/status?location[directory]=/query/dir")).json()
+            const c = await (await fetch("kaos-code:///api/vcs/status?location[directory]=/query/dir")).json()
             return [a.ok, b.ok, c.ok]`,
         },
         context,
@@ -844,26 +844,26 @@ describe("Code Mode opencode:// fetch", () => {
     expect(received).toEqual([
       {
         method: "GET",
-        url: `http://opencode.local/api/session/${context.sessionID}/message?limit=1`,
+        url: `http://kaos-code.local/api/session/${context.sessionID}/message?limit=1`,
         directory: encodeURIComponent("/workspace/demo"),
         body: "",
       },
       {
         method: "POST",
-        url: "http://opencode.local/api/session",
+        url: "http://kaos-code.local/api/session",
         directory: encodeURIComponent("/custom/dir"),
         body: JSON.stringify({ title: "demo" }),
       },
       {
         method: "GET",
-        url: "http://opencode.local/api/vcs/status?location[directory]=/query/dir",
+        url: "http://kaos-code.local/api/vcs/status?location[directory]=/query/dir",
         directory: null,
         body: "",
       },
     ])
   })
 
-  test("asks as the opencode api command that would make the same call", async () => {
+  test("asks as the kaos-code api command that would make the same call", async () => {
     const asked: Array<{ action: string; resources: ReadonlyArray<string>; save?: ReadonlyArray<string> }> = []
     const sent: Array<string> = []
     const handle = api((request) => Effect.sync(() => (sent.push(request.url), Response.json({ ok: true }))))
@@ -871,7 +871,7 @@ describe("Code Mode opencode:// fetch", () => {
       Effect.runPromise(
         createCodeMode(new Map(), permission, undefined, handle).execute(
           {
-            code: `try { await fetch("opencode:///api/session/current/prompt", { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }`,
+            code: `try { await fetch("kaos-code:///api/session/current/prompt", { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }`,
           },
           context,
         ),
@@ -881,8 +881,8 @@ describe("Code Mode opencode:// fetch", () => {
     expect(asked).toEqual([
       expect.objectContaining({
         action: "shell",
-        resources: [`opencode api post /api/session/${context.sessionID}/prompt`],
-        save: ["opencode *"],
+        resources: [`kaos-code api post /api/session/${context.sessionID}/prompt`],
+        save: ["kaos-code *"],
       }),
     ])
     const denied = permissionService({
@@ -893,22 +893,22 @@ describe("Code Mode opencode:// fetch", () => {
     expect(sent).toHaveLength(1)
   })
 
-  test("accepts only opencode:///api/... URLs, reports a disabled API, and fails without one", async () => {
+  test("accepts only kaos-code:///api/... URLs, reports a disabled API, and fails without one", async () => {
     const run = (code: string, api?: Context.Context<CodeModeTool.Api>) =>
       Effect.runPromise(createCodeMode(new Map(), allowAll, undefined, api).execute({ code }, context)).then(
         (result) => result.output.output,
       )
     const never = api(() => Effect.die("never sent"))
-    for (const url of ["opencode://api/session", "opencode:x@evil.com/api/info", "opencode:///openapi.json"])
+    for (const url of ["kaos-code://api/session", "kaos-code:x@evil.com/api/info", "kaos-code:///openapi.json"])
       expect(await run(`try { await fetch(${JSON.stringify(url)}) } catch (e) { return e.message }`, never)).toContain(
-        "use opencode:///api/...",
+        "use kaos-code:///api/...",
       )
     const disabled = Context.add(never, CodeModeApi.Service, CodeModeApi.disabled)
-    expect(await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`, disabled)).toContain(
-      "OPENCODE_FLAGS=opencode_api",
+    expect(await run(`try { await fetch("kaos-code:///api/info") } catch (e) { return e.message }`, disabled)).toContain(
+      "KAOS_CODE_FLAGS=kaos_code_api",
     )
-    expect(await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`)).toContain(
-      "opencode:// URLs are unavailable",
+    expect(await run(`try { await fetch("kaos-code:///api/info") } catch (e) { return e.message }`)).toContain(
+      "kaos-code:// URLs are unavailable",
     )
   })
 })

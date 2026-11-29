@@ -1,12 +1,12 @@
 import { DateTime, Schema } from "effect"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
+import { Model } from "@kaos-code/schema/model"
+import { Provider } from "@kaos-code/schema/provider"
 import { AbsolutePath, RelativePath } from "../schema.js"
 import { SessionCwdStore } from "./cwd-store.js"
 import { SessionSchema } from "./schema.js"
 import type { SessionTable } from "./sql.js"
-import { PersistedRevert } from "@opencode/schema/session-revert"
-import { Money } from "@opencode/schema/money"
+import { PersistedRevert } from "@kaos-code/schema/session-revert"
+import { Money } from "@kaos-code/schema/money"
 
 const decodeRevert = Schema.decodeUnknownSync(PersistedRevert)
 

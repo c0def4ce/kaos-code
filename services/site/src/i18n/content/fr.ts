@@ -18,7 +18,7 @@ export const content = {
       action: "Installer",
     },
     sdk: {
-      body: "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils.",
+      body: "Pilotez KAOS Code depuis vos scripts, vos tâches CI et vos outils.",
       action: "Lire la doc",
     },
     mini: {
@@ -28,9 +28,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Application Desktop pour macOS, Windows et Linux",
+      title: "KAOS Code | Application Desktop pour macOS, Windows et Linux",
       description:
-        "Faites tourner autant d’agents OpenCode que vous voulez en parallèle, suivez chaque modification dans le navigateur à leurs côtés et reprenez vos sessions sur n’importe quel appareil. Pour macOS, Windows et Linux.",
+        "Faites tourner autant d’agents KAOS Code que vous voulez en parallèle, suivez chaque modification dans le navigateur à leurs côtés et reprenez vos sessions sur n’importe quel appareil. Pour macOS, Windows et Linux.",
       intro:
         "Lancez plusieurs agents en parallèle, une session par onglet. Examinez chaque diff, commentez n’importe quelle ligne et vérifiez le résultat dans le navigateur intégré. Pour macOS, Windows et Linux.",
       showcase: {
@@ -48,16 +48,16 @@ export const content = {
         },
         "extend-it": {
           title: "Ajoutez vos extensions",
-          body: "Connectez vos outils et services pour que l’agent puisse s’en servir. OpenCode peut aussi créer ses propres plugins, avec leur interface dans la barre latérale.",
+          body: "Connectez vos outils et services pour que l’agent puisse s’en servir. KAOS Code peut aussi créer ses propres plugins, avec leur interface dans la barre latérale.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, vos sessions de code sur votre téléphone",
+      title: "KAOS Code | Mobile, vos sessions de code sur votre téléphone",
       description:
-        "Lancez et pilotez vos sessions OpenCode depuis votre téléphone. Parlez à l’agent pendant qu’il travaille sur votre ordinateur.",
+        "Lancez et pilotez vos sessions KAOS Code depuis votre téléphone. Parlez à l’agent pendant qu’il travaille sur votre ordinateur.",
       intro:
-        "Lancez et pilotez vos sessions depuis votre téléphone, où que vous soyez. Appelez une session pour parler à l’agent, ou rouvrez n’importe quelle session pour reprendre là où vous en étiez. OpenCode continue de tourner sur votre propre ordinateur.",
+        "Lancez et pilotez vos sessions depuis votre téléphone, où que vous soyez. Appelez une session pour parler à l’agent, ou rouvrez n’importe quelle session pour reprendre là où vous en étiez. KAOS Code continue de tourner sur votre propre ordinateur.",
       showcase: {
         voice: {
           title: "Voix",
@@ -74,9 +74,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interface terminal de l’agent de code open source",
+      title: "KAOS Code | Interface terminal de l’agent de code open source",
       description:
-        "Une interface terminal rapide pour OpenCode, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez, examinez chaque diff et approuvez les commandes.",
+        "Une interface terminal rapide pour KAOS Code, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez, examinez chaque diff et approuvez les commandes.",
       intro:
         "Une interface terminal rapide, compatible avec tous les shells, éditeurs et serveurs distants. Décrivez ce que vous voulez avec vos mots, suivez chaque diff et choisissez les commandes qui peuvent s’exécuter automatiquement.",
       features: {
@@ -94,7 +94,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Exécutions ponctuelles",
-          body: "opencode run envoie un message et affiche la réponse.",
+          body: "kaos-code run envoie un message et affiche la réponse.",
         },
         "agents-and-commands": {
           title: "Agents et commandes",
@@ -106,11 +106,11 @@ export const content = {
         },
         "any-server": {
           title: "Tout serveur",
-          body: "Connectez-vous à un serveur OpenCode par URL avec --server.",
+          body: "Connectez-vous à un serveur KAOS Code par URL avec --server.",
         },
         "usage-stats": {
           title: "Statistiques d’utilisation",
-          body: "opencode stats affiche les statistiques d’utilisation que vous pouvez partager.",
+          body: "kaos-code stats affiche les statistiques d’utilisation que vous pouvez partager.",
         },
       },
       showcase: {
@@ -128,20 +128,20 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "Lancez opencode mini pour voir les réponses dans l’historique de défilement de votre terminal.",
+          body: "Lancez kaos-code mini pour voir les réponses dans l’historique de défilement de votre terminal.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript pour vos scripts, tâches CI et outils",
+      title: "KAOS Code | SDK TypeScript pour vos scripts, tâches CI et outils",
       description:
-        "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils. Le client TypeScript typé crée des sessions, envoie des prompts et transmet chaque événement en temps réel.",
+        "Pilotez KAOS Code depuis vos scripts, vos tâches CI et vos outils. Le client TypeScript typé crée des sessions, envoie des prompts et transmet chaque événement en temps réel.",
       intro:
-        "Pilotez OpenCode depuis vos scripts, vos tâches CI et vos outils. Le SDK exécute OpenCode dans votre processus avec votre configuration et vos modèles. Son client typé crée des sessions, envoie des prompts et transmet chaque événement.",
+        "Pilotez KAOS Code depuis vos scripts, vos tâches CI et vos outils. Le SDK exécute KAOS Code dans votre processus avec votre configuration et vos modèles. Son client typé crée des sessions, envoie des prompts et transmet chaque événement.",
       features: {
         "typescript-client": {
           title: "Client TypeScript",
-          body: "Requêtes et événements typés, avec les mêmes valeurs que @opencode/client.",
+          body: "Requêtes et événements typés, avec les mêmes valeurs que @kaos-code/client.",
         },
         "sessions-from-code": {
           title: "Sessions depuis le code",
@@ -149,15 +149,15 @@ export const content = {
         },
         "any-model": {
           title: "Tout modèle",
-          body: "Utilise les modèles configurés dans OpenCode.",
+          body: "Utilise les modèles configurés dans KAOS Code.",
         },
         "npm-or-bun": {
           title: "npm ou bun",
-          body: "Installez-le avec npm i @opencode/sdk ou bun add @opencode/sdk.",
+          body: "Installez-le avec npm i @kaos-code/sdk ou bun add @kaos-code/sdk.",
         },
         "in-process-host": {
           title: "Hôte dans votre processus",
-          body: "Exécute OpenCode en mémoire, sans passer par le réseau.",
+          body: "Exécute KAOS Code en mémoire, sans passer par le réseau.",
         },
         "your-plugins": {
           title: "Vos plugins",
@@ -169,13 +169,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Exécutez OpenCode dans un Cloudflare Durable Object sur Workers.",
+          body: "Exécutez KAOS Code dans un Cloudflare Durable Object sur Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Corriger la CI par le code",
-          body: "Un court script demande à OpenCode de corriger les tests en échec, puis les relance.",
+          body: "Un court script demande à KAOS Code de corriger les tests en échec, puis les relance.",
         },
         "follow-every-step": {
           title: "Suivre chaque étape",
@@ -183,20 +183,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Créez vos outils",
-          body: "Intégrez OpenCode à vos bots, tableaux de bord et processus en quelques lignes de code.",
+          body: "Intégrez KAOS Code à vos bots, tableaux de bord et processus en quelques lignes de code.",
         },
         "in-your-process": {
           title: "Dans votre processus",
-          body: "Exécute OpenCode dans votre processus, avec votre configuration et vos modèles.",
+          body: "Exécute KAOS Code dans votre processus, avec votre configuration et vos modèles.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, l’interface terminal épurée de l’agent",
+      title: "KAOS Code | Mini, l’interface terminal épurée de l’agent",
       description:
-        "Mini exécute OpenCode dans une interface terminal épurée. Les réponses s’affichent dans l’historique de défilement du terminal. Seuls un prompt et une ligne d’état restent en bas.",
+        "Mini exécute KAOS Code dans une interface terminal épurée. Les réponses s’affichent dans l’historique de défilement du terminal. Seuls un prompt et une ligne d’état restent en bas.",
       intro:
-        "L’interface terminal épurée d’OpenCode. Lancez opencode mini pour afficher les réponses directement dans l’historique de défilement de votre terminal. Vous pouvez les faire défiler, les rechercher et les copier comme n’importe quelle sortie. Seuls le prompt et une ligne d’état restent en bas.",
+        "L’interface terminal épurée d’KAOS Code. Lancez kaos-code mini pour afficher les réponses directement dans l’historique de défilement de votre terminal. Vous pouvez les faire défiler, les rechercher et les copier comme n’importe quelle sortie. Seuls le prompt et une ligne d’état restent en bas.",
       features: {
         "your-scrollback": {
           title: "Votre historique de défilement",
@@ -218,8 +218,8 @@ export const content = {
           title: "Reprendre plus tard",
           body: "Reprenez la dernière session avec -c, ou n’importe laquelle avec -s.",
         },
-        "same-opencode": {
-          title: "Le même OpenCode",
+        "same-kaos-code": {
+          title: "Le même KAOS Code",
           body: "Le même serveur, les mêmes agents et les mêmes modèles que dans les autres applications.",
         },
         agents: {
@@ -235,15 +235,15 @@ export const content = {
   },
   extensionCard: {
     name: "Extensions",
-    body: "Utilisez OpenCode dans VS Code, ou dans Zed et d’autres éditeurs via ACP.",
+    body: "Utilisez KAOS Code dans VS Code, ou dans Zed et d’autres éditeurs via ACP.",
     action: "Installer",
   },
   extensions: {
     browse: {
       body: "Laissez les agents utiliser votre navigateur habituel.",
-      title: "OpenCode | Browse, votre navigateur au service de vos agents de code",
+      title: "KAOS Code | Browse, votre navigateur au service de vos agents de code",
       description:
-        "Browse permet à OpenCode et aux autres clients MCP d’utiliser votre navigateur habituel. Les agents lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Ils vous rendent la main pour les connexions et la 2FA.",
+        "Browse permet à KAOS Code et aux autres clients MCP d’utiliser votre navigateur habituel. Les agents lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Ils vous rendent la main pour les connexions et la 2FA.",
       intro:
         "Un serveur MCP et une extension Chromium permettent à vos agents d’utiliser votre navigateur habituel, avec vos onglets, vos connexions et vos extensions. Ils ouvrent des groupes d’onglets en arrière-plan pour ne pas vous gêner. Ils lisent les pages, cliquent, saisissent du texte, prennent des captures d’écran et enregistrent des onglets. Pour une connexion, une étape 2FA ou un paiement, ils vous rendent l’onglet et reprennent quand vous cliquez sur Continue.",
       features: {
@@ -269,7 +269,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Tout client MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed et bien d’autres.",
+          body: "KAOS Code, Claude Code, Cursor, Codex, Zed et bien d’autres.",
         },
         "all-your-logins": {
           title: "Vos connexions actives",
@@ -304,10 +304,10 @@ export const content = {
   },
   getStarted: {
     title: "Démarrer",
-    lead: "Pour démarrer, téléchargez OpenCode et utilisez les modèles gratuits, sans compte. Pour accéder à plus de modèles, utilisez un abonnement que vous avez déjà ou choisissez OpenCode Go.",
+    lead: "Pour démarrer, téléchargez KAOS Code et utilisez les modèles gratuits, sans compte. Pour accéder à plus de modèles, utilisez un abonnement que vous avez déjà ou choisissez KAOS Code Go.",
     phrases: {
-      "download-opencode": {
-        text: "télécharger OpenCode",
+      "download-kaos-code": {
+        text: "télécharger KAOS Code",
       },
       "free-models": {
         text: "modèles gratuits",
@@ -331,20 +331,20 @@ export const content = {
       },
       "use-free-models": {
         title: "Utiliser les modèles gratuits",
-        line: "OpenCode inclut des modèles gratuits. Aucun compte requis.",
+        line: "KAOS Code inclut des modèles gratuits. Aucun compte requis.",
       },
       "add-more-models": {
         title: "Ajouter des modèles",
-        line: "Utilisez votre abonnement ou choisissez la sélection de modèles d’OpenCode Go dès 10 $ par mois.",
+        line: "Utilisez votre abonnement ou choisissez la sélection de modèles d’KAOS Code Go dès 10 $ par mois.",
       },
     },
     sentence:
-      "Téléchargez OpenCode et commencez avec les modèles gratuits. Pour aller plus loin, utilisez votre propre abonnement ou choisissez OpenCode Go.",
+      "Téléchargez KAOS Code et commencez avec les modèles gratuits. Pour aller plus loin, utilisez votre propre abonnement ou choisissez KAOS Code Go.",
   },
   byos: {
     title: "Gardez votre abonnement",
     headline: "Utilisez les abonnements que vous avez déjà.",
-    line: "Connectez-vous avec ChatGPT Plus ou Pro, ou GitHub Copilot. Vous pouvez aussi choisir un abonnement OpenCode.",
+    line: "Connectez-vous avec ChatGPT Plus ou Pro, ou GitHub Copilot. Vous pouvez aussi choisir un abonnement KAOS Code.",
     yours: {
       label: "Votre abonnement",
       items: {
@@ -353,9 +353,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["abonnement OpenCode"],
+    planLinks: ["abonnement KAOS Code"],
     ours: {
-      label: "Offres OpenCode",
+      label: "Offres KAOS Code",
     },
   },
   brand: {
@@ -367,8 +367,8 @@ export const content = {
     },
     naming: {
       title: "Nom",
-      body: "Écrivez OpenCode en un seul mot, avec un O et un C majuscules. N’écrivez pas Opencode, Open Code, OpenCode AI ou Open-Code.",
-      code: "Utilisez `opencode` en minuscules uniquement dans le code et les noms de paquets, comme `opencode-figma` ou `@acme/opencode-plugin`.",
+      body: "Écrivez KAOS Code en un seul mot, avec un O et un C majuscules. N’écrivez pas Opencode, Open Code, KAOS Code AI ou Open-Code.",
+      code: "Utilisez `kaos-code` en minuscules uniquement dans le code et les noms de paquets, comme `kaos-code-figma` ou `@acme/kaos-code-plugin`.",
     },
     families: {
       logo: {
@@ -391,7 +391,7 @@ export const content = {
       },
       wordmark: {
         title: "Logotype",
-        body: "Le nom complet dans la typographie OpenCode. Choisissez ce logotype partout où vous avez la place d’afficher le nom en entier.",
+        body: "Le nom complet dans la typographie KAOS Code. Choisissez ce logotype partout où vous avez la place d’afficher le nom en entier.",
         assets: {
           light: {
             name: "Clair",
@@ -596,21 +596,21 @@ export const content = {
     },
     integrations: {
       title: "Intégrations",
-      body: "Les plugins, fournisseurs et outils compatibles avec OpenCode, ainsi que les projets réalisés avec lui, peuvent l’indiquer. Utilisez un badge ou associez les logos. Choisissez un nom de projet qui montre clairement qu’il s’agit du vôtre.",
+      body: "Les plugins, fournisseurs et outils compatibles avec KAOS Code, ainsi que les projets réalisés avec lui, peuvent l’indiquer. Utilisez un badge ou associez les logos. Choisissez un nom de projet qui montre clairement qu’il s’agit du vôtre.",
       badges: {
-        body: "Placez un badge dans votre README, votre doc ou votre site et faites-le pointer vers opencode.ai. Choisissez le fichier clair ou sombre selon votre fond (le HTML bascule tout seul), et ne modifiez ni les couleurs ni le texte.",
+        body: "Placez un badge dans votre README, votre doc ou votre site et faites-le pointer vers kaos-code.ai. Choisissez le fichier clair ou sombre selon votre fond (le HTML bascule tout seul), et ne modifiez ni les couleurs ni le texte.",
         sizes: "Les styles existent en 20, 32 et 44 px (Shields en 20 px seulement), au format SVG ou PNG en 2×.",
-        mono: "Chaque fichier existe aussi avec du texte en OpenMono. Ajoutez -mono avant l’extension, par exemple dans opencode-works-with-a-light-20-mono.svg, ou -mono-caps pour afficher OpenMono en majuscules.",
+        mono: "Chaque fichier existe aussi avec du texte en OpenMono. Ajoutez -mono avant l’extension, par exemple dans kaos-code-works-with-a-light-20-mono.svg, ou -mono-caps pour afficher OpenMono en majuscules.",
         groups: {
           "works-with": {
             title: "Compatible avec",
-            alt: "Compatible avec OpenCode",
-            body: "Pour les plugins, fournisseurs et outils qui fonctionnent avec OpenCode.",
+            alt: "Compatible avec KAOS Code",
+            body: "Pour les plugins, fournisseurs et outils qui fonctionnent avec KAOS Code.",
           },
           "built-with": {
             title: "Créé avec",
-            alt: "Créé avec OpenCode",
-            body: "Pour les projets réalisés avec OpenCode.",
+            alt: "Créé avec KAOS Code",
+            body: "Pour les projets réalisés avec KAOS Code.",
           },
         },
         styles: {
@@ -630,43 +630,43 @@ export const content = {
       },
       lockup: {
         title: "Association de logos",
-        body: "Placez les logos d’OpenCode et du partenaire côte à côte, séparés par un ×. Laissez 3 traits d’espace de chaque côté du ×. Ajustez le logo du partenaire pour qu’il paraisse aussi haut que celui d’OpenCode et laissez de l’espace autour de l’ensemble.",
+        body: "Placez les logos d’KAOS Code et du partenaire côte à côte, séparés par un ×. Laissez 3 traits d’espace de chaque côté du ×. Ajustez le logo du partenaire pour qu’il paraisse aussi haut que celui d’KAOS Code et laissez de l’espace autour de l’ensemble.",
       },
       naming: {
         title: "Nommer votre projet",
         body: "Placez le nom de votre projet en premier pour qu’il soit clair que le projet est le vôtre.",
-        rule: "Écrivez `Linear for OpenCode` ou nommez le paquet `opencode-linear`. N’écrivez pas `OpenCode Linear` ni `Linear by OpenCode`.",
+        rule: "Écrivez `Linear for KAOS Code` ou nommez le paquet `kaos-code-linear`. N’écrivez pas `KAOS Code Linear` ni `Linear by KAOS Code`.",
       },
     },
     trademarks: {
       title: "Marques",
-      body: "OpenCode et le logo OpenCode sont des marques d’Anomaly. Ne les utilisez pas pour laisser entendre qu’Anomaly vous soutient ou vous sponsorise, ni dans le nom de votre produit ou de votre entreprise, ni sur des produits dérivés sans autorisation.",
+      body: "KAOS Code et le logo KAOS Code sont des marques d’Anomaly. Ne les utilisez pas pour laisser entendre qu’Anomaly vous soutient ou vous sponsorise, ni dans le nom de votre produit ou de votre entreprise, ni sur des produits dérivés sans autorisation.",
       contact: {
         before: "Pour toute question, écrivez à ",
       },
     },
   },
   press: {
-    title: "OpenCode | Kit presse, chiffres clés et ressources de marque",
+    title: "KAOS Code | Kit presse, chiffres clés et ressources de marque",
     description:
-      "Le kit presse d’OpenCode, avec des informations sur OpenCode et sur Anomaly, l’entreprise qui le développe, des logos et logotypes à télécharger et un contact presse.",
+      "Le kit presse d’KAOS Code, avec des informations sur KAOS Code et sur Anomaly, l’entreprise qui le développe, des logos et logotypes à télécharger et un contact presse.",
     hero: {
       title: "Presse",
-      body: "Chiffres clés, ressources de marque et contacts pour vos articles sur OpenCode et Anomaly.",
+      body: "Chiffres clés, ressources de marque et contacts pour vos articles sur KAOS Code et Anomaly.",
     },
     company: {
       title: "À propos d’Anomaly",
-      lead: "Anomaly développe OpenCode et d’autres outils open source pour les développeurs.",
+      lead: "Anomaly développe KAOS Code et d’autres outils open source pour les développeurs.",
       more: "Parmi ses autres projets figurent SST et OpenTUI, tous open source sur [GitHub](github).",
       projects: {
-        opencode: {
+        "kaos-code": {
           body: "L’agent de code open source. Applications Desktop, terminal et mobile, et SDK. Sous licence MIT, avec plus de 220 000 étoiles sur GitHub.",
         },
         sst: {
           body: "Un framework pour créer des applications full-stack sur votre propre infrastructure. Open source depuis 2020, sous licence MIT, avec plus de 26 000 étoiles sur GitHub.",
         },
         opentui: {
-          body: "Une bibliothèque d’interfaces terminal en TypeScript, React ou Solid, avec un cœur en Zig. OpenCode l’utilise en production. Plus de 13 000 étoiles sur GitHub.",
+          body: "Une bibliothèque d’interfaces terminal en TypeScript, React ou Solid, avec un cœur en Zig. KAOS Code l’utilise en production. Plus de 13 000 étoiles sur GitHub.",
           name: "OpenTUI",
         },
         "models-dev": {
@@ -682,30 +682,30 @@ export const content = {
       learnMore: "Pour en savoir plus, rendez-vous sur [anoma.ly](site).",
     },
     about: {
-      title: "À propos d’OpenCode",
-      body: "Des descriptions d’OpenCode et de ses produits, en version longue et courte, prêtes à copier.",
+      title: "À propos d’KAOS Code",
+      body: "Des descriptions d’KAOS Code et de ses produits, en version longue et courte, prêtes à copier.",
       boilerplate: {
-        long: "OpenCode est un agent de code open source disponible dans Desktop, dans le terminal, sur mobile et via un SDK. Il fonctionne avec les modèles de tous les fournisseurs, dont Claude, GPT et Gemini. Développé par Anomaly sous licence MIT, OpenCode compte plus de 220 000 étoiles sur GitHub et plus de 1 000 contributeurs. Plus de 22 millions de développeurs l’utilisent chaque mois.",
+        long: "KAOS Code est un agent de code open source disponible dans Desktop, dans le terminal, sur mobile et via un SDK. Il fonctionne avec les modèles de tous les fournisseurs, dont Claude, GPT et Gemini. Développé par Anomaly sous licence MIT, KAOS Code compte plus de 220 000 étoiles sur GitHub et plus de 1 000 contributeurs. Plus de 22 millions de développeurs l’utilisent chaque mois.",
         short:
-          "OpenCode est un agent de code open source d’Anomaly, disponible sur Desktop, dans le terminal, sur mobile et via un SDK.",
+          "KAOS Code est un agent de code open source d’Anomaly, disponible sur Desktop, dans le terminal, sur mobile et via un SDK.",
       },
       products: {
-        "opencode-console": {
-          long: "OpenCode Console est l’application web où les développeurs et les équipes peuvent acheter et gérer l’accès aux modèles AI pour OpenCode et d’autres agents de code. Elle propose des abonnements OpenCode Go et de l’inférence à l’utilisation pour les modèles de pointe et à poids ouverts. Chaque requête est facturée sur les crédits prépayés. Les équipes disposent d’espaces de travail avec les rôles Member, Admin et Owner, des plafonds de dépenses par espace et par utilisateur, de l’authentification unique avec Okta, Microsoft Entra ID ou Google Workspace, et de SCIM. Console prend en charge plus de 30 fournisseurs. Les équipes peuvent donc connecter leurs comptes existants. L’inférence OpenCode reste facultative. Disponible sur opencode.ai/console.",
+        "kaos-code-console": {
+          long: "KAOS Code Console est l’application web où les développeurs et les équipes peuvent acheter et gérer l’accès aux modèles AI pour KAOS Code et d’autres agents de code. Elle propose des abonnements KAOS Code Go et de l’inférence à l’utilisation pour les modèles de pointe et à poids ouverts. Chaque requête est facturée sur les crédits prépayés. Les équipes disposent d’espaces de travail avec les rôles Member, Admin et Owner, des plafonds de dépenses par espace et par utilisateur, de l’authentification unique avec Okta, Microsoft Entra ID ou Google Workspace, et de SCIM. Console prend en charge plus de 30 fournisseurs. Les équipes peuvent donc connecter leurs comptes existants. L’inférence KAOS Code reste facultative. Disponible sur kaos-code.ai/console.",
           short:
-            "OpenCode Console est l’application web d’Anomaly pour accéder aux modèles AI à l’utilisation, s’abonner à OpenCode Go et gérer son équipe avec des budgets et l’authentification unique.",
-          name: "OpenCode Console",
+            "KAOS Code Console est l’application web d’Anomaly pour accéder aux modèles AI à l’utilisation, s’abonner à KAOS Code Go et gérer son équipe avec des budgets et l’authentification unique.",
+          name: "KAOS Code Console",
         },
-        "opencode-go": {
-          long: "OpenCode Go donne aux développeurs accès à des modèles de code pour un prix mensuel fixe. Go coûte 10 $ par mois, Go Plus 40 $ par mois avec des quotas plus élevés, et Go Teams 20 $ par mois et par membre. Chaque formule inclut une sélection de modèles testés avec des agents de code. Le quota mensuel, exprimé en dollars, varie selon le modèle. Les plafonds glissants sont de 20 % du quota mensuel par tranche de 5 heures et de 50 % par semaine. Les abonnés peuvent ajouter des crédits, payer le dépassement à l’utilisation sur leur solde et résilier à tout moment. Go fonctionne avec OpenCode et d’autres agents. Disponible sur opencode.ai/console/go.",
+        "kaos-code-go": {
+          long: "KAOS Code Go donne aux développeurs accès à des modèles de code pour un prix mensuel fixe. Go coûte 10 $ par mois, Go Plus 40 $ par mois avec des quotas plus élevés, et Go Teams 20 $ par mois et par membre. Chaque formule inclut une sélection de modèles testés avec des agents de code. Le quota mensuel, exprimé en dollars, varie selon le modèle. Les plafonds glissants sont de 20 % du quota mensuel par tranche de 5 heures et de 50 % par semaine. Les abonnés peuvent ajouter des crédits, payer le dépassement à l’utilisation sur leur solde et résilier à tout moment. Go fonctionne avec KAOS Code et d’autres agents. Disponible sur kaos-code.ai/console/go.",
           short:
-            "OpenCode Go est l’abonnement mensuel d’Anomaly qui donne aux développeurs accès à une sélection de modèles de code avec des quotas mensuels, dès 10 $ par mois.",
+            "KAOS Code Go est l’abonnement mensuel d’Anomaly qui donne aux développeurs accès à une sélection de modèles de code avec des quotas mensuels, dès 10 $ par mois.",
         },
-        "opencode-data": {
-          long: "OpenCode Data est un tableau de bord public qui montre quels modèles AI les développeurs utilisent dans OpenCode et comment cette répartition évolue. Il publie le classement des modèles les plus utilisés, l’utilisation des tokens, les coûts par session et par token, les ratios de cache, les parts de marché et une répartition par pays. Les chiffres sont agrégés toutes les heures. Les jours et les semaines sont calculés en UTC. Les nombres d’utilisateurs et de sessions sont approximatifs, et les coûts reposent sur les prix catalogue des modèles OpenCode. Les journalistes peuvent citer OpenCode Data (opencode.ai/data) en indiquant l’heure de mise à jour affichée sur la page.",
+        "kaos-code-data": {
+          long: "KAOS Code Data est un tableau de bord public qui montre quels modèles AI les développeurs utilisent dans KAOS Code et comment cette répartition évolue. Il publie le classement des modèles les plus utilisés, l’utilisation des tokens, les coûts par session et par token, les ratios de cache, les parts de marché et une répartition par pays. Les chiffres sont agrégés toutes les heures. Les jours et les semaines sont calculés en UTC. Les nombres d’utilisateurs et de sessions sont approximatifs, et les coûts reposent sur les prix catalogue des modèles KAOS Code. Les journalistes peuvent citer KAOS Code Data (kaos-code.ai/data) en indiquant l’heure de mise à jour affichée sur la page.",
           short:
-            "OpenCode Data est un tableau de bord public sur opencode.ai/data. Il classe les modèles AI selon leur utilisation réelle dans OpenCode et actualise chaque heure les données sur les tokens, les coûts et les parts de marché.",
-          name: "OpenCode Data",
+            "KAOS Code Data est un tableau de bord public sur kaos-code.ai/data. Il classe les modèles AI selon leur utilisation réelle dans KAOS Code et actualise chaque heure les données sur les tokens, les coûts et les parts de marché.",
+          name: "KAOS Code Data",
         },
       },
     },
@@ -734,9 +734,9 @@ export const content = {
           date: "Oct. 2025",
           text: "Plus d’un million de téléchargements",
         },
-        "opencode-1-0": {
+        "kaos-code-1-0": {
           date: "Oct. 2025",
-          text: "OpenCode 1.0",
+          text: "KAOS Code 1.0",
         },
         "desktop-app-ships": {
           date: "Déc. 2025",
@@ -746,9 +746,9 @@ export const content = {
           date: "Janv. 2026",
           text: "Plus de 10 millions de téléchargements",
         },
-        "opencode-2-0": {
+        "kaos-code-2-0": {
           date: "Sept. 2026",
-          text: "OpenCode 2.0",
+          text: "KAOS Code 2.0",
         },
         "220-000-github-stars": {
           date: "Nov. 2026",
@@ -758,7 +758,7 @@ export const content = {
     },
     news: {
       title: "Dernières versions",
-      intro: "Nous publions souvent de nouvelles versions d’OpenCode. Voici les dernières à introduire des fonctionnalités.",
+      intro: "Nous publions souvent de nouvelles versions d’KAOS Code. Voici les dernières à introduire des fonctionnalités.",
       changelog: {
         text: "Changelog complet",
       },
@@ -769,7 +769,7 @@ export const content = {
     media: {
       title: "Médias",
       intro:
-        "Images et courtes vidéos de chaque application, directement capturées dans le produit. Vous pouvez les utiliser dans vos articles sur OpenCode.",
+        "Images et courtes vidéos de chaque application, directement capturées dans le produit. Vous pouvez les utiliser dans vos articles sur KAOS Code.",
       note: "Toutes les captures utilisent le thème sombre. Les images fixes et de couverture sont en JPG, jusqu’à 1920 × 1080 ou 1080 × 1350 en portrait. Les vidéos sont des clips MP4 sans son.",
       products: {
         desktop: {
@@ -935,12 +935,12 @@ export const content = {
     brand: {
       title: "Marque",
       before:
-        "Téléchargez les logos et logotypes OpenCode dans un fichier ZIP. Pour les fichiers individuels, les variantes et les règles d’utilisation, consultez la ",
+        "Téléchargez les logos et logotypes KAOS Code dans un fichier ZIP. Pour les fichiers individuels, les variantes et les règles d’utilisation, consultez la ",
       link: {
         text: "page Marque",
       },
       usage:
-        "Vous pouvez utiliser ces fichiers dans vos articles sur OpenCode. Ne les modifiez pas et ne laissez pas entendre qu’OpenCode cautionne votre travail.",
+        "Vous pouvez utiliser ces fichiers dans vos articles sur KAOS Code. Ne les modifiez pas et ne laissez pas entendre qu’KAOS Code cautionne votre travail.",
     },
     product: {
       title: "Produit",
@@ -951,7 +951,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "La dernière application OpenCode. Appelez une session pour parler à l’agent, puis vérifiez et approuvez ses modifications depuis votre téléphone, où que vous soyez.",
+          body: "La dernière application KAOS Code. Appelez une session pour parler à l’agent, puis vérifiez et approuvez ses modifications depuis votre téléphone, où que vous soyez.",
         },
         terminal: {
           name: "Terminal",
@@ -971,7 +971,7 @@ export const content = {
         },
         support: {
           title: "Support",
-          body: "Pour obtenir de l’aide sur OpenCode, ouvrez une issue ou demandez à la communauté. Pour les questions de compte et de facturation, écrivez-nous.",
+          body: "Pour obtenir de l’aide sur KAOS Code, ouvrez une issue ou demandez à la communauté. Pour les questions de compte et de facturation, écrivez-nous.",
           links: {
             "github-issues": {
               text: "Issues GitHub",
@@ -1041,7 +1041,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini est inclus dans OpenCode CLI. Installez-le avec l’une de ces commandes, puis lancez opencode mini.",
+      lead: "Mini est inclus dans KAOS Code CLI. Installez-le avec l’une de ces commandes, puis lancez kaos-code mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1060,11 +1060,11 @@ export const content = {
     title: "Connectez votre téléphone",
     cardTitle: "Associez votre téléphone en une commande",
     intro:
-      "OpenCode Mobile vous permet de piloter OpenCode à distance. Vos sessions continuent sur votre ordinateur. Suivez-les et pilotez-les depuis l’application.",
+      "KAOS Code Mobile vous permet de piloter KAOS Code à distance. Vos sessions continuent sur votre ordinateur. Suivez-les et pilotez-les depuis l’application.",
     steps: {
       "get-the-app": {
         title: "Installez l’application",
-        body: "Installez OpenCode sur iPhone depuis l’App Store ou sur votre téléphone Android depuis Google Play.",
+        body: "Installez KAOS Code sur iPhone depuis l’App Store ou sur votre téléphone Android depuis Google Play.",
       },
       "run-this-on-your-computer": {
         title: "Lancez la commande sur votre ordinateur",
@@ -1075,12 +1075,12 @@ export const content = {
         body: "Scannez le QR code dans l’application ou collez le lien. Les sessions récentes de votre ordinateur s’ouvrent sur votre téléphone.",
       },
     },
-    note: "L’option --remote passe par une adresse OpenTunnel. Elle fonctionne depuis n’importe quel réseau. Sur le même Wi-Fi, lancez opencode service set hostname 0.0.0.0 une seule fois, puis opencode pair.",
+    note: "L’option --remote passe par une adresse OpenTunnel. Elle fonctionne depuis n’importe quel réseau. Sur le même Wi-Fi, lancez kaos-code service set hostname 0.0.0.0 une seule fois, puis kaos-code pair.",
     facts: [
       "L’association fonctionne depuis n’importe quel réseau, car --remote se connecte via une adresse OpenTunnel.",
       "Le lien et le code ne servent qu’une fois et expirent au bout de 5 minutes.",
       "Laissez l’ordinateur allumé. L’agent s’exécute sur l’ordinateur, pas sur le téléphone.",
-      "Sur le même Wi-Fi, lancez une fois opencode service set hostname 0.0.0.0, puis opencode pair.",
+      "Sur le même Wi-Fi, lancez une fois kaos-code service set hostname 0.0.0.0, puis kaos-code pair.",
     ],
   },
   announcements: {
@@ -1098,7 +1098,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Pilotez vos sessions depuis votre téléphone.",
-      link: "Découvrir OpenCode Mobile",
+      link: "Découvrir KAOS Code Mobile",
     },
     "a-refreshed-desktop-app": {
       text: "Une application Desktop repensée.",

@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@opencode/client"
-import type { IntegrationApi } from "@opencode/client/promise/api"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { Form } from "@opencode/schema/form"
+import type { ConnectionInfo } from "@kaos-code/client"
+import type { IntegrationApi } from "@kaos-code/client/promise/api"
+import { Connection } from "@kaos-code/schema/connection"
+import { Credential } from "@kaos-code/schema/credential"
+import { Form } from "@kaos-code/schema/form"
 import type { Transform } from "./registration.js"
 
 type IntegrationRef = { id: string; name: string }

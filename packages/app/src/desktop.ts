@@ -12,6 +12,8 @@ export { ServerConnection, useServers } from "./runtime/server/registry"
 
 export { useGlobal } from "./runtime/server/runtime"
 
+export { addProjects } from "./home/projects/add"
+
 export { useTabs } from "./shell/tabs/tabs"
 
 export { useWindowTabActivity, type WindowTabActivity } from "./shell/layout/project-avatar-state"

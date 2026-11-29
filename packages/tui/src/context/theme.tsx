@@ -6,7 +6,7 @@ import {
   themeModes,
   type ResolvedTheme,
   type SurfaceName,
-} from "@opencode/theme/tui"
+} from "@kaos-code/theme/tui"
 import {
   allThemes,
   hasTheme,
@@ -121,7 +121,7 @@ type ThemeContextValue = {
 const [store, setStore] = createStore<State>({
   mode: "dark",
   lock: undefined,
-  active: "opencode",
+  active: "kaos-code",
   ready: false,
 })
 const [themeSources, setThemeSources] = createSignal(allThemes())
@@ -144,7 +144,7 @@ const themeContext = createSimpleContext({
         const mode = lock ?? renderer.themeMode ?? props.mode
         draft.mode = mode
         draft.lock = lock
-        draft.active = config.theme?.name || "opencode"
+        draft.active = config.theme?.name || "kaos-code"
         draft.ready = false
       }),
     )
@@ -153,7 +153,7 @@ const themeContext = createSimpleContext({
       on(
         () => config.theme?.name,
         (name) => {
-          const theme = name || "opencode"
+          const theme = name || "kaos-code"
           if (store.active === theme) return
           setStore("active", theme)
           if (theme === "system") refreshPalette()
@@ -177,7 +177,7 @@ const themeContext = createSimpleContext({
         .then((themes) => {
           setCustomThemes(themes)
         })
-        .catch(() => setStore("active", "opencode"))
+        .catch(() => setStore("active", "kaos-code"))
     }
 
     onMount(() => {
@@ -307,22 +307,22 @@ const themeContext = createSimpleContext({
     })
 
     const available = themeSources
-    // "opencode2" was the new theme's name before it became "opencode".
-    const alias = (name: string) => (name === "opencode2" && !available().opencode2 ? "opencode" : name)
+    // "kaos-code2" was the new theme's name before it became "kaos-code".
+    const alias = (name: string) => (name === "kaos-code2" && !available()["kaos-code2"] ? "kaos-code" : name)
     const has = (name: string) => Boolean(name) && available()[alias(name)] !== undefined
 
     const initStarted = performance.now()
     const selected = createMemo(() => {
       const sources = available()
       const active = alias(store.active)
-      const name = sources[active] ? active : "opencode"
+      const name = sources[active] ? active : "kaos-code"
       try {
         return loadTheme(sources[name], name, store.mode, newDesigns())
       } catch (error) {
-        if (name === "opencode") throw error
+        if (name === "kaos-code") throw error
         themeErrors.emit(name, error)
-        setStore("active", "opencode")
-        return loadTheme(sources.opencode, "opencode", store.mode, newDesigns())
+        setStore("active", "kaos-code")
+        return loadTheme(sources["kaos-code"], "kaos-code", store.mode, newDesigns())
       }
     })
     const modes = () => selected().modes

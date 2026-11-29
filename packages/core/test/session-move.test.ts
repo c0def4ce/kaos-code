@@ -1,30 +1,30 @@
-import type { FileSystem } from "@opencode/core/filesystem"
+import type { FileSystem } from "@kaos-code/core/filesystem"
 import { describe, expect } from "bun:test"
 import path from "path"
 import { chmod, mkdir, readdir, rm } from "fs/promises"
 import { Cause, Context, Deferred, Duration, Effect, Exit, Fiber, Layer, LayerMap, Queue } from "effect"
-import { Worktree } from "@opencode/schema/worktree"
-import { Workspace } from "@opencode/schema/workspace"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import type { LocationServices } from "@opencode/core/location-services"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionMove } from "@opencode/core/session/move"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionStore } from "@opencode/core/session/store"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import { Worktree } from "@kaos-code/schema/worktree"
+import { Workspace } from "@kaos-code/schema/workspace"
+import { Bus } from "@kaos-code/core/bus"
+import { Config } from "@kaos-code/core/config"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Instance } from "@kaos-code/core/instance"
+import { Location } from "@kaos-code/core/location"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import type { LocationServices } from "@kaos-code/core/location-services"
+import { Project } from "@kaos-code/core/project"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Session } from "@kaos-code/core/session"
+import { SessionEvent } from "@kaos-code/core/session/event"
+import { SessionExecution } from "@kaos-code/core/session/execution"
+import { SessionMove } from "@kaos-code/core/session/move"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionRunner } from "@kaos-code/core/session/runner/index"
+import { SessionStore } from "@kaos-code/core/session/store"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
+import { Global } from "@kaos-code/util/global"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -215,7 +215,7 @@ describe("Session.move", () => {
           yield* Effect.promise(() => Promise.all([mkdir(source), mkdir(destination)]))
           if (broken)
             yield* Effect.promise(() =>
-              Bun.write(path.join(source, "opencode.json"), JSON.stringify({ instructions: ["{file:.}"] })),
+              Bun.write(path.join(source, "kaos-code.json"), JSON.stringify({ instructions: ["{file:.}"] })),
             )
           const session = yield* Session.Service
           const execution = yield* SessionExecution.Service
@@ -272,7 +272,7 @@ describe("Session.move", () => {
           const destination = AbsolutePath.make(path.join(tmp.path, "destination"))
           yield* Effect.promise(() => Promise.all([mkdir(source.directory), mkdir(destination)]))
           const config = JSON.stringify({ instructions: ["{file:.}"] })
-          if (!broken) yield* Effect.promise(() => Bun.write(path.join(source.directory, "opencode.json"), config))
+          if (!broken) yield* Effect.promise(() => Bun.write(path.join(source.directory, "kaos-code.json"), config))
           const selectedID = Session.ID.create()
           const replacements: LayerNode.Replacements = [
             Global.node.replace(tempGlobalLayer),

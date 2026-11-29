@@ -1,7 +1,7 @@
-import { usePlugin } from "@opencode/plugin/gui"
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
+import { usePlugin } from "@kaos-code/plugin/gui"
+import { Button } from "@kaos-code/ui/button"
+import { Icon } from "@kaos-code/ui/icon"
+import { IconButton } from "@kaos-code/ui/icon-button"
 import { For, Show } from "solid-js"
 import type definition from "./index"
 

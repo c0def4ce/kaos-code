@@ -55,7 +55,14 @@ if (appended.length > 0) {
   await until("the appends", async () => {
     // A fresh handle: a `BunFile` can keep the size it first saw.
     const lines = (await Bun.file(file.name!).text()).split("\n").filter(Boolean)
-    const last = lines.slice(-appended.length).map((line) => JSON.parse(line).text)
+    let parsed: { text: string }[]
+    try {
+      parsed = lines.map((line) => JSON.parse(line) as { text: string })
+    } catch {
+      // Windows can expose an append before its line is whole.
+      return false
+    }
+    const last = parsed.slice(-appended.length).map((entry) => entry.text)
     return last.length === appended.length && last.every((text, index) => text === appended[index])
   })
 }

@@ -1,6 +1,6 @@
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { Icon } from "@kaos-code/ui/icon"
+import { IconButton } from "@kaos-code/ui/icon-button"
+import { Tooltip } from "@kaos-code/ui/tooltip"
 import { useI18n } from "../context/i18n"
 import "./preview-controls.css"
 

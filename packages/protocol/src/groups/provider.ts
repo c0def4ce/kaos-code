@@ -1,5 +1,5 @@
-import { Provider } from "@opencode/schema/provider"
-import { Location } from "@opencode/schema/location"
+import { Provider } from "@kaos-code/schema/provider"
+import { Location } from "@kaos-code/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
 import { ProviderNotFoundError, ServiceUnavailableError } from "../errors.js"

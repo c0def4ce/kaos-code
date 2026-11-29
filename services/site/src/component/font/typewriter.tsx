@@ -511,7 +511,7 @@ export function Typewriter() {
           claim centred in the top bar and the downloads on its right. */}
       <div ref={canvas} data-slot="canvas" tabIndex={-1}>
         <label data-slot="sr-only" for="font-typing-input">
-          Type anything to create OpenCode logo letters
+          Type anything to create KAOS Code logo letters
         </label>
         <textarea
           ref={input}
@@ -521,7 +521,7 @@ export function Typewriter() {
           autocapitalize="off"
           spellcheck={false}
         >
-          opencode
+          kaos-code
         </textarea>
         {/* The server renders the starting wordmark, so the hero is never empty before hydration. */}
         <div ref={output} class="letter-output" aria-hidden="true" innerHTML={initialLetters} />

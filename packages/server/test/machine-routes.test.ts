@@ -1,12 +1,12 @@
 import { expect } from "bun:test"
-import { isConflictError, isForbiddenError, isInvalidRequestError, OpenCode } from "@opencode/client"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Iroh } from "@opencode/core/machine/iroh"
-import loadBinding from "@opencode/core/machine/iroh-binding"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { MACHINE_LINK_PATH } from "@opencode/protocol/groups/machine"
+import { isConflictError, isForbiddenError, isInvalidRequestError, KaosCode } from "@kaos-code/client"
+import { Identity } from "@kaos-code/core/machine/identity"
+import { Machine } from "@kaos-code/core/machine/index"
+import { Iroh } from "@kaos-code/core/machine/iroh"
+import loadBinding from "@kaos-code/core/machine/iroh-binding"
+import { Join } from "@kaos-code/core/machine/join"
+import { Link } from "@kaos-code/core/machine/link"
+import { MACHINE_LINK_PATH } from "@kaos-code/protocol/groups/machine"
 import { Cause, Effect, Option, Queue } from "effect"
 import { HttpServer } from "effect/http"
 import { randomBytes } from "node:crypto"
@@ -14,10 +14,10 @@ import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("kaos-code:secret")}`
 
 const start = Effect.fnUntraced(function* (machines: boolean) {
-  const directory = (yield* tmpdirScoped("opencode-machine-routes-")).path
+  const directory = (yield* tmpdirScoped("kaos-code-machine-routes-")).path
   const started = yield* ServerProcess.start<never, never>({
     password: "secret",
     app: { version: "test-version" },
@@ -34,7 +34,7 @@ const start = Effect.fnUntraced(function* (machines: boolean) {
   return {
     base,
     link,
-    api: OpenCode.make({ baseUrl: base, headers: { authorization } }),
+    api: KaosCode.make({ baseUrl: base, headers: { authorization } }),
   }
 })
 

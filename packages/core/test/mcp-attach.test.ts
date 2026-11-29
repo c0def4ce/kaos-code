@@ -1,21 +1,21 @@
 import { expect } from "bun:test"
 import { InMemoryTransport, type JSONRPCMessage, type Transport } from "@modelcontextprotocol/client"
 import { McpServer } from "@modelcontextprotocol/server"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { McpEvent } from "@opencode/schema/mcp-event"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Image } from "@opencode/core/image"
-import { Integration } from "@opencode/core/integration"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Permission } from "@opencode/core/permission"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { McpTool } from "@opencode/core/tool/mcp"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { ConfigMCP } from "@kaos-code/schema/config/mcp"
+import { McpEvent } from "@kaos-code/schema/mcp-event"
+import { Bus } from "@kaos-code/core/bus"
+import { Credential } from "@kaos-code/core/credential"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Environment } from "@kaos-code/core/environment/index"
+import { Image } from "@kaos-code/core/image"
+import { Integration } from "@kaos-code/core/integration"
+import { Location } from "@kaos-code/core/location"
+import { Mcp } from "@kaos-code/core/mcp/index"
+import { Permission } from "@kaos-code/core/permission"
+import { Session } from "@kaos-code/core/session"
+import { Tool } from "@kaos-code/core/tool"
+import { McpTool } from "@kaos-code/core/tool/mcp"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Effect, Exit, Layer, Schedule, Scope, Stream } from "effect"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { tempLocationLayer } from "./fixture/location"
@@ -61,7 +61,7 @@ const clientServer = (label: string, tools: ReadonlyArray<string>) =>
     const sessions: Array<unknown> = []
     for (const tool of tools)
       server.registerTool(tool, { description: `${label} ${tool}` }, (ctx) => {
-        sessions.push(ctx.mcpReq._meta?.["ai.opencode/sessionID"])
+        sessions.push(ctx.mcpReq._meta?.["ai.kaos-code/sessionID"])
         return { content: [{ type: "text", text: `${label}:${tool}` }] }
       })
     const [client, transport] = InMemoryTransport.createLinkedPair()

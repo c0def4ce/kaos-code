@@ -1,13 +1,13 @@
-import { Icon } from "@opencode/ui/icon"
+import { Icon } from "@kaos-code/ui/icon"
 import {
   displayName,
   getProjectAvatarVariant,
   ProjectAvatar,
   PROJECT_AVATAR_VARIANTS,
-} from "@opencode/ui/project-avatar"
-import { Select } from "@opencode/ui/select"
-import { Textarea } from "@opencode/ui/textarea"
-import { TextInput } from "@opencode/ui/text-input"
+} from "@kaos-code/ui/project-avatar"
+import { Select } from "@kaos-code/ui/select"
+import { Textarea } from "@kaos-code/ui/textarea"
+import { TextInput } from "@kaos-code/ui/text-input"
 import { For, Show, createMemo, type Component } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { LocalProject } from "@/shell/state/layout"
@@ -64,7 +64,7 @@ export const SettingsProjectGeneral: Component<{
       </div>
 
       <div class="settings-tab-body project-settings-general" aria-busy={model.view().busy}>
-        <ProjectFolderMissing />
+        <ProjectFolderMissing project={props.project} />
         <SettingsList>
           <SettingsRow
             title={language.t("project.settings.name.title")}

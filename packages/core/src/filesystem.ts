@@ -1,14 +1,14 @@
 export * as FileSystem from "./filesystem.js"
 
-import { Entry, FileSystem, FindInput, Write } from "@opencode/schema/filesystem"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Entry, FileSystem, FindInput, Write } from "@kaos-code/schema/filesystem"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
+import { FSUtil } from "@kaos-code/util/fs-util"
 import { Context, Effect, Layer, Option, PlatformError, Schema, Stream } from "effect"
 import { Environment } from "./environment/index.js"
 import { FileSystemSearch } from "./filesystem/search.js"
 import { Location } from "./location.js"
 import { AbsolutePath, PositiveInt, RelativePath } from "./schema.js"
-export { Entry, Match, Submatch } from "@opencode/schema/filesystem"
+export { Entry, Match, Submatch } from "@kaos-code/schema/filesystem"
 
 export interface ReadInput {
   readonly path: RelativePath
@@ -104,7 +104,7 @@ export interface Interface {
   readonly write: (input: WriteInput) => Effect.Effect<Write>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileSystem") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/FileSystem") {}
 
 const mapMissing = <A>(
   effect: Effect.Effect<A, Environment.NotFound | Environment.WrongKind | Environment.Failed>,

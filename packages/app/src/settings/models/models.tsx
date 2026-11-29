@@ -1,5 +1,5 @@
-import { useFilteredList } from "@opencode/ui/hooks"
-import { Switch } from "@opencode/ui/switch"
+import { useFilteredList } from "@kaos-code/ui/hooks"
+import { Switch } from "@kaos-code/ui/switch"
 import {
   type Component,
   createEffect,

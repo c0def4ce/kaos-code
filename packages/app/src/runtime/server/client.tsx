@@ -1,5 +1,5 @@
-import type { OpenCodeEvent } from "@opencode/client/promise"
-import { createClientConnection, type ClientConnectionStatus } from "@opencode/client/solid"
+import type { KaosCodeEvent } from "@kaos-code/client/promise"
+import { createClientConnection, type ClientConnectionStatus } from "@kaos-code/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { type Accessor, createEffect, on, onCleanup } from "solid-js"
 import { createApiForServer, type ServerApi } from "@/runtime/server/api"
@@ -14,21 +14,21 @@ import { ServerScope } from "@/runtime/server/scope"
 import { useServer } from "./current"
 import { createEndpointSyncState, transitionEndpointSync, type EndpointSyncEvent } from "./server-sync/endpoint-machine"
 
-type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
+type KaosCodeEventMap = { [Type in KaosCodeEvent["type"]]: Extract<KaosCodeEvent, { type: Type }> }
 
-export type OpenCodeEventStream = {
-  on<Type extends OpenCodeEvent["type"]>(type: Type, handler: (event: OpenCodeEventMap[Type]) => void): VoidFunction
-  listen(handler: (event: OpenCodeEvent) => void): VoidFunction
+export type KaosCodeEventStream = {
+  on<Type extends KaosCodeEvent["type"]>(type: Type, handler: (event: KaosCodeEventMap[Type]) => void): VoidFunction
+  listen(handler: (event: KaosCodeEvent) => void): VoidFunction
 }
 
-type OpenCodeEventSource = OpenCodeEventStream & {
-  location(directory: string): OpenCodeEventStream
+type KaosCodeEventSource = KaosCodeEventStream & {
+  location(directory: string): KaosCodeEventStream
 }
 
-export function createOpenCodeEventSource() {
-  const emitter = createGlobalEmitter<OpenCodeEventMap>()
+export function createKaosCodeEventSource() {
+  const emitter = createGlobalEmitter<KaosCodeEventMap>()
 
-  function stream(directory?: string): OpenCodeEventStream {
+  function stream(directory?: string): KaosCodeEventStream {
     return {
       on(type, handler) {
         return emitter.on(type, (event) => {
@@ -45,7 +45,7 @@ export function createOpenCodeEventSource() {
     }
   }
 
-  const event: OpenCodeEventSource = {
+  const event: KaosCodeEventSource = {
     ...stream(),
     location: (directory) => stream(directory),
   }
@@ -54,7 +54,7 @@ export function createOpenCodeEventSource() {
 
   return {
     event,
-    publish(event: OpenCodeEvent) {
+    publish(event: KaosCodeEvent) {
       emitter.emit(event.type, event)
     },
   }
@@ -76,7 +76,7 @@ type ServerSDKBase = {
     attempt: Accessor<number>
     error: Accessor<string | undefined>
   }
-  event: OpenCodeEventSource
+  event: KaosCodeEventSource
 }
 
 // Where a plugin server's transport points until the plugin reports the server ready; it never answers. The server has
@@ -96,7 +96,7 @@ function createServerSdkContextBase(server: ServerConnection.Any, scope: ServerS
     media.dispose()
   })
 
-  const events = createOpenCodeEventSource()
+  const events = createKaosCodeEventSource()
   const reconnect = resolveEndpoint(server)
   // Read only by `dispatchEndpoint`, the transport's only writer.
   let endpoint = createEndpointSyncState(transport.http)
@@ -295,7 +295,7 @@ export const useServerSDK = () => {
 
 export type LocationContext = {
   directory: string
-  event: OpenCodeEventStream
+  event: KaosCodeEventStream
 }
 
 function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): LocationContext {
@@ -305,7 +305,7 @@ function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): Locat
   }
 }
 
-/** The path a server URL sits under, such as `/opencode` for `https://host/opencode/`; empty at the root. */
+/** The path a server URL sits under, such as `/kaos-code` for `https://host/kaos-code/`; empty at the root. */
 function serverPathPrefix(url: string) {
   if (!URL.canParse(url)) return ""
 

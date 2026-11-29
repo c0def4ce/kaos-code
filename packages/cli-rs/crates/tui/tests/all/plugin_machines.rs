@@ -13,14 +13,14 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::memory::{Memory, Route as MemoryRoute};
+use kaos_code_api::memory::{Memory, Route as MemoryRoute};
 #[cfg(luau)]
-use opencode_plugin::Status;
+use kaos_code_plugin::Status;
 #[cfg(luau)]
-use opencode_plugin::loader::{Configured, Loader};
+use kaos_code_plugin::loader::{Configured, Loader};
 #[cfg(luau)]
-use opencode_tui::plugins::host::host;
-use opencode_tui::{Deps, Route};
+use kaos_code_tui::plugins::host::host;
+use kaos_code_tui::{Deps, Route};
 use serde_json::{Value, json};
 
 const MACHINES: &str = include_str!("../../../../parity/machines/plugins.json");
@@ -37,18 +37,18 @@ struct Life {
     init: PathBuf,
     target: String,
     builds: Cell<u8>,
-    _root: opencode_util::temp::TempDir,
+    _root: kaos_code_util::temp::TempDir,
 }
 
 #[cfg(luau)]
 impl Life {
     fn open(project: bool, failing: bool) -> Self {
         let harness = support::mount(80, 24, Deps { route: Route::Home, ..support::deps(Arc::new(support::empty())) });
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = kaos_code_util::temp::tempdir().unwrap();
         // The project root, so the loader looks for plugins in this directory and none above it.
         std::fs::create_dir(root.path().join(".git")).unwrap();
         let config = root.path().join("config");
-        let plugins = if project { root.path().join(".opencode/plugins") } else { config.join("plugins") };
+        let plugins = if project { root.path().join(".kaos-code/plugins") } else { config.join("plugins") };
         let copy = |name: &str| {
             let dir = plugins.join(format!("parity.{name}"));
             std::fs::create_dir_all(&dir).unwrap();
@@ -140,6 +140,17 @@ impl Life {
                 assert!(answered, "the answer to the question was not recorded");
                 self.reconcile();
                 self.settle();
+                // The answer is saved off the UI thread, so one reconcile can finish while the plugin is still
+                // pending or starting. Reconcile again until the answered row is listed before leaving the manager.
+                assert!(
+                    self.harness.app.wait_until(support::WAIT, || {
+                        self.reconcile();
+                        let screen = self.harness.app.text();
+                        screen.contains("parity.life") && !screen.contains("Life asks")
+                    }),
+                    "{action} did not return to the plugin row: {}",
+                    self.harness.app.text()
+                );
                 self.harness.app.press("escape");
             }
             "escape" | "enter" => self.harness.app.press(action),
@@ -175,10 +186,21 @@ impl Life {
     }
 
     fn manager(&self) {
+        let app = &self.harness.app;
         self.harness.tui.keymap.dispatch("plugins.list", None);
         self.settle();
-        self.harness.app.type_text("life");
+        assert!(
+            app.wait_until(support::WAIT, || {
+                let screen = app.text();
+                screen.contains("show internal") || screen.contains("hide internal")
+            }),
+            "the plugin manager did not open: {}",
+            app.text()
+        );
+        app.type_text("life");
         self.settle();
+        // The filter is drawn on a later frame than the keys that type it. Wait for it before reading rows.
+        assert!(app.wait_until(support::WAIT, || app.text().contains("life")), "the life filter was not drawn");
     }
 
     /// `line/palette/row/dialog`, as `parity/machines/plugins.json` writes them. While its dialog shows, the palette

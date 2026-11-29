@@ -1,8 +1,8 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Switch } from "@opencode/ui/switch"
-import { Tabs } from "@opencode/ui/tabs"
-import { isLocationNotFoundError } from "@opencode/client/promise"
+import { Button } from "@kaos-code/ui/button"
+import { Icon } from "@kaos-code/ui/icon"
+import { Switch } from "@kaos-code/ui/switch"
+import { Tabs } from "@kaos-code/ui/tabs"
+import { isLocationNotFoundError } from "@kaos-code/client/promise"
 import {
   type Component,
   For,
@@ -20,6 +20,8 @@ import { mcpRowView } from "@/providers/connect/mcp-machine"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { useServerSDK } from "@/runtime/server/client"
 import { useData } from "@/runtime/server/current"
+import { ServerConnection } from "@/runtime/server/registry"
+import type { LocalProject } from "@/shell/state/layout"
 import { pluginLabels } from "@/providers/catalog/plugin"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -55,7 +57,7 @@ const ExtensionRow: Component<{
   /** An MCP server's status, shown as a dot in the icon's place, as on the server-wide page. */
   status?: string
   name: string
-  /** Where OpenCode Console manages it; the name links there. */
+  /** Where KAOS Code Console manages it; the name links there. */
   console?: string
   /** Console's server of the same name, which the user's config replaces. */
   replaces?: string
@@ -249,6 +251,8 @@ const ProjectLanguageServers: Component = () => {
 }
 
 export const ProjectSettingsExtensions: Component<{
+  server: ServerConnection.Any
+  project: LocalProject
   subtab?: "mcps" | "plugins" | "skills" | "lsps"
   onSubtab: (value: "mcps" | "plugins" | "skills" | "lsps") => void
 }> = (props) => {
@@ -442,7 +446,7 @@ export const ProjectSettingsExtensions: Component<{
       </div>
 
       <div class="settings-tab-body">
-        <ProjectFolderMissing />
+        <ProjectFolderMissing project={props.project} />
         <Tabs
           variant="pill"
           value={props.subtab ?? "mcps"}
@@ -509,7 +513,7 @@ export const ProjectSettingsExtensions: Component<{
                 kind="skills"
                 empty={projectSkills().length === 0}
                 action={
-                  <ExternalLink class="settings-extension-link" href="https://opencode.ai/docs/skills">
+                  <ExternalLink class="settings-extension-link" href="https://kaos-code.ai/docs/skills">
                     {language.t("settings.extensions.addSkills")}
                   </ExternalLink>
                 }

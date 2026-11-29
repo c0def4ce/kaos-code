@@ -16,74 +16,74 @@ import {
   RateLimitError,
   UnknownProviderError,
   type UserMessage,
-} from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/protocols/openai-chat"
-import { AnthropicMessages, OpenAIResponses } from "@opencode/ai/protocols"
-import { TestLLM, compileRequest } from "@opencode/ai/testing"
-import { RequestExecutor } from "@opencode/ai/route"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Database } from "@opencode/core/database/database"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { App } from "@opencode/core/app"
-import { Permission } from "@opencode/core/permission"
-import { EventTable } from "@opencode/core/event/sql"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Form } from "@opencode/core/form"
-import { Job } from "@opencode/core/job"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Snapshot } from "@opencode/core/snapshot"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { Money } from "@opencode/schema/money"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionRunCoordinator } from "@opencode/core/session/run-coordinator"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionRunnerLLM } from "@opencode/core/session/runner/llm"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { QuestionTool } from "@opencode/core/tool/plugin/question"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigCompaction } from "@opencode/schema/config/compaction"
-import { Tool } from "@opencode/core/tool"
-import type { Info as ToolInfo } from "@opencode/schema/tool"
+} from "@kaos-code/ai/effect"
+import { OpenAIChat } from "@kaos-code/ai/protocols/openai-chat"
+import { AnthropicMessages, OpenAIResponses } from "@kaos-code/ai/protocols"
+import { TestLLM, compileRequest } from "@kaos-code/ai/testing"
+import { RequestExecutor } from "@kaos-code/ai/route"
+import type { SessionHooks } from "@kaos-code/plugin/effect/session"
+import { Database } from "@kaos-code/core/database/database"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@kaos-code/core/effect/app-node-platform"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Bus } from "@kaos-code/core/bus"
+import { Event } from "@kaos-code/schema/event"
+import { App } from "@kaos-code/core/app"
+import { Permission } from "@kaos-code/core/permission"
+import { EventTable } from "@kaos-code/core/event/sql"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { Form } from "@kaos-code/core/form"
+import { Job } from "@kaos-code/core/job"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Session } from "@kaos-code/core/session"
+import { Snapshot } from "@kaos-code/core/snapshot"
+import { SessionEvent } from "@kaos-code/core/session/event"
+import { SessionCompaction } from "@kaos-code/core/session/compaction"
+import { SessionInbox } from "@kaos-code/core/session/inbox"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { SessionModelTransport } from "@kaos-code/core/session/model-transport"
+import { Money } from "@kaos-code/schema/money"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionExecution } from "@kaos-code/core/session/execution"
+import { SessionRunCoordinator } from "@kaos-code/core/session/run-coordinator"
+import { SessionRunner } from "@kaos-code/core/session/runner/index"
+import { SessionRunnerLLM } from "@kaos-code/core/session/runner/llm"
+import { SessionRunnerModel } from "@kaos-code/core/session/runner/model"
+import { SessionUsage } from "@kaos-code/core/session/usage"
+import { PluginSupervisor } from "@kaos-code/core/plugin/supervisor"
+import { Plugin } from "@kaos-code/core/plugin"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { PluginPromise } from "@kaos-code/core/plugin/promise"
+import { OptimizePlugin } from "@kaos-code/core/plugin/optimize"
+import { IdentityPlugin } from "@kaos-code/core/plugin/identity"
+import { QuestionTool } from "@kaos-code/core/tool/plugin/question"
+import { Agent } from "@kaos-code/core/agent"
+import { Config } from "@kaos-code/core/config"
+import { Document, Info } from "@kaos-code/schema/config"
+import { ConfigCompaction } from "@kaos-code/schema/config/compaction"
+import { Tool } from "@kaos-code/core/tool"
+import type { Info as ToolInfo } from "@kaos-code/schema/tool"
 import {
   InstructionStateTable,
   SessionInboxTable,
   SessionMessageTable,
   SessionPartTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { SessionStore } from "@opencode/core/session/store"
-import { Instructions } from "@opencode/core/instructions/index"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { McpInstructions } from "@opencode/core/mcp/instructions"
-import { SessionSystemPrompt } from "@opencode/core/session/system-prompt"
-import { ID, Model } from "@opencode/core/model"
-import { Location } from "@opencode/core/location"
-import { Provider } from "@opencode/core/provider"
+} from "@kaos-code/core/session/sql"
+import { InstructionEntry } from "@kaos-code/core/session/instruction-entry"
+import { SessionStore } from "@kaos-code/core/session/store"
+import { Instructions } from "@kaos-code/core/instructions/index"
+import { InstructionBuiltIns } from "@kaos-code/core/instructions/builtins"
+import { InstructionDiscovery } from "@kaos-code/core/instruction-discovery"
+import { SkillInstructions } from "@kaos-code/core/skill/instructions"
+import { ReferenceInstructions } from "@kaos-code/core/reference/instructions"
+import { McpInstructions } from "@kaos-code/core/mcp/instructions"
+import { SessionSystemPrompt } from "@kaos-code/core/session/system-prompt"
+import { ID, Model } from "@kaos-code/core/model"
+import { Location } from "@kaos-code/core/location"
+import { Provider } from "@kaos-code/core/provider"
 import {
   Cause,
   Context,
@@ -103,11 +103,11 @@ import { TestClock } from "effect/testing"
 import { and, asc, desc, eq, sql } from "drizzle-orm"
 import { testEffect } from "./lib/effect"
 import { promptLocationNode } from "./fixture/prompt-location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
 import { Expected } from "./lib/session-message"
 import { permissionLayer } from "./lib/permission"
 import { agentHost, modelHost, host, noProviders } from "./plugin/host"
-import { CodeModeInstructions } from "@opencode/core/codemode/instructions"
+import { CodeModeInstructions } from "@kaos-code/core/codemode/instructions"
 
 const emptyCodeMode = `${CodeModeInstructions.render({ total: 0, namespaces: [] })}\n\n`
 type ToolBarrier = {
@@ -5560,13 +5560,13 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run correlated request")
 
     expect(s.requests[0]?.headers).toEqual({
-      "x-opencode-session-id": sessionID,
+      "x-kaos-code-session-id": sessionID,
       "x-session-affinity": sessionID,
       "X-Session-Id": sessionID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-kaos-code-project": Project.ID.global,
+      "x-kaos-code-session": sessionID,
+      "x-kaos-code-client": "kaos-code",
     })
   })
 
@@ -5582,12 +5582,12 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run child request")
 
     expect(s.requests[0]?.headers).toMatchObject({
-      "x-opencode-session-id": sessionID,
-      "x-opencode-parent-session-id": parentID,
+      "x-kaos-code-session-id": sessionID,
+      "x-kaos-code-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
-      "x-opencode-session": parentID,
+      "x-kaos-code-session": parentID,
     })
     expect(s.requests[0]?.promptCacheKey).toBe(parentID)
   })
@@ -6545,7 +6545,7 @@ describe("SessionRunnerLLM", () => {
           .filter((span) => span.name === "SessionStep.attempt")
           .map((span) => ({
             error: span.attributes.get("error.type"),
-            attempt: span.attributes.get("opencode.retry.attempt"),
+            attempt: span.attributes.get("kaos-code.retry.attempt"),
           })),
       ).toEqual([
         { error: "Transport", attempt: undefined },
@@ -7138,7 +7138,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records KAOS Code Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -7147,7 +7147,7 @@ describe("SessionRunnerLLM", () => {
     })
     const failure = RequestExecutor.httpFailure({
       message: "Go usage limit exceeded",
-      url: "https://opencode.ai/inference/go/openai/v1/chat/completions",
+      url: "https://kaos-code.ai/inference/go/openai/v1/chat/completions",
       status: 429,
       responseHeaders: { "retry-after": "3600" },
       responseBody: body,
@@ -7166,7 +7166,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+              "KAOS Code Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in KAOS Code Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,

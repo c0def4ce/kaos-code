@@ -1,10 +1,10 @@
-//! Delegates npm installation and plugin entrypoint resolution to `opencode`.
+//! Delegates npm installation and plugin entrypoint resolution to `kaos-code`.
 
-use opencode_local::cli_config::{self, CliConfig, Plugin};
-use opencode_local::paths::Paths;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use kaos_code_local::cli_config::{self, CliConfig, Plugin};
+use kaos_code_local::paths::Paths;
+use kaos_code_service::delegate;
+use kaos_code_service::ts_command::TsCommand;
+use kaos_code_util::error;
 
 use super::Context;
 use crate::args::{PluginArgs, PluginCommand};
@@ -42,19 +42,19 @@ fn add() -> error::Result<()> {
     Ok(())
 }
 
-/// What `plugin add` says of the TUI package `added` when `opencode-native` will not load it: this build has no JS host
-/// (ts-feature), or `OPENCODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
+/// What `plugin add` says of the TUI package `added` when `kaos-code-native` will not load it: this build has no JS host
+/// (ts-feature), or `KAOS_CODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
 fn not_loaded(added: &str) -> Option<String> {
     #[cfg(not(feature = "ts"))]
     return Some(format!(
-        "opencode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
-         without the ts feature). The TypeScript client (opencode) loads it as it is."
+        "kaos-code-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
+         without the ts feature). The TypeScript client (kaos-code) loads it as it is."
     ));
     #[cfg(feature = "ts")]
-    return opencode_plugin::pipe::turned_off(std::env::var_os("OPENCODE_PLUGIN_JS").as_deref()).then(|| {
+    return kaos_code_plugin::pipe::turned_off(std::env::var_os("KAOS_CODE_PLUGIN_JS").as_deref()).then(|| {
         format!(
-            "opencode-native loads TUI plugin \"{added}\" on its JS host, which OPENCODE_PLUGIN_JS turns off: unset it \
-             to load it. The TypeScript client (opencode) loads it as it is."
+            "kaos-code-native loads TUI plugin \"{added}\" on its JS host, which KAOS_CODE_PLUGIN_JS turns off: unset it \
+             to load it. The TypeScript client (kaos-code) loads it as it is."
         )
     });
 }

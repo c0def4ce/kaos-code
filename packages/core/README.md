@@ -1,3 +1,3 @@
-# @opencode/core
+# @kaos-code/core
 
-Core runtime services for OpenCode.
+Core runtime services for KAOS Code.

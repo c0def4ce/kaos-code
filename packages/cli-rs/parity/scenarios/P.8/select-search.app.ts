@@ -7,10 +7,12 @@ export default defineApp({
   width: 120,
   height: 30,
   config: { experimental: { "new-designs": true }, plugins: ["./plugins/v2search"] },
-  env: { OPENCODE_PARITY_PLUGIN: "npm" },
+  env: { KAOS_CODE_PARITY_PLUGIN: "npm" },
   steps: [
-    // Typed at once, so the plugin loads while the list is open, and its command joins the open list. The Rust client
-    // remounts the route as a plugin loads, which closed the list (js-followups); TS keeps it open.
+    // Let the plugin register before typing, so the slash command is available on slower machines. The Rust client
+    // remounts the route as a plugin loads, which closes a list opened before it is ready (js-followups); TS keeps it
+    // open.
+    { wait: 1000 },
     { type: "/find" },
     { checkpoint: "slash", until: "Find a turn" },
     { keys: ["enter"] },

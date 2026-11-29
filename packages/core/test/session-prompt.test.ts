@@ -1,54 +1,54 @@
 import { describe, expect } from "bun:test"
-import type { FileSystem } from "@opencode/core/filesystem"
+import type { FileSystem } from "@kaos-code/core/filesystem"
 import { DateTime, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import path from "path"
 import { pathToFileURL } from "url"
 import { eq } from "drizzle-orm"
-import { Database } from "@opencode/core/database/database"
-import { Agent } from "@opencode/core/agent"
-import { App } from "@opencode/core/app"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/core/session/event"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionInbox } from "@opencode/core/session/inbox"
+import { Database } from "@kaos-code/core/database/database"
+import { Agent } from "@kaos-code/core/agent"
+import { App } from "@kaos-code/core/app"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
+import { Bus } from "@kaos-code/core/bus"
+import { EventTable } from "@kaos-code/core/event/sql"
+import { Location } from "@kaos-code/schema/location"
+import { SessionEvent } from "@kaos-code/core/session/event"
+import { Model } from "@kaos-code/core/model"
+import { Provider } from "@kaos-code/core/provider"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Session } from "@kaos-code/core/session"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionExecution } from "@kaos-code/core/session/execution"
+import { SessionInbox } from "@kaos-code/core/session/inbox"
 import {
   BlobRefTable,
   BlobTable,
   SessionInboxTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import type { LocationServices } from "@opencode/core/location-services"
-import { Image } from "@opencode/core/image"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Skill } from "@opencode/core/skill"
+} from "@kaos-code/core/session/sql"
+import { SessionStore } from "@kaos-code/core/session/store"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import type { LocationServices } from "@kaos-code/core/location-services"
+import { Image } from "@kaos-code/core/image"
+import { Plugin } from "@kaos-code/core/plugin"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { Snapshot } from "@kaos-code/core/snapshot"
+import { Skill } from "@kaos-code/core/skill"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { SessionStored } from "@opencode/core/session/stored"
-import { SessionBlob } from "@opencode/core/session/blob"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { PromptInput } from "@opencode/schema/prompt-input"
+import { Config } from "@kaos-code/core/config"
+import { Flag } from "@kaos-code/core/flag"
+import { Document, Info } from "@kaos-code/schema/config"
+import { ConfigExperimental } from "@kaos-code/schema/config/experimental"
+import { SessionStored } from "@kaos-code/core/session/stored"
+import { SessionBlob } from "@kaos-code/core/session/blob"
+import { SessionTransfer } from "@kaos-code/core/session/transfer"
+import { PromptInput } from "@kaos-code/schema/prompt-input"
 
 const executionCalls: Session.ID[] = []
 const interruptCalls: Session.ID[] = []
@@ -508,7 +508,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("kaos-code-session-prompt-")
       const source = path.join(directory.path, "image.png")
       const bytes = Buffer.from(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
@@ -540,7 +540,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("kaos-code-session-prompt-")
       const source = path.join(directory.path, "screenshot.png")
       yield* Effect.promise(() => Bun.write(source, Buffer.from(pngBase64, "base64")))
       const bytes = yield* Effect.promise(() => Bun.file(source).arrayBuffer())

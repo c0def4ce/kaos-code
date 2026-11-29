@@ -28,11 +28,11 @@ const pages = "virtual:docs-pages"
 // The V1 docs' MDX imports their old app's config (config.mjs) for a few URLs, as production had them.
 const v1Config = "\0docs-v1-config"
 const v1ConfigValues = {
-  url: "https://opencode.ai",
-  console: "https://opencode.ai/auth",
+  url: "https://kaos-code.ai",
+  console: "https://kaos-code.ai/auth",
   email: "help@anoma.ly",
-  github: "https://github.com/anomalyco/opencode",
-  discord: "https://opencode.ai/discord",
+  github: "https://github.com/anomalyco/kaos-code",
+  discord: "https://kaos-code.ai/discord",
 }
 
 /**
@@ -42,7 +42,7 @@ const v1ConfigValues = {
  */
 export function docs(): Plugin {
   return {
-    name: "opencode-docs",
+    name: "kaos-code-docs",
     enforce: "pre",
     resolveId(id, importer) {
       if (id === pages) return `\0${pages}`
@@ -73,7 +73,10 @@ export function docs(): Plugin {
 
 /** The docs set a file's MDX belongs to. */
 function setOf(file: string) {
-  return docsSets.find((set) => file.startsWith(path.join(repository, set.content) + path.sep))
+  const normalized = file.replaceAll("\\", "/")
+  return docsSets.find((set) =>
+    normalized.startsWith(path.join(repository, set.content).replaceAll("\\", "/") + "/"),
+  )
 }
 
 const pageSlugsCache = new Map<string, ReadonlySet<string>>()
@@ -159,9 +162,10 @@ async function compileMdx(source: string, id: string, set: DocsSet) {
 
 /** A translated page's language and slug, from its file under the latest docs' content folder. */
 function translationOf(id: string) {
-  const folder = path.join(repository, latestDocs.content) + path.sep
-  if (!id.startsWith(folder)) return
-  return docsTranslation(path.relative(folder, id).replaceAll("\\", "/"))
+  const folder = path.join(repository, latestDocs.content).replaceAll("\\", "/") + "/"
+  const normalized = id.replaceAll("\\", "/")
+  if (!normalized.startsWith(folder)) return
+  return docsTranslation(normalized.slice(folder.length))
 }
 
 // English heading ids and structure, by slug: a translated page reuses the ids in order

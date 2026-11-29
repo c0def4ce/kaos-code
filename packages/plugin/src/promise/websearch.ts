@@ -1,5 +1,5 @@
-import type { WebSearch } from "@opencode/schema/websearch"
-import type { WebSearchApi } from "@opencode/client/promise/api"
+import type { WebSearch } from "@kaos-code/schema/websearch"
+import type { WebSearchApi } from "@kaos-code/client/promise/api"
 import type { Transform } from "./registration.js"
 
 export interface WebSearchDefinition {

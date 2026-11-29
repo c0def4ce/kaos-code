@@ -1,5 +1,5 @@
-import { Space } from "@opencode/schema/space"
-import { optional } from "@opencode/schema/schema"
+import { Space } from "@kaos-code/schema/space"
+import { optional } from "@kaos-code/schema/schema"
 import { InvalidRequestError } from "../errors.js"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"

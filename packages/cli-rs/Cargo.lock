@@ -535,6 +535,352 @@ dependencies = [
 ]
 
 [[package]]
+name = "kaos-code-acp"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "bytes",
+ "futures-util",
+ "indexmap",
+ "kaos-code-api",
+ "kaos-code-service",
+ "kaos-code-util",
+ "libc",
+ "log",
+ "percent-encoding",
+ "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-api"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "bytes",
+ "futures-util",
+ "idna_adapter",
+ "indexmap",
+ "kaos-code-api-types",
+ "kaos-code-util",
+ "log",
+ "memchr",
+ "percent-encoding",
+ "rand",
+ "reqwest",
+ "rustls",
+ "rustls-platform-verifier",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-tungstenite",
+ "tokio-util",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-api-types"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "indexmap",
+ "percent-encoding",
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-cli"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "futures-util",
+ "indexmap",
+ "kaos-code-acp",
+ "kaos-code-api",
+ "kaos-code-latex",
+ "kaos-code-local",
+ "kaos-code-mermaid",
+ "kaos-code-mini",
+ "kaos-code-plugin",
+ "kaos-code-service",
+ "kaos-code-store",
+ "kaos-code-tui",
+ "kaos-code-ui",
+ "kaos-code-util",
+ "libc",
+ "log",
+ "opentui",
+ "regex",
+ "reqwest",
+ "rustix",
+ "serde",
+ "serde_json",
+ "tokio",
+ "unicode-width",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-drive"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "kaos-code-api-types",
+ "kaos-code-util",
+ "log",
+ "opentui",
+ "serde",
+ "serde_json",
+ "tokio-tungstenite",
+]
+
+[[package]]
+name = "kaos-code-latex"
+version = "0.1.0"
+dependencies = [
+ "kaos-code-parity",
+ "kaos-code-plugin",
+ "kaos-code-plugin-abi",
+ "kaos-code-ui",
+ "opentui",
+ "serde_json",
+ "unicode-segmentation",
+ "unicode-width",
+]
+
+[[package]]
+name = "kaos-code-local"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "indexmap",
+ "kaos-code-api-types",
+ "kaos-code-util",
+ "log",
+ "notify",
+ "rand",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha1",
+ "thiserror",
+]
+
+[[package]]
+name = "kaos-code-mermaid"
+version = "0.1.0"
+dependencies = [
+ "indexmap",
+ "kaos-code-parity",
+ "kaos-code-plugin",
+ "kaos-code-plugin-abi",
+ "kaos-code-ui",
+ "opentui",
+ "regex",
+ "serde_json",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "kaos-code-mini"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "indexmap",
+ "kaos-code-api",
+ "kaos-code-local",
+ "kaos-code-store",
+ "kaos-code-ui",
+ "kaos-code-util",
+ "libc",
+ "log",
+ "opentui",
+ "rustix",
+ "serde",
+ "serde_json",
+ "tokio",
+ "unicode-width",
+]
+
+[[package]]
+name = "kaos-code-parity"
+version = "0.1.0"
+dependencies = [
+ "opentui",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kaos-code-plugin"
+version = "0.1.0"
+dependencies = [
+ "kaos-code-api-types",
+ "kaos-code-plugin-abi",
+ "kaos-code-ui",
+ "kaos-code-util",
+ "libc",
+ "log",
+ "mlua",
+ "opentui",
+ "ring",
+ "serde",
+ "serde_json",
+ "unicode-segmentation",
+ "unicode-width",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-plugin-abi"
+version = "0.1.0"
+dependencies = [
+ "kaos-code-api-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kaos-code-service"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "bytes",
+ "futures-util",
+ "kaos-code-api",
+ "kaos-code-local",
+ "kaos-code-util",
+ "log",
+ "rand",
+ "reqwest",
+ "rustix",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-store"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "futures-util",
+ "indexmap",
+ "kaos-code-api",
+ "kaos-code-local",
+ "kaos-code-service",
+ "kaos-code-util",
+ "log",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "kaos-code-tui"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "bytes",
+ "futures-util",
+ "indexmap",
+ "kaos-code-api",
+ "kaos-code-drive",
+ "kaos-code-latex",
+ "kaos-code-local",
+ "kaos-code-mermaid",
+ "kaos-code-parity",
+ "kaos-code-plugin",
+ "kaos-code-plugin-abi",
+ "kaos-code-store",
+ "kaos-code-ui",
+ "kaos-code-util",
+ "libc",
+ "log",
+ "opentui",
+ "rand",
+ "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "unicode-width",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-ui"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "indexmap",
+ "kaos-code-api-types",
+ "kaos-code-parity",
+ "kaos-code-util",
+ "log",
+ "opentui",
+ "regex",
+ "serde",
+ "serde_json",
+ "tree-sitter-agda",
+ "tree-sitter-bash",
+ "tree-sitter-c",
+ "tree-sitter-c-sharp",
+ "tree-sitter-clojure-orchard",
+ "tree-sitter-cpp",
+ "tree-sitter-css",
+ "tree-sitter-diff",
+ "tree-sitter-elixir",
+ "tree-sitter-go",
+ "tree-sitter-haskell",
+ "tree-sitter-hcl",
+ "tree-sitter-html",
+ "tree-sitter-java",
+ "tree-sitter-javascript",
+ "tree-sitter-json",
+ "tree-sitter-julia",
+ "tree-sitter-lua",
+ "tree-sitter-make",
+ "tree-sitter-md",
+ "tree-sitter-nix",
+ "tree-sitter-php",
+ "tree-sitter-python",
+ "tree-sitter-r",
+ "tree-sitter-ruby",
+ "tree-sitter-rust",
+ "tree-sitter-scala",
+ "tree-sitter-toml-ng",
+ "tree-sitter-typescript",
+ "tree-sitter-vim",
+ "tree-sitter-vue-next",
+ "tree-sitter-xml",
+ "tree-sitter-yaml",
+ "tree-sitter-zig",
+ "unicode-width",
+ "url",
+]
+
+[[package]]
+name = "kaos-code-util"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "ring",
+ "serde_json",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "kqueue"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -701,352 +1047,6 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-
-[[package]]
-name = "opencode-acp"
-version = "0.1.0"
-dependencies = [
- "base64",
- "bytes",
- "futures-util",
- "indexmap",
- "libc",
- "log",
- "opencode-api",
- "opencode-service",
- "opencode-util",
- "percent-encoding",
- "regex",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
- "url",
-]
-
-[[package]]
-name = "opencode-api"
-version = "0.1.0"
-dependencies = [
- "base64",
- "bytes",
- "futures-util",
- "idna_adapter",
- "indexmap",
- "log",
- "memchr",
- "opencode-api-types",
- "opencode-util",
- "percent-encoding",
- "rand",
- "reqwest",
- "rustls",
- "rustls-platform-verifier",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-tungstenite",
- "tokio-util",
- "url",
-]
-
-[[package]]
-name = "opencode-api-types"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "indexmap",
- "percent-encoding",
- "serde",
- "serde_json",
- "url",
-]
-
-[[package]]
-name = "opencode-cli"
-version = "0.1.0"
-dependencies = [
- "base64",
- "futures-util",
- "indexmap",
- "libc",
- "log",
- "opencode-acp",
- "opencode-api",
- "opencode-latex",
- "opencode-local",
- "opencode-mermaid",
- "opencode-mini",
- "opencode-plugin",
- "opencode-service",
- "opencode-store",
- "opencode-tui",
- "opencode-ui",
- "opencode-util",
- "opentui",
- "regex",
- "reqwest",
- "rustix",
- "serde",
- "serde_json",
- "tokio",
- "unicode-width",
- "url",
-]
-
-[[package]]
-name = "opencode-drive"
-version = "0.1.0"
-dependencies = [
- "base64",
- "log",
- "opencode-api-types",
- "opencode-util",
- "opentui",
- "serde",
- "serde_json",
- "tokio-tungstenite",
-]
-
-[[package]]
-name = "opencode-latex"
-version = "0.1.0"
-dependencies = [
- "opencode-parity",
- "opencode-plugin",
- "opencode-plugin-abi",
- "opencode-ui",
- "opentui",
- "serde_json",
- "unicode-segmentation",
- "unicode-width",
-]
-
-[[package]]
-name = "opencode-local"
-version = "0.1.0"
-dependencies = [
- "base64",
- "indexmap",
- "log",
- "notify",
- "opencode-api-types",
- "opencode-util",
- "rand",
- "rustix",
- "serde",
- "serde_json",
- "sha1",
- "thiserror",
-]
-
-[[package]]
-name = "opencode-mermaid"
-version = "0.1.0"
-dependencies = [
- "indexmap",
- "opencode-parity",
- "opencode-plugin",
- "opencode-plugin-abi",
- "opencode-ui",
- "opentui",
- "regex",
- "serde_json",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "opencode-mini"
-version = "0.1.0"
-dependencies = [
- "futures-util",
- "indexmap",
- "libc",
- "log",
- "opencode-api",
- "opencode-local",
- "opencode-store",
- "opencode-ui",
- "opencode-util",
- "opentui",
- "rustix",
- "serde",
- "serde_json",
- "tokio",
- "unicode-width",
-]
-
-[[package]]
-name = "opencode-parity"
-version = "0.1.0"
-dependencies = [
- "opentui",
- "regex",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-plugin"
-version = "0.1.0"
-dependencies = [
- "libc",
- "log",
- "mlua",
- "opencode-api-types",
- "opencode-plugin-abi",
- "opencode-ui",
- "opencode-util",
- "opentui",
- "ring",
- "serde",
- "serde_json",
- "unicode-segmentation",
- "unicode-width",
- "url",
-]
-
-[[package]]
-name = "opencode-plugin-abi"
-version = "0.1.0"
-dependencies = [
- "opencode-api-types",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-service"
-version = "0.1.0"
-dependencies = [
- "base64",
- "bytes",
- "futures-util",
- "log",
- "opencode-api",
- "opencode-local",
- "opencode-util",
- "rand",
- "reqwest",
- "rustix",
- "serde_json",
- "thiserror",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "opencode-store"
-version = "0.1.0"
-dependencies = [
- "bytes",
- "futures-util",
- "indexmap",
- "log",
- "opencode-api",
- "opencode-local",
- "opencode-service",
- "opencode-util",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
-]
-
-[[package]]
-name = "opencode-tui"
-version = "0.1.0"
-dependencies = [
- "base64",
- "bytes",
- "futures-util",
- "indexmap",
- "libc",
- "log",
- "opencode-api",
- "opencode-drive",
- "opencode-latex",
- "opencode-local",
- "opencode-mermaid",
- "opencode-parity",
- "opencode-plugin",
- "opencode-plugin-abi",
- "opencode-store",
- "opencode-ui",
- "opencode-util",
- "opentui",
- "rand",
- "regex",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite",
- "unicode-width",
- "url",
-]
-
-[[package]]
-name = "opencode-ui"
-version = "0.1.0"
-dependencies = [
- "base64",
- "indexmap",
- "log",
- "opencode-api-types",
- "opencode-parity",
- "opencode-util",
- "opentui",
- "regex",
- "serde",
- "serde_json",
- "tree-sitter-agda",
- "tree-sitter-bash",
- "tree-sitter-c",
- "tree-sitter-c-sharp",
- "tree-sitter-clojure-orchard",
- "tree-sitter-cpp",
- "tree-sitter-css",
- "tree-sitter-diff",
- "tree-sitter-elixir",
- "tree-sitter-go",
- "tree-sitter-haskell",
- "tree-sitter-hcl",
- "tree-sitter-html",
- "tree-sitter-java",
- "tree-sitter-javascript",
- "tree-sitter-json",
- "tree-sitter-julia",
- "tree-sitter-lua",
- "tree-sitter-make",
- "tree-sitter-md",
- "tree-sitter-nix",
- "tree-sitter-php",
- "tree-sitter-python",
- "tree-sitter-r",
- "tree-sitter-ruby",
- "tree-sitter-rust",
- "tree-sitter-scala",
- "tree-sitter-toml-ng",
- "tree-sitter-typescript",
- "tree-sitter-vim",
- "tree-sitter-vue-next",
- "tree-sitter-xml",
- "tree-sitter-yaml",
- "tree-sitter-zig",
- "unicode-width",
- "url",
-]
-
-[[package]]
-name = "opencode-util"
-version = "0.1.0"
-dependencies = [
- "libc",
- "ring",
- "serde_json",
- "windows-sys 0.61.2",
-]
 
 [[package]]
 name = "openssl-probe"

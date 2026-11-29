@@ -1,9 +1,9 @@
 import { expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import { Plugin } from "@opencode/plugin"
-import type { WorktreeDefinition } from "@opencode/plugin/effect/worktree"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { State } from "@opencode/core/state"
+import { Plugin } from "@kaos-code/plugin"
+import type { WorktreeDefinition } from "@kaos-code/plugin/effect/worktree"
+import { PluginPromise } from "@kaos-code/core/plugin/promise"
+import { State } from "@kaos-code/core/state"
 import { it } from "../lib/effect"
 import { host } from "./host"
 

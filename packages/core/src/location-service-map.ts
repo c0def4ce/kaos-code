@@ -1,7 +1,7 @@
 import { Context, Duration, Effect, Exit, Layer, LayerMap, Option, RcMap, Scope } from "effect"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Node } from "@opencode/util/effect/app-node"
-import { AbsolutePath } from "@opencode/schema/schema"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Node } from "@kaos-code/util/effect/app-node"
+import { AbsolutePath } from "@kaos-code/schema/schema"
 import path from "path"
 import { Location } from "./location.js"
 import type { Instance } from "./instance.js"
@@ -43,7 +43,7 @@ export interface PrivateInstances {
   readonly has: (ref: Location.Ref, key: string) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/example/LocationServiceMap") {
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/example/LocationServiceMap") {
   static get(ref: Location.Ref) {
     return Layer.unwrap(Effect.map(Service, (locations) => locations.get(ref)))
   }

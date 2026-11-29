@@ -1,7 +1,7 @@
 import { Show, type JSX } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { usePlugin } from "@opencode/plugin/gui"
+import { Icon } from "@kaos-code/ui/icon"
+import { Menu } from "@kaos-code/ui/menu"
+import { usePlugin } from "@kaos-code/plugin/gui"
 import { createInlineRename } from "./inline-rename"
 
 /**

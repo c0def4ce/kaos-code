@@ -4,8 +4,8 @@ import {
   inertModule,
   pluginWindowModules,
   type pluginSharedModules,
-} from "@opencode/plugin/gui/host"
-import type { Plugin } from "@opencode/plugin/gui/main"
+} from "@kaos-code/plugin/gui/host"
+import type { Plugin } from "@kaos-code/plugin/gui/main"
 
 const native = createRequire(import.meta.url)
 
@@ -13,12 +13,12 @@ const native = createRequire(import.meta.url)
 // checks against. In main, the window SDK's name resolves to the main SDK.
 const shared = {
   effect: () => import("effect"),
-  "@opencode/plugin/gui": () => import("@opencode/plugin/gui/main"),
-  "@opencode/plugin/gui/main": () => import("@opencode/plugin/gui/main"),
-  "@opencode/plugin/rpc": () => import("@opencode/plugin/rpc"),
-  "@opencode/schema/rpc": () => import("@opencode/schema/rpc"),
-  "@opencode/client": () => import("@opencode/client"),
-  "@opencode/client/effect": () => import("@opencode/client/effect"),
+  "@kaos-code/plugin/gui": () => import("@kaos-code/plugin/gui/main"),
+  "@kaos-code/plugin/gui/main": () => import("@kaos-code/plugin/gui/main"),
+  "@kaos-code/plugin/rpc": () => import("@kaos-code/plugin/rpc"),
+  "@kaos-code/schema/rpc": () => import("@kaos-code/schema/rpc"),
+  "@kaos-code/client": () => import("@kaos-code/client"),
+  "@kaos-code/client/effect": () => import("@kaos-code/client/effect"),
 } satisfies Record<(typeof pluginSharedModules)[number], () => Promise<object>>
 
 const windowOnly = new Set<string>(pluginWindowModules)

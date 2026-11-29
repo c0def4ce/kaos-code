@@ -1,6 +1,6 @@
 import { Option, Schema } from "effect"
-import { withStatics } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
+import { withStatics } from "@kaos-code/schema/schema"
+import { Tool } from "@kaos-code/schema/tool"
 import {
   type BaseRequest,
   CacheHint,

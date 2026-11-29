@@ -1,17 +1,17 @@
-import { Agent } from "@opencode/core/agent"
+import { Agent } from "@kaos-code/core/agent"
 import { expect } from "bun:test"
 import { DateTime, Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { Money } from "@opencode/schema/money"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Location } from "@kaos-code/core/location"
+import { Model } from "@kaos-code/core/model"
+import { ModelResolver } from "@kaos-code/core/model-resolver"
+import { Project } from "@kaos-code/core/project"
+import { Provider } from "@kaos-code/core/provider"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Session } from "@kaos-code/core/session"
+import { SessionRunnerModel } from "@kaos-code/core/session/runner/model"
+import { Money } from "@kaos-code/schema/money"
 import { withEnv } from "./fixture/env"
 import { location } from "./fixture/location"
 import { it } from "./lib/effect"
@@ -27,9 +27,9 @@ const local = Model.ID.make("local")
 const other = Provider.ID.make("other")
 
 for (const flag of [undefined, "1"]) {
-  for (const providerID of [Provider.ID.opencode, Provider.ID.make("opencode-go")])
-    it.effect(`${providerID} catalog with OPENCODE_DISABLE_FREE_MODELS=${flag}`, () =>
-      withEnv({ OPENCODE_DISABLE_FREE_MODELS: flag }, () =>
+  for (const providerID of [Provider.ID.kaosCode, Provider.ID.make("kaos-code-go")])
+    it.effect(`${providerID} catalog with KAOS_CODE_DISABLE_FREE_MODELS=${flag}`, () =>
+      withEnv({ KAOS_CODE_DISABLE_FREE_MODELS: flag }, () =>
         Effect.gen(function* () {
           const providers = yield* Provider.Service
           const models = yield* Model.Service

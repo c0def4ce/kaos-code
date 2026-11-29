@@ -1,11 +1,12 @@
 import { Show, type Component } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Menu } from "@opencode/ui/menu"
+import { Icon } from "@kaos-code/ui/icon"
+import { IconButton } from "@kaos-code/ui/icon-button"
+import { Menu } from "@kaos-code/ui/menu"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useServer } from "@/runtime/server/current"
 import { ServerConnection } from "@/runtime/server/registry"
+import { useSettingsSurface } from "@/settings/surface"
 import type { LocalProject } from "@/shell/state/layout"
 import { fileManagerApp } from "@/home/projects/file-manager"
 import { useRevealProject } from "@/home/projects/reveal"
@@ -26,6 +27,7 @@ export const ProjectOptions: Component<{
   const platform = usePlatform()
   const revealProject = useRevealProject()
   const context = useServer().ctx
+  const settings = useSettingsSurface()
 
   const directories = () => [props.project.worktree, ...(props.project.sandboxes ?? [])]
 
@@ -37,6 +39,13 @@ export const ProjectOptions: Component<{
   const clearNotifications = () => {
     directories().forEach((directory) => context.notification.project.markViewed(directory))
   }
+
+  const manageWorktrees = () =>
+    settings.openProject({
+      server: ServerConnection.key(props.server),
+      project: props.project.worktree,
+      tab: "workspaces",
+    })
 
   const addProject = () => {
     props.onAdd?.()
@@ -59,7 +68,12 @@ export const ProjectOptions: Component<{
             <Menu.Item onSelect={addProject}>{language.t("home.project.add")}</Menu.Item>
           </Show>
           <Show when={props.onEdit} keyed>
-            {(edit) => <Menu.Item onSelect={edit}>{language.t("common.edit")}</Menu.Item>}
+            {(edit) => (
+              <>
+                <Menu.Item onSelect={edit}>{language.t("common.edit")}</Menu.Item>
+                <Menu.Item onSelect={manageWorktrees}>{language.t("project.manageWorktrees")}</Menu.Item>
+              </>
+            )}
           </Show>
           <Show when={props.onRename} keyed>
             {(rename) => <Menu.Item onSelect={rename}>{language.t("common.rename")}</Menu.Item>}

@@ -1,11 +1,11 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Instance } from "@kaos-code/core/instance"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import { Plugin } from "@kaos-code/core/plugin"
+import type { InstancePlugins } from "@kaos-code/core/plugin/instance"
+import type { Session } from "@kaos-code/schema/session"
+import { makeGlobalNode } from "@kaos-code/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
 
 export interface Configuration {

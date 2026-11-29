@@ -1,54 +1,54 @@
-import { Database } from "@opencode/core/database/database"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { App } from "@opencode/core/app"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Node } from "@opencode/util/effect/app-node"
-import { fetchLayer, httpClient, httpFetch } from "@opencode/util/effect/app-node-platform"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { EventLogger } from "@opencode/core/event-logger"
-import { FileSystemSearch } from "@opencode/core/filesystem/search"
-import { Credential } from "@opencode/core/credential"
-import { Config } from "@opencode/core/config"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Project } from "@opencode/core/project"
-import { BlobStore } from "@opencode/core/blob-store"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Worktree } from "@opencode/core/worktree"
-import { Session } from "@opencode/core/session"
-import { Instance } from "@opencode/core/instance/service"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Shell } from "@opencode/core/shell"
-import { Job } from "@opencode/core/job"
-import { KV } from "@opencode/core/kv"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machines } from "@opencode/core/machine/machines"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { Automation } from "@opencode/core/automation"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { WellKnown } from "@opencode/core/wellknown"
-import { PushList } from "@opencode/core/push/list"
-import { PushSender } from "@opencode/core/push/sender"
-import { PushWatcher } from "@opencode/core/push/watcher"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { FileWatch } from "@opencode/core/filesystem/file-watch"
+import { Database } from "@kaos-code/core/database/database"
+import { V1Migration } from "@kaos-code/core/database/v1-migration"
+import { App } from "@kaos-code/core/app"
+import { CodeModeApi } from "@kaos-code/core/codemode/api"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Node } from "@kaos-code/util/effect/app-node"
+import { fetchLayer, httpClient, httpFetch } from "@kaos-code/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { Bus } from "@kaos-code/core/bus"
+import { EventLogger } from "@kaos-code/core/event-logger"
+import { FileSystemSearch } from "@kaos-code/core/filesystem/search"
+import { Credential } from "@kaos-code/core/credential"
+import { Config } from "@kaos-code/core/config"
+import { PermissionSaved } from "@kaos-code/core/permission/saved"
+import { BrowserTunnelGateway } from "@kaos-code/core/experimental/browser-tunnel"
+import { PtyTicket } from "@kaos-code/core/pty/ticket"
+import { PersistentPty } from "@kaos-code/core/persistent-pty"
+import { Project } from "@kaos-code/core/project"
+import { BlobStore } from "@kaos-code/core/blob-store"
+import { VideoGeneration } from "@kaos-code/core/video-generation"
+import { Worktree } from "@kaos-code/core/worktree"
+import { Session } from "@kaos-code/core/session"
+import { Instance } from "@kaos-code/core/instance/service"
+import { SessionTransfer } from "@kaos-code/core/session/transfer"
+import { InstructionEntry } from "@kaos-code/core/session/instruction-entry"
+import { ShellSelect } from "@kaos-code/core/shell/select"
+import { Shell } from "@kaos-code/core/shell"
+import { Job } from "@kaos-code/core/job"
+import { KV } from "@kaos-code/core/kv"
+import { Mcp } from "@kaos-code/core/mcp/index"
+import { Global } from "@kaos-code/util/global"
+import { FSUtil } from "@kaos-code/util/fs-util"
+import { InstructionDiscovery } from "@kaos-code/core/instruction-discovery"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import { LocationActivity } from "@kaos-code/core/location-activity"
+import { Identity } from "@kaos-code/core/machine/identity"
+import { Machines } from "@kaos-code/core/machine/machines"
+import { SessionSearchBuild } from "@kaos-code/core/session/search-build"
+import { ModelsDev } from "@kaos-code/core/models-dev"
+import { SessionRestart } from "@kaos-code/core/session/execution/restart"
+import { Automation } from "@kaos-code/core/automation"
+import { PluginUpdate } from "@kaos-code/core/plugin/update"
+import { SdkPlugins } from "@kaos-code/core/plugin/sdk"
+import { WellKnown } from "@kaos-code/core/wellknown"
+import { PushList } from "@kaos-code/core/push/list"
+import { PushSender } from "@kaos-code/core/push/sender"
+import { PushWatcher } from "@kaos-code/core/push/watcher"
+import { Workspace } from "@kaos-code/core/workspace"
+import { WorkspaceConnector } from "@kaos-code/core/environment/workspace-connector"
+import { Watcher } from "@kaos-code/core/filesystem/watcher"
+import { FileWatch } from "@kaos-code/core/filesystem/file-watch"
 import { HttpEffect, HttpRouter } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { Context, Effect, Layer, Option } from "effect"
@@ -157,9 +157,9 @@ function makeRoutes(
   overrides: LayerNode.Replacements,
 ) {
   const auth = ServerAuth.Config.configLayer({ password })
-  // Code Mode `opencode://` fetches go straight to this router, set once the router below is built. They carry the
+  // Code Mode `kaos-code://` fetches go straight to this router, set once the router below is built. They carry the
   // server's own credential, added here after the script handed the request over, so the script never sees it.
-  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`opencode:${value}`)}`)
+  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`kaos-code:${value}`)}`)
   let internal: ((request: Request) => Promise<Response>) | undefined
   const standard: LayerNode.Replacements = [
     CodeModeApi.node.replace(
@@ -169,7 +169,7 @@ function makeRoutes(
           fetch: (request) =>
             Effect.suspend(() => {
               const handle = internal
-              if (!handle) return Effect.fail(new Error("The OpenCode API is not ready yet."))
+              if (!handle) return Effect.fail(new Error("The KAOS Code API is not ready yet."))
               if (Option.isSome(credential)) request.headers.set("authorization", credential.value)
               return Effect.tryPromise({
                 try: () => handle(request),
@@ -208,7 +208,7 @@ function makeRoutes(
     Mcp.node.replace(
       Mcp.configured({
         clientInfo: {
-          name: "opencode",
+          name: "kaos-code",
           version: options.app?.version ?? "unknown",
         },
       }),
@@ -219,7 +219,7 @@ function makeRoutes(
   const serviceLayer = options.simulation
     ? Layer.unwrap(
         Effect.gen(function* () {
-          const { simulationReplacements } = yield* Effect.promise(() => import("@opencode/simulation/backend"))
+          const { simulationReplacements } = yield* Effect.promise(() => import("@kaos-code/simulation/backend"))
           const simulation = yield* simulationReplacements({ version: App.make(options.app).version })
           return build([...overrides, ...simulation])
         }),

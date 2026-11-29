@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
 import { Menu } from "./menu"
-import { Button } from "@opencode/ui/button"
-import { Avatar } from "@opencode/ui/avatar"
-import { Icon } from "@opencode/ui/icon"
+import { Button } from "@kaos-code/ui/button"
+import { Avatar } from "@kaos-code/ui/avatar"
+import { Icon } from "@kaos-code/ui/icon"
 
 const docs = `### Overview
 Composable menu primitive built on Kobalte's \`DropdownMenu\` and \`ContextMenu\`. The same item components (\`Item\`, \`CheckboxItem\`, \`RadioItem\`, \`SubTrigger\`) work inside either container.

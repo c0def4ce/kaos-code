@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 // P-ORACLE for the event fold of crates/store: runs every V2Event variant
 // through TypeScript's createData, once on an empty store and once on a loaded one, and records what the store holds
 // afterwards and which reads the event started. Writes parity/fixtures/F.7/folds.json; crates/store/tests/
@@ -9,8 +10,8 @@
 //
 // The TUI uses Solid's browser build, whose effects and stores react; the script runs itself again under
 // `bun --conditions=browser` when started without it.
-import type { CreateDataInput } from "@opencode/client/solid"
-import type { OpenCodeEvent, SessionMessageInfo } from "@opencode/client/promise"
+import type { CreateDataInput } from "@kaos-code/client/solid"
+import type { KaosCodeEvent, SessionMessageInfo } from "@kaos-code/client/promise"
 import { records } from "../lib/records"
 
 if (process.env.F7_BROWSER !== "1") {
@@ -23,8 +24,8 @@ if (process.env.F7_BROWSER !== "1") {
 }
 
 const { createRoot } = await import("solid-js")
-const { createData } = await import("@opencode/client/solid")
-const { OpenCode } = await import("@opencode/client/promise")
+const { createData } = await import("@kaos-code/client/solid")
+const { KaosCode } = await import("@kaos-code/client/promise")
 
 type Schema = Record<string, unknown> & {
   $ref?: string
@@ -319,7 +320,7 @@ function eventOf(variant: { type: string; schema: Schema }, patch: unknown) {
     ...(variant.schema.properties?.location ? { location } : {}),
     data: ids,
   }
-  return merge(merge(base, common), patch) as OpenCodeEvent
+  return merge(merge(base, common), patch) as KaosCodeEvent
 }
 
 const cases = [
@@ -330,10 +331,10 @@ const cases = [
   })),
 ]
 
-async function run(event: OpenCodeEvent, loaded: boolean) {
+async function run(event: KaosCodeEvent, loaded: boolean) {
   const requests: string[] = []
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = KaosCode.make({
+    baseUrl: "http://kaos-code.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       const url = new URL(request.url)
@@ -364,7 +365,7 @@ async function run(event: OpenCodeEvent, loaded: boolean) {
     dispose,
   }))
   const data = setup.data
-  const apply = (event: OpenCodeEvent) => listeners.forEach((listener) => listener({ name: event.type, details: event }))
+  const apply = (event: KaosCodeEvent) => listeners.forEach((listener) => listener({ name: event.type, details: event }))
   const quiet = (promise: Promise<unknown>) => void promise.catch(() => {})
   const strip = (value: unknown) => JSON.parse(JSON.stringify(value ?? null)) as Json
 
@@ -419,7 +420,7 @@ async function run(event: OpenCodeEvent, loaded: boolean) {
   }
 
   if (loaded) {
-    apply({ id: "evt_connected", type: "server.connected", data: {} } as unknown as OpenCodeEvent)
+    apply({ id: "evt_connected", type: "server.connected", data: {} } as unknown as KaosCodeEvent)
     await settle()
     quiet(data.session.sync("ses_a"))
     quiet(data.session.message.sync("ses_a"))
@@ -450,7 +451,7 @@ for (const item of cases)
   for (const state of ["empty", "loaded"] as const)
     results.push({ name: item.name, state, event: item.event, expected: await run(item.event, state === "loaded") })
 
-const file = new URL("../fixtures/F.7/folds.json", import.meta.url).pathname
+const file = fileURLToPath(new URL("../fixtures/F.7/folds.json", import.meta.url))
 await Bun.write(
   file,
   records({ variants: variants.map((variant) => variant.type), routes, allow, cases: results }, [

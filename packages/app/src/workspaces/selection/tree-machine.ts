@@ -1,4 +1,4 @@
-import { getFilename } from "@opencode/util/path"
+import { getFilename } from "@kaos-code/util/path"
 import {
   pickerFileSearchQuery,
   pickerParent,

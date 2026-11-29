@@ -1,8 +1,8 @@
 /** @jsxImportSource @opentui/solid */
-import type { FileDiffInfo, LocationRef } from "@opencode/client"
-import type { Vcs } from "@opencode/schema/vcs"
-import { Plugin } from "@opencode/plugin/tui"
-import type { KeymapCommand, PanelInput, Route } from "@opencode/plugin/tui/context"
+import type { FileDiffInfo, LocationRef } from "@kaos-code/client"
+import type { Vcs } from "@kaos-code/schema/vcs"
+import { Plugin } from "@kaos-code/plugin/tui"
+import type { KeymapCommand, PanelInput, Route } from "@kaos-code/plugin/tui/context"
 import {
   MouseButton,
   TextAttributes,
@@ -1361,7 +1361,7 @@ function Commands(props: { context: Plugin.Context }) {
 }
 
 export default Plugin.define({
-  id: "opencode.diffs",
+  id: "kaos-code.diffs",
   setup(context) {
     context.ui.slot({
       append: "session.panel",

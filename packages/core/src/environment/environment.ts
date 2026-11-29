@@ -1,6 +1,6 @@
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import { CrossSpawnSpawner } from "@kaos-code/util/cross-spawn-spawner"
+import { makeLocationNode } from "@kaos-code/util/effect/app-node"
+import { Global } from "@kaos-code/util/global"
 import { Context, Effect, Layer, Schema } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import path from "node:path"
@@ -11,7 +11,7 @@ import { makeLocalDriver } from "./local.js"
 import { EnvironmentUnavailable } from "./unavailable.js"
 import { Location } from "../location.js"
 import { AbsolutePath } from "../schema.js"
-import type { Workspace } from "@opencode/schema/workspace"
+import type { Workspace } from "@kaos-code/schema/workspace"
 import { WorkspaceConnector } from "./workspace-connector.js"
 
 // An environment's name: what a path will later use to say where it lives.
@@ -62,7 +62,7 @@ export interface Interface extends Options {
   readonly spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Environment") {}
+export class Service extends Context.Service<Service, Interface>()("@kaos-code/Environment") {}
 
 export const make = (id: ID, driver: Driver, options?: Options): Interface => ({
   ...driver.options,
@@ -118,7 +118,7 @@ export const unavailable = (id: ID, cause: Error): Interface =>
  */
 export const CurrentWorkingDirectory = Context.Reference<
   { readonly absolute: AbsolutePath; readonly environment: Interface } | undefined
->("@opencode/Environment/CurrentWorkingDirectory", { defaultValue: () => undefined })
+>("@kaos-code/Environment/CurrentWorkingDirectory", { defaultValue: () => undefined })
 
 /** Build once inside a Location layer; resolves CurrentWorkingDirectory per call, falling back to the Location's default. */
 export const workingDirectoryResolver = Effect.gen(function* () {

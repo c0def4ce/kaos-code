@@ -1,10 +1,10 @@
-use opencode_acp::paths::resolve_lexical;
-use opencode_util::path::Flavor;
+use kaos_code_acp::paths::resolve_lexical;
+use kaos_code_util::path::Flavor;
 use serde_json::{Value, json};
 
 use crate::wire::{Wire, WireOptions, assert_matches, make_session, start_wire};
 
-const KEY: &str = "opencode.acp.additionalDirectories";
+const KEY: &str = "kaos-code.acp.additionalDirectories";
 
 /// `path.join(directory, "*")`.
 fn grant(directory: &str) -> Value {

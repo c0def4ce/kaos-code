@@ -1,5 +1,5 @@
-import { Agent } from "@opencode/schema/agent"
-import { Permission } from "@opencode/schema/permission"
+import { Agent } from "@kaos-code/schema/agent"
+import { Permission } from "@kaos-code/schema/permission"
 import { Schema } from "effect"
 
 export const AssertInput = Schema.Struct({

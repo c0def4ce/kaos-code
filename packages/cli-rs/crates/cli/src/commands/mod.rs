@@ -4,6 +4,7 @@ pub mod auth;
 pub mod client;
 pub mod debug;
 pub mod default;
+pub mod local;
 pub mod machine;
 pub mod mcp;
 pub mod mini;
@@ -20,7 +21,7 @@ pub mod uninstall;
 pub mod upgrade;
 
 use crate::args::{Cli, Command, ServerFlags};
-use opencode_util::error;
+use kaos_code_util::error;
 
 /// What every handler gets besides its own arguments.
 pub struct Context {
@@ -42,6 +43,7 @@ pub fn run(context: &Context, cli: &Cli) -> error::Result<()> {
         Command::Mcp(args) => mcp::run(context, args),
         Command::Plugin(args) => plugin::run(context, args),
         Command::Models => models::run(context),
+        Command::Local(args) => local::run(context, args),
         Command::Stats(args) => stats::run(context, args),
         Command::Mini(args) => mini::run(context, args),
         Command::Run(args) => run::run(context, args),

@@ -4,7 +4,7 @@ import { baseUrl, fromPathname, route } from "../lib/language"
 import { embedSize, embedSnippet, readEmbed, shareTitle } from "../share/embed"
 
 /**
- * oEmbed (oembed.com) for OpenCode Data, so a link pasted into Notion, WordPress, Ghost or Medium turns into the card.
+ * oEmbed (oembed.com) for KAOS Code Data, so a link pasted into Notion, WordPress, Ghost or Medium turns into the card.
  * An embed's URL (/data/embed/<section>?...) gives that card; the page's own URL gives the section in its fragment,
  * or Top Models. Only JSON.
  */
@@ -13,9 +13,9 @@ export function GET(event: APIEvent) {
   const query = new URL(event.request.url).searchParams
   if (query.get("format") && query.get("format") !== "json") return new Response("Only JSON", { status: 501 })
   const target = parseTarget(query.get("url"))
-  if (!target) return Response.json({ error: "Not an OpenCode Data URL" }, { status: 404 })
+  if (!target) return Response.json({ error: "Not an KAOS Code Data URL" }, { status: 404 })
   const embed = readEmbed(target.section, target.params)
-  if (!embed.section) return Response.json({ error: "Not an OpenCode Data section" }, { status: 404 })
+  if (!embed.section) return Response.json({ error: "Not an KAOS Code Data section" }, { status: 404 })
   const maxWidth = Number(query.get("maxwidth")) || undefined
   const size = embedSize(embed.options.size, maxWidth)
   // In the language of the URL, which a localized page or embed names in its path.
@@ -26,9 +26,9 @@ export function GET(event: APIEvent) {
     {
       version: "1.0",
       type: "rich",
-      provider_name: "OpenCode Data",
+      provider_name: "KAOS Code Data",
       provider_url: `${baseUrl}/data/`,
-      title: `${title} · OpenCode Data`,
+      title: `${title} · KAOS Code Data`,
       html: embedSnippet(src.toString(), title, embed.options.size),
       width: size.width,
       height: size.height,

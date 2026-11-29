@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 // Runs the performance scenarios (`crates/tui/tests/all/perf.rs`) and compares two runs.
 //
 //   bun run perf [--runs N] [--out FILE] [scenario...]   build the optimized test binaries, run every scenario (or the
@@ -17,7 +18,7 @@
 // and the bytes still held at the end (`kept`, `malloc kept`), are printed for information only.
 import os from "node:os"
 
-const root = new URL("..", import.meta.url).pathname
+const root = fileURLToPath(new URL("..", import.meta.url))
 const args = process.argv.slice(2)
 
 type Record = {
@@ -102,7 +103,7 @@ async function measure(args: string[]) {
         [binaries.get(scenario)!, `perf::${scenario}`, "--exact", "--ignored", "--nocapture", "--test-threads=1"],
         {
           TZ: "UTC",
-          OPENCODE_PERF_SITES: sites,
+          KAOS_CODE_PERF_SITES: sites,
         },
       )
       const lines = output.split("\n").filter((line) => line.startsWith("PERF-SITE "))
@@ -258,9 +259,9 @@ function option(args: string[], name: string) {
  */
 function build() {
   const targets = [
-    ["opencode-tui", "--test", "all"],
-    ["opencode-mini", "--lib"],
-    ["opencode-acp", "--lib"],
+    ["kaos-code-tui", "--test", "all"],
+    ["kaos-code-mini", "--lib"],
+    ["kaos-code-acp", "--lib"],
   ]
   return targets.map(([pkg, ...target]) => {
     const command = ["bun", "run", "cargo", "test", "--profile", "perf", "-p", pkg, ...target]

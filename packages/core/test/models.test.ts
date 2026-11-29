@@ -1,18 +1,18 @@
 import { describe, expect, test } from "bun:test"
-import { Money } from "@opencode/schema/money"
+import { Money } from "@kaos-code/schema/money"
 import { Effect, Exit, Fiber, Layer, Ref, Scope, Stream, Tracer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { KV } from "@opencode/core/kv"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { bodyDigest, ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionUsage } from "@opencode/core/session/usage"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@kaos-code/util/effect/app-node-platform"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Bus } from "@kaos-code/core/bus"
+import { KV } from "@kaos-code/core/kv"
+import { Location } from "@kaos-code/core/location"
+import { Model } from "@kaos-code/core/model"
+import { bodyDigest, ModelsDev } from "@kaos-code/core/models-dev"
+import { Provider } from "@kaos-code/core/provider"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { SessionUsage } from "@kaos-code/core/session/usage"
 import { location } from "./fixture/location"
 import { it } from "./lib/effect"
 
@@ -39,7 +39,7 @@ const sourceModel = (id: string, input: Record<string, unknown> = {}) => ({
   api: {
     "chat-completions": {
       base_url: "https://api.example.test/v1",
-      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@opencode/ai/providers/openai-compatible" },
+      sdk: { aisdk: "@ai-sdk/openai-compatible", kaosCodeai: "@kaos-code/ai/providers/openai-compatible" },
     },
   },
   ...input,
@@ -56,7 +56,7 @@ const fixture = {
         api: {
           "chat-completions": {
             base_url: "https://api.acme.test/v1",
-            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@opencode/ai/providers/openai-compatible" },
+            sdk: { aisdk: "@ai-sdk/openai-compatible", kaosCodeai: "@kaos-code/ai/providers/openai-compatible" },
             compatibility: { reasoning_field: "vendor_reasoning" },
           },
         },
@@ -79,7 +79,7 @@ const fixtureSnapshot = [
       id: Provider.ID.make("acme"),
       name: "Acme",
       activation: "auto",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@kaos-code/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.acme.test/v1" },
     },
     models: [
@@ -130,7 +130,7 @@ const fixture2Snapshot = [
       id: Provider.ID.make("beta"),
       name: "Beta",
       activation: "auto",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@kaos-code/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.example.test/v1" },
     },
     models: [
@@ -263,10 +263,10 @@ describe("ModelsDev Service", () => {
   it.live("takes each model's package from its first API and skips URLs packages build themselves", () =>
     Effect.gen(function* () {
       const cache = makeCache()
-      const azureAPI = (protocol: string, opencodeai: string) => ({
+      const azureAPI = (protocol: string, kaosCodeai: string) => ({
         [protocol]: {
           base_url: "https://${AZURE_RESOURCE_NAME}.openai.azure.com/openai/v1",
-          sdk: { aisdk: "@ai-sdk/azure", opencodeai },
+          sdk: { aisdk: "@ai-sdk/azure", kaosCodeai },
         },
       })
       writeCache(cache, {
@@ -278,7 +278,7 @@ describe("ModelsDev Service", () => {
               api: {
                 responses: {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@opencode/ai/providers/openai/responses" },
+                  sdk: { aisdk: "@ai-sdk/openai", kaosCodeai: "@kaos-code/ai/providers/openai/responses" },
                   capabilities: {
                     tools: { freeform: ["text", "future-grammar", "lark"] },
                     effort_updates: true,
@@ -308,15 +308,15 @@ describe("ModelsDev Service", () => {
           name: "Azure",
           env: ["AZURE_RESOURCE_NAME", "AZURE_API_KEY"],
           models: {
-            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@opencode/ai/providers/azure/responses") }),
+            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@kaos-code/ai/providers/azure/responses") }),
             "custom-chat": sourceModel("custom-chat", {
-              api: azureAPI("chat-completions", "@opencode/ai/providers/azure/chat"),
+              api: azureAPI("chat-completions", "@kaos-code/ai/providers/azure/chat"),
             }),
             claude: sourceModel("claude", {
               api: {
                 messages: {
                   base_url: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
-                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@opencode/ai/providers/anthropic-compatible" },
+                  sdk: { aisdk: "@ai-sdk/anthropic", kaosCodeai: "@kaos-code/ai/providers/anthropic-compatible" },
                 },
               },
             }),
@@ -330,12 +330,12 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       const acmeModel = (id: string) => acme?.models.find((model) => model.id === id)
-      expect(acmeModel("acme-responses")?.package).toBe("@opencode/ai/providers/openai/responses")
+      expect(acmeModel("acme-responses")?.package).toBe("@kaos-code/ai/providers/openai/responses")
       expect(acmeModel("acme-responses")?.settings).toBeUndefined()
       expect(acmeModel("acme-responses")?.capabilities.freeform).toEqual(["text", "lark"])
       expect(acmeModel("acme-1")?.capabilities.freeform).toBeUndefined()
-      // Without an opencode package, the AI SDK package maps to the native one as before.
-      expect(acmeModel("acme-fallback")?.package).toBe("@opencode/ai/providers/anthropic")
+      // Without an kaos-code package, the AI SDK package maps to the native one as before.
+      expect(acmeModel("acme-fallback")?.package).toBe("@kaos-code/ai/providers/anthropic")
       expect(acmeModel("acme-fallback")?.capabilities.freeform).toEqual([])
       // Only a yes on the model's API is passed on; false leaves the protocol's own detection.
       expect(acmeModel("acme-responses")?.compatibility).toMatchObject({
@@ -346,11 +346,11 @@ describe("ModelsDev Service", () => {
       expect(acmeModel("acme-fallback")?.settings).toEqual({ baseURL: "https://claude.acme.test/v1" })
 
       const azureModel = (id: string) => azure?.models.find((model) => model.id === id)
-      expect(azure?.info.package).toBe("@opencode/ai/providers/azure/responses")
+      expect(azure?.info.package).toBe("@kaos-code/ai/providers/azure/responses")
       expect(azure?.info.settings).toBeUndefined()
       expect(azureModel("gpt-5")?.package).toBeUndefined()
       expect(azureModel("gpt-5")?.settings).toBeUndefined()
-      expect(azureModel("custom-chat")?.package).toBe("@opencode/ai/providers/azure/chat")
+      expect(azureModel("custom-chat")?.package).toBe("@kaos-code/ai/providers/azure/chat")
       expect(azureModel("custom-chat")?.settings).toBeUndefined()
       expect(azureModel("claude")?.settings).toEqual({
         baseURL: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
@@ -379,7 +379,7 @@ describe("ModelsDev Service", () => {
                   base_url: "https://api.example.test/v1",
                   sdk: {
                     aisdk: "@acme/ai-sdk-provider",
-                    opencodeai: "@opencode/ai/providers/openai-compatible/images",
+                    kaosCodeai: "@kaos-code/ai/providers/openai-compatible/images",
                   },
                 },
               },
@@ -406,8 +406,8 @@ describe("ModelsDev Service", () => {
         ["acme-image-fast", "image"],
       ])
       expect(acme?.models[1]?.capabilities).toMatchObject({ input: ["text", "image", "pdf"], output: ["image"] })
-      expect(acme?.models[1]?.package).toBe("@opencode/ai/providers/openai-compatible/images")
-      // Without an opencode package a non-chat model is left out ("acme-sdk-image" above).
+      expect(acme?.models[1]?.package).toBe("@kaos-code/ai/providers/openai-compatible/images")
+      // Without an kaos-code package a non-chat model is left out ("acme-sdk-image" above).
     }),
   )
 
@@ -489,11 +489,11 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips APIs whose opencode entrypoint this build doesn't have", () =>
+  it.effect("skips APIs whose kaos-code entrypoint this build doesn't have", () =>
     Effect.gen(function* () {
       const unknown = (path: string) => ({
         base_url: "https://new.acme.test/v1",
-        sdk: { opencodeai: `@opencode/ai/providers/acme/${path}` },
+        sdk: { kaosCodeai: `@kaos-code/ai/providers/acme/${path}` },
       })
       const image = (id: string, api: Record<string, unknown>) =>
         sourceModel(id, { type: "image", modalities: { input: ["text"], output: ["image/png"] }, api })
@@ -509,7 +509,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   "new-api": {
                     base_url: "https://claude.acme.test/v1",
-                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@opencode/ai/providers/acme/new-api" },
+                    sdk: { aisdk: "@ai-sdk/anthropic", kaosCodeai: "@kaos-code/ai/providers/acme/new-api" },
                   },
                 },
               }),
@@ -519,7 +519,7 @@ describe("ModelsDev Service", () => {
                 images: unknown("images"),
                 "openai-images": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@opencode/ai/providers/openai-compatible/images" },
+                  sdk: { kaosCodeai: "@kaos-code/ai/providers/openai-compatible/images" },
                 },
               }),
             },
@@ -531,16 +531,16 @@ describe("ModelsDev Service", () => {
         ["next", "sdk-fallback", "image-known"].map((id) => Model.ID.make(id)),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@kaos-code/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.example.test/v1" },
       })
       expect(model("next")).toMatchObject({ package: undefined, settings: { provider: "acme" } })
       expect(model("sdk-fallback")).toMatchObject({
-        package: "@opencode/ai/providers/anthropic",
+        package: "@kaos-code/ai/providers/anthropic",
         settings: { baseURL: "https://claude.acme.test/v1" },
       })
       expect(model("image-known")).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible/images",
+        package: "@kaos-code/ai/providers/openai-compatible/images",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
     }),
@@ -632,8 +632,8 @@ describe("ModelsDev Service", () => {
 
   it.effect("lists each service tier as a model of its own, marked as a speed of the model", () =>
     Effect.gen(function* () {
-      const api = (protocol: string, opencodeai: string) => ({
-        [protocol]: { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
+      const api = (protocol: string, kaosCodeai: string) => ({
+        [protocol]: { base_url: "https://api.acme.test/v1", sdk: { kaosCodeai } },
       })
       const tiers = (input: Record<string, unknown>) => ({
         capabilities: { tools: { supported: true }, reasoning: { supported: false }, ...input },
@@ -667,11 +667,11 @@ describe("ModelsDev Service", () => {
             "acme-2-flex": sourceModel("acme-2-flex"),
             claude: sourceModel("claude", {
               ...tiers({ service_tier: ["fast"] }),
-              api: api("messages", "@opencode/ai/providers/anthropic"),
+              api: api("messages", "@kaos-code/ai/providers/anthropic"),
             }),
             nova: sourceModel("nova", {
               ...tiers({ service_tier: ["priority", "ultrafast"] }),
-              api: api("converse", "@opencode/ai/providers/amazon-bedrock"),
+              api: api("converse", "@kaos-code/ai/providers/amazon-bedrock"),
             }),
             // No tier list: its mode still says how to ask for the speed.
             kimi: sourceModel("kimi", {
@@ -729,12 +729,12 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips non-chat models whose only opencode package serves another type", () =>
+  it.effect("skips non-chat models whose only kaos-code package serves another type", () =>
     Effect.gen(function* () {
-      const api = (opencodeai: string) => ({
-        "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
+      const api = (kaosCodeai: string) => ({
+        "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { kaosCodeai } },
       })
-      const chatPackage = "@opencode/ai/providers/openai-compatible"
+      const chatPackage = "@kaos-code/ai/providers/openai-compatible"
       const [acme] = yield* ModelsDev.decodeSnapshot(
         JSON.stringify({
           acme: {
@@ -746,17 +746,17 @@ describe("ModelsDev Service", () => {
                 type: "image",
                 api: {
                   ...api(chatPackage),
-                  images: api("@opencode/ai/providers/openai-compatible/images")["chat-completions"],
+                  images: api("@kaos-code/ai/providers/openai-compatible/images")["chat-completions"],
                 },
               }),
               "decision-chat-only": sourceModel("decision-chat-only", { type: "decision", api: api(chatPackage) }),
               "decision-image-only": sourceModel("decision-image-only", {
                 type: "decision",
-                api: api("@opencode/ai/providers/openrouter/images"),
+                api: api("@kaos-code/ai/providers/openrouter/images"),
               }),
               decision: sourceModel("decision", {
                 type: "decision",
-                api: api("@opencode/ai/providers/openrouter/decisions"),
+                api: api("@kaos-code/ai/providers/openrouter/decisions"),
               }),
             },
           },
@@ -764,8 +764,8 @@ describe("ModelsDev Service", () => {
       )
       expect(acme?.models.map((item) => [item.id, item.type, item.package ?? acme.info.package])).toEqual([
         [Model.ID.make("chat"), "chat", chatPackage],
-        [Model.ID.make("image"), "image", "@opencode/ai/providers/openai-compatible/images"],
-        [Model.ID.make("decision"), "decision", "@opencode/ai/providers/openrouter/decisions"],
+        [Model.ID.make("image"), "image", "@kaos-code/ai/providers/openai-compatible/images"],
+        [Model.ID.make("decision"), "decision", "@kaos-code/ai/providers/openrouter/decisions"],
       ])
     }),
   )
@@ -777,7 +777,7 @@ describe("ModelsDev Service", () => {
           type: "realtime",
           release_date: "2026-09-10",
           modalities: { input: ["audio/pcm"], output: ["text", "audio/pcm"] },
-          api: { live: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "none" } } },
+          api: { live: { base_url: "https://api.acme.test/v1", sdk: { kaosCodeai: "none" } } },
           ...input,
         })
       const [acme] = yield* ModelsDev.decodeSnapshot(
@@ -804,7 +804,7 @@ describe("ModelsDev Service", () => {
         ["streaming", "realtime", undefined, "https://api.acme.test/v1"],
         ["retired", "realtime", undefined, "https://api.acme.test/v1"],
       ])
-      expect(acme?.info.package).toBe("@opencode/ai/providers/openai-compatible")
+      expect(acme?.info.package).toBe("@kaos-code/ai/providers/openai-compatible")
       expect(acme?.voices).toEqual([{ id: "voice", name: "Voice 1", api: "live", releaseDate: "2026-09-10" }])
     }),
   )
@@ -822,7 +822,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   embeddings: {
                     base_url: "https://api.acme.test/v1",
-                    sdk: { opencodeai: "@opencode/ai/providers/openai-compatible/embeddings" },
+                    sdk: { kaosCodeai: "@kaos-code/ai/providers/openai-compatible/embeddings" },
                   },
                 },
               }),
@@ -831,11 +831,11 @@ describe("ModelsDev Service", () => {
                 api: {
                   transcriptions: {
                     base_url: "https://api.acme.test/v1",
-                    sdk: { opencodeai: "@opencode/ai/protocols/openai-transcription" },
+                    sdk: { kaosCodeai: "@kaos-code/ai/protocols/openai-transcription" },
                   },
                 },
               }),
-              // No OpenCode protocol for this API, so nothing can call it.
+              // No KAOS Code protocol for this API, so nothing can call it.
               "transcribe-unknown": sourceModel("transcribe-unknown", {
                 type: "transcription",
                 api: { transcriptions: { base_url: "https://api.acme.test/v1", sdk: {} } },
@@ -846,17 +846,17 @@ describe("ModelsDev Service", () => {
       )
       expect(acme?.models.map((item) => [item.id, item.type, item.package])).toEqual([
         ["chat", "chat", undefined],
-        ["embed", "embedding", "@opencode/ai/providers/openai-compatible/embeddings"],
-        ["transcribe", "transcription", "@opencode/ai/protocols/openai-transcription"],
+        ["embed", "embedding", "@kaos-code/ai/providers/openai-compatible/embeddings"],
+        ["transcribe", "transcription", "@kaos-code/ai/protocols/openai-transcription"],
       ])
     }),
   )
 
-  it.live("drops model types opencode doesn't keep", () =>
+  it.live("drops model types kaos-code doesn't keep", () =>
     Effect.gen(function* () {
       const cache = makeCache()
       const api = {
-        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@opencode/ai/providers/openai/images" } },
+        images: { base_url: "https://api.acme.test/v1", sdk: { kaosCodeai: "@kaos-code/ai/providers/openai/images" } },
       }
       const model = (id: string, type: string) => ({
         id,
@@ -905,7 +905,7 @@ describe("ModelsDev Service", () => {
                 future: { url: 42 },
                 "chat-completions": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@opencode/ai/providers/openai-compatible" },
+                  sdk: { kaosCodeai: "@kaos-code/ai/providers/openai-compatible" },
                 },
               },
               experimental: {
@@ -922,7 +922,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@kaos-code/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models.map((model) => model.id)).toEqual([Model.ID.make("acme-1"), Model.ID.make("acme-1-fast")])
@@ -966,7 +966,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@kaos-code/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models[0]).toMatchObject({
@@ -1103,7 +1103,7 @@ describe("ModelsDev Service", () => {
         Effect.provide(buildLayer(state, cache, { url: "", fetch: true, snapshot: false })),
       )
       expect((yield* Ref.get(state)).calls[0]?.url).toBe(
-        "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription&include=openai-codex,openai-chatgpt",
+        "https://models.kaos-code.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription&include=openai-codex,openai-chatgpt",
       )
     }),
   )
@@ -1169,7 +1169,7 @@ describe("ModelsDev Service", () => {
       const final = yield* Ref.get(state)
       expect(final.calls.length).toBe(1)
       expect(final.calls[0].url).toContain(ModelsDev.catalogPath)
-      expect(final.calls[0].userAgent).toContain("/opencode")
+      expect(final.calls[0].userAgent).toContain("/kaos-code")
     }),
   )
 

@@ -3,17 +3,17 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use opencode_api::transport::{Reqwest, Transport};
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_local::registration;
-use opencode_local::service_config::{Edit, ServiceConfig};
-use opencode_service::connect::{self, Env};
-use opencode_service::delegate;
-use opencode_service::discover::{self, Found};
-use opencode_service::stop::{self, Poll, Pty};
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use kaos_code_api::transport::{Reqwest, Transport};
+use kaos_code_local::channel::Channels;
+use kaos_code_local::paths::Paths;
+use kaos_code_local::registration;
+use kaos_code_local::service_config::{Edit, ServiceConfig};
+use kaos_code_service::connect::{self, Env};
+use kaos_code_service::delegate;
+use kaos_code_service::discover::{self, Found};
+use kaos_code_service::stop::{self, Poll, Pty};
+use kaos_code_service::ts_command::TsCommand;
+use kaos_code_util::error;
 
 use super::Context;
 use super::client::block_on;
@@ -72,7 +72,7 @@ impl Local {
 
     pub fn new(paths: Paths, env: Env) -> Self {
         let channel = Channels::from_vars(|name| match name {
-            "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+            "KAOS_CODE_CHANNEL" => env.channel.clone().map(Into::into),
             _ => None,
         })
         .channel;

@@ -1,5 +1,5 @@
-import { ProviderIcon } from "@opencode/ui/provider-icon"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { ProviderIcon } from "@kaos-code/ui/provider-icon"
+import { Tooltip } from "@kaos-code/ui/tooltip"
 import { Show } from "solid-js"
 
 export function TimelineSeparator(props: {

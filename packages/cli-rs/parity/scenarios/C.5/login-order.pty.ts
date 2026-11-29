@@ -26,8 +26,8 @@ export default definePty({
       provider("openai", "OpenAI"),
       provider("linear", "Linear", { metadata: { source: "mcp" } }),
       provider("github", "GitHub", { metadata: { source: "mcp" } }),
-      provider("opencode", "OpenCode Console"),
-      provider("opencode-go", "OpenCode Go", {
+      provider("kaos-code", "KAOS Code Console"),
+      provider("kaos-code-go", "KAOS Code Go", {
         connections: [{ type: "credential", id: "cred_go00000001", label: "Go", method: "key" }],
       }),
     ]),

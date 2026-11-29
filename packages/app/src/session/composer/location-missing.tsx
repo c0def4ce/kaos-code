@@ -1,9 +1,10 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { DockShell, DockTray } from "@opencode/ui/dock-surface"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
+import { Button } from "@kaos-code/ui/button"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { DockShell, DockTray } from "@kaos-code/ui/dock-surface"
+import { Icon } from "@kaos-code/ui/icon"
+import { Loader } from "@kaos-code/ui/loader"
 import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, Show, untrack } from "solid-js"
+import { addProjects } from "@/home/projects/add"
 import { useWorktreeDialog } from "@/new-session/location/dialog"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useData, useServer } from "@/runtime/server/current"
@@ -110,6 +111,8 @@ export function SessionLocationMissing(props: { sessionID: string; projectID: st
     await server.ctx.sdk.api.session.move({ sessionID: props.sessionID, directory: destination })
     // Read the moved session now, so the notice gives way even when the server's event lags.
     await data.session.sync(props.sessionID).catch(() => undefined)
+    // Register the recovered directory without delaying the move; `projects.add` reports its own failures.
+    void addProjects(server.ctx, [destination]).catch(() => undefined)
   }
 
   createEffect(

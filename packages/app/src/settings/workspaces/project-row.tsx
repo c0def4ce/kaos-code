@@ -1,15 +1,15 @@
 import { Show, onMount } from "solid-js"
-import { InlineInput } from "@opencode/ui/inline-input"
-import { getFilename } from "@opencode/util/path"
+import { InlineInput } from "@kaos-code/ui/inline-input"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useServer } from "@/runtime/server/current"
 import { ServerConnection } from "@/runtime/server/registry"
 import type { LocalProject } from "@/shell/state/layout"
-import { displayName } from "@opencode/ui/project-avatar"
+import { displayName } from "@kaos-code/ui/project-avatar"
 import { errorMessage } from "@/shell/layout/helpers"
 import { ProjectIcon } from "@/shell/layout/project-icon"
 import { showToast } from "@/shell/notifications/toast"
 import { createInlineRename } from "@/settings/rename"
+import { saveProjectName } from "./project-model"
 import { ProjectOptions } from "./project-options"
 
 export function SettingsProjectRow(props: {
@@ -36,15 +36,7 @@ export function SettingsProjectRow(props: {
     input: () => input,
     trigger: () => button,
     onSave: async (name) => {
-      const value = name === getFilename(props.project.worktree) ? "" : name
-
-      return (
-        props.project.id && props.project.id !== "global"
-          ? context.sdk.api.project
-              .update({ projectID: props.project.id, name: value })
-              .then((project) => context.sync.project.update(project))
-          : Promise.resolve(context.sync.project.meta(props.project.worktree, { name: value }))
-      )
+      return saveProjectName(context, props.project, name)
         .then(() => true)
         .catch((cause: unknown) => {
           showToast({

@@ -1,8 +1,8 @@
 import { Schema } from "effect"
 import { useLocation } from "@solidjs/router"
 import { createSignal, onCleanup, untrack } from "solid-js"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { toaster } from "@opencode/ui/toast"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { toaster } from "@kaos-code/ui/toast"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
@@ -170,6 +170,21 @@ export function createProjectActions() {
     },
     edit(conn: ServerConnection.Any, project: LocalProject) {
       settings.openProject({ server: ServerConnection.key(conn), project: project.worktree })
+    },
+    manageWorktrees(conn: ServerConnection.Any, project: LocalProject) {
+      settings.openProject({
+        server: ServerConnection.key(conn),
+        project: project.worktree,
+        tab: "workspaces",
+      })
+    },
+    rename(conn: ServerConnection.Any, project: LocalProject) {
+      const ctx = global.serverCtx(ServerConnection.key(conn))
+
+      if (!ctx) return
+      void import("@/settings/workspaces/project-rename-dialog").then(({ ProjectRenameDialog }) => {
+        void dialog.show(() => <ProjectRenameDialog project={project} ctx={ctx} />)
+      })
     },
     hasUnread(conn: ServerConnection.Any, project: LocalProject) {
       const notification = global.serverCtx(ServerConnection.key(conn))?.notification

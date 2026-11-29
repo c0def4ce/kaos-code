@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { Glob } from "bun"
+import { mapLimit } from "./map-limit"
 
 /*
  * The legal drafts pending review (where your code goes, subprocessors, the DPA, acceptable use,
@@ -45,21 +46,19 @@ function words(text: string) {
 describe("legal drafts", () => {
   test("no draft route, title or text is in the app or its build", async () => {
     const found = (
-      await Promise.all(
-        (await files()).map(async (file) => {
-          const blob = Bun.file(path.join(app, file))
-          if (!(await blob.exists()) || blob.size > 8 * 1024 * 1024) return []
-          const text = await blob.text()
-          const hits = [...routes, ...titles].filter((needle) =>
-            needle.startsWith("/") ? new RegExp(`${needle}(?![\\w-]|\\.\\w)`).test(text) : text.includes(needle),
-          )
-          const list = words(text)
-          const prints = list.some((_, index) =>
-            fingerprints.has(String(Bun.hash(list.slice(index, index + 8).join(" ")))),
-          )
-          return [...hits, ...(prints ? ["a draft's text"] : [])].map((hit) => `${file}: ${hit}`)
-        }),
-      )
+      await mapLimit(await files(), 16, async (file) => {
+        const blob = Bun.file(path.join(app, file))
+        if (!(await blob.exists()) || blob.size > 8 * 1024 * 1024) return []
+        const text = await blob.text()
+        const hits = [...routes, ...titles].filter((needle) =>
+          needle.startsWith("/") ? new RegExp(`${needle}(?![\\w-]|\\.\\w)`).test(text) : text.includes(needle),
+        )
+        const list = words(text)
+        const prints = list.some((_, index) =>
+          fingerprints.has(String(Bun.hash(list.slice(index, index + 8).join(" ")))),
+        )
+        return [...hits, ...(prints ? ["a draft's text"] : [])].map((hit) => `${file}: ${hit}`)
+      })
     ).flat()
     expect(found).toEqual([])
   }, 60_000)

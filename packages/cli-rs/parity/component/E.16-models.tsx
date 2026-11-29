@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 /** @jsxImportSource @opentui/solid */
 // P-COMP fixtures for the model, agent, variant, speed, usage, model usage, and Go upsell dialogs (E.16):
 // crates/tui/tests/all/models.rs. Each dialog opens over the real TUI providers, LocalProvider included, against
@@ -117,13 +118,13 @@ export const server = {
     model("openai", "gpt-5", "GPT-5", 1.25),
     model("openai", "gpt-4", "GPT-4", 30, { status: "deprecated" }),
     model("openai", "gpt-5-mini", "GPT-5 mini", 0.25),
-    model("opencode", "big-pickle", "Big Pickle", 0),
-    model("opencode", "grok-code", "Grok Code", 2, { context: 2_000_000 }),
+    model("kaos-code", "big-pickle", "Big Pickle", 0),
+    model("kaos-code", "grok-code", "Grok Code", 2, { context: 2_000_000 }),
   ],
   "/api/provider": [
     provider("anthropic", "Anthropic"),
     provider("openai", "OpenAI"),
-    provider("opencode", "OpenCode", "opencode"),
+    provider("kaos-code", "KAOS Code", "kaos-code"),
   ],
   "/api/agent": [
     agent("build", "The default agent", { model: { providerID: "anthropic", id: "claude-sonnet", variant: "high" } }),
@@ -132,14 +133,14 @@ export const server = {
   ],
   "/api/integration": [
     {
-      id: "opencode",
-      name: "OpenCode Console",
-      methods: [{ id: "device", type: "oauth", label: "Sign in with OpenCode" }],
+      id: "kaos-code",
+      name: "KAOS Code Console",
+      methods: [{ id: "device", type: "oauth", label: "Sign in with KAOS Code" }],
       connections: [{ type: "credential", id: "cred_1", label: "Acme", method: "oauth" }],
     },
   ],
   "/api/experimental/usage/limits": {
-    workspace: { id: "wrk_1", name: "Acme", usageURL: "https://opencode.ai/console/wrk_1/usage" },
+    workspace: { id: "wrk_1", name: "Acme", usageURL: "https://kaos-code.ai/console/wrk_1/usage" },
     budgets: [
       budget("all", {}),
       budget("sonnet", {
@@ -161,7 +162,7 @@ export const preferences = {
   variant: {},
 }
 
-const out = (name: string) => new URL(`../fixtures/E.16/${name}`, import.meta.url).pathname
+const out = (name: string) => fileURLToPath(new URL(`../fixtures/E.16/${name}`, import.meta.url))
 await Bun.write(out("server.json"), JSON.stringify({ routes: server, preferences }, null, 2) + "\n")
 
 type Setup = Awaited<ReturnType<typeof testRender>>
@@ -176,7 +177,7 @@ async function capture(options: {
   // Whether the terminal reports 24-bit color, which picks the Go upsell art's glyphs (DLG07).
   rgb?: boolean
 }) {
-  const state = await mkdtemp(path.join(tmpdir(), "opencode-e16-"))
+  const state = await mkdtemp(path.join(tmpdir(), "kaos-code-e16-"))
   await Bun.write(path.join(state, "model.json"), JSON.stringify(preferences))
   const calls = createFetch((url) => {
     const data = server[url.pathname as keyof typeof server]
@@ -197,7 +198,7 @@ async function capture(options: {
       <TestTuiContexts paths={{ state }}>
         <ArgsProvider>
           <ConfigProvider
-            config={createTuiResolvedConfig(withNewDesigns({ theme: { name: "opencode", mode: "dark" }, animations: false }))}
+            config={createTuiResolvedConfig(withNewDesigns({ theme: { name: "kaos-code", mode: "dark" }, animations: false }))}
           >
             <Keymap.Provider>
               <ThemeProvider mode="dark" source={emptyThemeSource}>

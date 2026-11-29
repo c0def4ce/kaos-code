@@ -1,31 +1,31 @@
 import { expect } from "bun:test"
-import { Automation } from "@opencode/core/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Mcp } from "@opencode/core/mcp/index"
-import { McpClient } from "@opencode/core/mcp/client"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Session } from "@opencode/core/session"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Permission } from "@opencode/core/permission"
-import { SessionInboxTable, SessionTable } from "@opencode/core/session/sql"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
-import { Tool as ToolRegistry } from "@opencode/core/tool"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Automation } from "@kaos-code/core/automation"
+import { AutomationTable } from "@kaos-code/core/automation/sql"
+import { Agent } from "@kaos-code/core/agent"
+import { Bus } from "@kaos-code/core/bus"
+import { Config } from "@kaos-code/core/config"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { LocationServiceMap } from "@kaos-code/core/location-service-map"
+import { LocationLifecycle } from "@kaos-code/core/location-lifecycle"
+import { LocationActivity } from "@kaos-code/core/location-activity"
+import { Mcp } from "@kaos-code/core/mcp/index"
+import { McpClient } from "@kaos-code/core/mcp/client"
+import { Plugin } from "@kaos-code/core/plugin"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { PluginSupervisor } from "@kaos-code/core/plugin/supervisor"
+import { Session } from "@kaos-code/core/session"
+import { SessionExecution } from "@kaos-code/core/session/execution"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { Permission } from "@kaos-code/core/permission"
+import { SessionInboxTable, SessionTable } from "@kaos-code/core/session/sql"
+import { AbsolutePath } from "@kaos-code/schema/schema"
+import { Tool } from "@kaos-code/schema/tool"
+import { Tool as ToolRegistry } from "@kaos-code/core/tool"
+import { Document, Info } from "@kaos-code/schema/config"
+import { ConfigExperimental } from "@kaos-code/schema/config/experimental"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
 import { Clock, Context, Duration, Effect, Fiber, Latch, Layer, Schedule, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { eq } from "drizzle-orm"
@@ -584,7 +584,7 @@ it.effect("validates permission, push capability and arguments before creating a
       sessionID,
       permissions: [
         {
-          action: "opencode_watch_mcp_event",
+          action: "kaos_code_watch_mcp_event",
           resource: "ci",
           effect: "deny",
         },
@@ -762,7 +762,7 @@ for (const stop of ["terminated", "permission revoked", "expired"]) {
             sessionID,
             permissions: [
               {
-                action: "opencode_watch_mcp_event",
+                action: "kaos_code_watch_mcp_event",
                 resource: "ci",
                 effect: "deny",
               },

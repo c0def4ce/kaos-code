@@ -1,18 +1,18 @@
 [package]
-name = "opencode-cli"
-description = "The opencode-native binary."
+name = "kaos-code-cli"
+description = "The kaos-code-native binary."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "opencode-native"
+name = "kaos-code-native"
 path = "src/main.rs"
 
 # Runs the prompt kit's parity scripts (parity/oracle/C.p-prompts.ts); not shipped.
 [[bin]]
-name = "opencode-prompt-demo"
+name = "kaos-code-prompt-demo"
 path = "src/prompt/demo.rs"
 test = false
 
@@ -33,18 +33,18 @@ unicode-width.workspace = true
 url.workspace = true
 # The terminal size and raw reads of the prompt kit.
 opentui.workspace = true
-opencode-acp.workspace = true
-opencode-api.workspace = true
-opencode-latex.workspace = true
-opencode-local.workspace = true
-opencode-mermaid.workspace = true
-opencode-mini.workspace = true
-opencode-plugin.workspace = true
-opencode-service.workspace = true
-opencode-store.workspace = true
-opencode-tui.workspace = true
-opencode-ui.workspace = true
-opencode-util.workspace = true
+kaos-code-acp.workspace = true
+kaos-code-api.workspace = true
+kaos-code-latex.workspace = true
+kaos-code-local.workspace = true
+kaos-code-mermaid.workspace = true
+kaos-code-mini.workspace = true
+kaos-code-plugin.workspace = true
+kaos-code-service.workspace = true
+kaos-code-store.workspace = true
+kaos-code-tui.workspace = true
+kaos-code-ui.workspace = true
+kaos-code-util.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["termios", "event", "pty"] }
@@ -52,11 +52,11 @@ libc.workspace = true
 
 [features]
 # TypeScript TUI plugins on the JS host: the pipe carrier, the JS host and its embedded `host.ts` and `compat.js`
-# (ts-feature). On by default; `OPENCODE_PLUGIN_JS=0` still turns the host off at run time.
+# (ts-feature). On by default; `KAOS_CODE_PLUGIN_JS=0` still turns the host off at run time.
 default = ["ts", "luau"]
-ts = ["opencode-tui/ts", "opencode-plugin/ts"]
-# Luau plugins, in process. On by default; `OPENCODE_PLUGIN_LUAU=0` turns them off at run time.
-luau = ["opencode-tui/luau"]
+ts = ["kaos-code-tui/ts", "kaos-code-plugin/ts"]
+# Luau plugins, in process. On by default; `KAOS_CODE_PLUGIN_LUAU=0` turns them off at run time.
+luau = ["kaos-code-tui/luau"]
 
 [dev-dependencies]
 serde_json.workspace = true

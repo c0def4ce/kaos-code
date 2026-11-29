@@ -1,9 +1,11 @@
+import { join, relative } from "node:path"
+import { fileURLToPath } from "node:url"
 // P-ORACLE for crates/store/src/target.rs: runs TypeScript's resolveSessionTarget, createWorktreeLocation, and
 // parseSessionTargetModel over the cases of packages/cli/test/session-target.test.ts and a few more, against a
 // scripted server. Each case records the requests the client sent, what `prepare` saw, and the result or error.
 // Writes parity/fixtures/F.8/session-target.json; crates/store/tests/all/target_oracle.rs serves the same routes to the
 // Rust port and compares.
-import { OpenCode } from "@opencode/client/promise"
+import { KaosCode } from "@kaos-code/client/promise"
 import { records } from "../lib/records"
 import {
   createWorktreeLocation,
@@ -40,6 +42,9 @@ const notFound = (id: string): Reply => ({
   body: { _tag: "SessionNotFoundError", sessionID: id, message: `Session not found: ${id}` },
 })
 const ok = (body: unknown): Reply => ({ status: 200, body })
+const portable = (value: string) => value.replace(/\\/g, "/")
+// The implementation uses node:path, so build the worktree routes with the same platform separators it uses.
+const worktreePath = (directory: string) => join("/worktrees/pr-12", relative("/project", directory))
 const getLocation = (directory: string, query?: Record<string, string>): Route => ({
   method: "GET",
   path: "/api/location",
@@ -218,7 +223,7 @@ const worktrees: WorktreeCase[] = [
       {
         method: "GET",
         path: "/api/location",
-        query: { "location[directory]": "/worktrees/pr-12/packages/cli" },
+        query: { "location[directory]": worktreePath("/project/packages/cli") },
         replies: [ok(location("/worktrees/pr-12/packages/cli", "/worktrees/pr-12"))],
       },
       { method: "POST", path: "/api/worktree", replies: [ok({ directory: "/worktrees/pr-12" })] },
@@ -237,7 +242,7 @@ const worktrees: WorktreeCase[] = [
       {
         method: "GET",
         path: "/api/location",
-        query: { "location[directory]": "/worktrees/pr-12/scratch" },
+        query: { "location[directory]": worktreePath("/project/scratch") },
         replies: [{ status: 502, body: "Location folder is missing" }],
       },
       { method: "POST", path: "/api/worktree", replies: [ok({ directory: "/worktrees/pr-12" })] },
@@ -254,8 +259,8 @@ const models = ["openai/gpt-5", "openai/gpt-5#high", "", "gpt-5", "/gpt-5", "ope
 
 function serve(routes: Route[], recorded: Recorded[]) {
   const used = new Map<Route, number>()
-  return OpenCode.make({
-    baseUrl: "http://opencode.local",
+  return KaosCode.make({
+    baseUrl: "http://kaos-code.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       const url = new URL(request.url)
@@ -263,7 +268,7 @@ function serve(routes: Route[], recorded: Recorded[]) {
       recorded.push({
         method: request.method,
         path: url.pathname,
-        query: [...url.searchParams.entries()].toSorted(),
+        query: [...url.searchParams.entries()].map(([key, value]): [string, string] => [key, portable(value)]).toSorted(),
         body: text ? JSON.parse(text) : null,
       })
       const route = routes.find(
@@ -339,7 +344,18 @@ for (const item of worktrees) {
     (result) => ({ ok: result }),
     (error) => ({ error: failure(error) }),
   )
-  worktreeResults.push({ ...item, expected: { requests, outcome } })
+  const portableOutcome =
+    "ok" in outcome
+      ? { ok: { root: portable(outcome.ok.root), directory: portable(outcome.ok.directory) } }
+      : outcome
+  worktreeResults.push({
+    ...item,
+    routes: item.routes.map((route) => ({
+      ...route,
+      query: route.query && Object.fromEntries(Object.entries(route.query).map(([key, value]) => [key, portable(value)])),
+    })),
+    expected: { requests, outcome: portableOutcome },
+  })
 }
 
 const modelResults = models.map((value) => {
@@ -350,7 +366,7 @@ const modelResults = models.map((value) => {
   }
 })
 
-const file = new URL("../fixtures/F.8/session-target.json", import.meta.url).pathname
+const file = fileURLToPath(new URL("../fixtures/F.8/session-target.json", import.meta.url))
 await Bun.write(
   file,
   records({ targets: targetResults, worktrees: worktreeResults, models: modelResults }, [

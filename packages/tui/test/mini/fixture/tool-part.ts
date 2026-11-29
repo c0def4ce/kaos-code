@@ -1,4 +1,4 @@
-import type { SessionMessageAssistantTool } from "@opencode/client/promise"
+import type { SessionMessageAssistantTool } from "@kaos-code/client/promise"
 
 export function canonicalToolPart(
   name: string,

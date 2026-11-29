@@ -1,8 +1,8 @@
-import type { SessionInfo } from "@opencode/client/promise"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Button } from "@opencode/ui/button"
-import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
-import { prefersReducedMotion } from "@opencode/ui/motion"
+import type { SessionInfo } from "@kaos-code/client/promise"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Button } from "@kaos-code/ui/button"
+import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@kaos-code/ui/dialog"
+import { prefersReducedMotion } from "@kaos-code/ui/motion"
 import { hashKey, onlineManager, useQuery, useQueryClient } from "@tanstack/solid-query"
 import {
   type Accessor,

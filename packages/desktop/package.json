@@ -1,13 +1,13 @@
 {
-  "name": "@opencode/desktop",
+  "name": "@kaos-code/desktop",
   "private": true,
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://kaos-code.ai",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "KAOS Code",
+    "email": "hello@kaos-code.ai"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
@@ -33,12 +33,12 @@
     "@effect/platform-node": "catalog:",
     "@hona/strobe": "catalog:",
     "@lydell/node-pty": "catalog:",
-    "@opencode/app": "workspace:*",
-    "@opencode/gui-plugins": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/client": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@kaos-code/app": "workspace:*",
+    "@kaos-code/gui-plugins": "workspace:*",
+    "@kaos-code/plugin": "workspace:*",
+    "@kaos-code/client": "workspace:*",
+    "@kaos-code/schema": "workspace:*",
+    "@kaos-code/ui": "workspace:*",
     "@sentry/solid": "catalog:",
     "@solidjs/router": "catalog:",
     "@types/bun": "catalog:",

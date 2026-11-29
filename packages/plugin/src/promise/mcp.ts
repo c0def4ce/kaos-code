@@ -1,5 +1,5 @@
-import type { McpApi } from "@opencode/client/promise/api"
-import type { Mcp } from "@opencode/schema/mcp"
+import type { McpApi } from "@kaos-code/client/promise/api"
+import type { Mcp } from "@kaos-code/schema/mcp"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

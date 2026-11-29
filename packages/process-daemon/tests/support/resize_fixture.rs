@@ -5,9 +5,9 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use nix::sys::termios::{SetArg, cfmakeraw, tcgetattr, tcsetattr};
-use opencode_pty::service::{CreatePty, TerminalId, TerminalService};
+use kaos_code_pty::service::{CreatePty, TerminalId, TerminalService};
 
-const CHILD: &str = "OPENCODE_PTY_RESIZE_TEST_CHILD";
+const CHILD: &str = "KAOS_CODE_PTY_RESIZE_TEST_CHILD";
 
 pub struct ResizeFixture {
     pub service: TerminalService,

@@ -10,7 +10,7 @@ export async function make(
   tools: readonly LanguageModelV3FunctionTool[],
   pending: PendingTools.Interface,
 ): Promise<McpSdkServerConfigWithInstance> {
-  // Loaded on first use, so opencode starts without loading the MCP SDK.
+  // Loaded on first use, so kaos-code starts without loading the MCP SDK.
   const { Server } = await import("@modelcontextprotocol/server")
   const server = new Server({ name: "opencode", version: "1.0.0" }, { capabilities: { tools: {} } })
   const definitions = tools.map(

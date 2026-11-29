@@ -9,32 +9,32 @@ import {
   SystemPart,
   TransportError,
   type LLMRequest,
-} from "@opencode/ai/effect"
-import { OpenAIChat, OpenAIResponses } from "@opencode/ai/protocols"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { llmClient } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { SessionTitle } from "@opencode/core/session/title"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Location } from "@opencode/core/location"
-import { Session } from "@opencode/core/session"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { App } from "@opencode/core/app"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
+} from "@kaos-code/ai/effect"
+import { OpenAIChat, OpenAIResponses } from "@kaos-code/ai/protocols"
+import { Agent } from "@kaos-code/core/agent"
+import { Database } from "@kaos-code/core/database/database"
+import { AppNodeBuilder } from "@kaos-code/core/effect/app-node-builder"
+import { llmClient } from "@kaos-code/core/effect/app-node-platform"
+import { LayerNode } from "@kaos-code/util/effect/layer-node"
+import { Bus } from "@kaos-code/core/bus"
+import { SessionEvent } from "@kaos-code/core/session/event"
+import { SessionMessage } from "@kaos-code/core/session/message"
+import { SessionProjector } from "@kaos-code/core/session/projector"
+import { SessionRunnerModel } from "@kaos-code/core/session/runner/model"
+import { SessionTable } from "@kaos-code/core/session/sql"
+import { SessionStore } from "@kaos-code/core/session/store"
+import { SessionTitle } from "@kaos-code/core/session/title"
+import { PluginHooks } from "@kaos-code/core/plugin/hooks"
+import { PluginSupervisor } from "@kaos-code/core/plugin/supervisor"
+import { Location } from "@kaos-code/core/location"
+import { Session } from "@kaos-code/core/session"
+import { Project } from "@kaos-code/core/project"
+import { ProjectTable } from "@kaos-code/core/project/sql"
+import { App } from "@kaos-code/core/app"
+import { Model } from "@kaos-code/core/model"
+import { Provider } from "@kaos-code/core/provider"
+import { AbsolutePath } from "@kaos-code/core/schema"
+import { Money } from "@kaos-code/schema/money"
 import { Deferred, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import { testEffect } from "./lib/effect"
 
@@ -218,13 +218,13 @@ it.effect("generates a title from the sole user message and renames the session"
 
     expect(requests).toHaveLength(1)
     expect(requests[0]?.headers).toEqual({
-      "x-opencode-session-id": sessionID,
+      "x-kaos-code-session-id": sessionID,
       "x-session-affinity": sessionID,
       "X-Session-Id": sessionID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-kaos-code-project": Project.ID.global,
+      "x-kaos-code-session": sessionID,
+      "x-kaos-code-client": "kaos-code",
     })
     expect(requests[0]?.promptCacheKey).toBe(sessionID)
     expect(requests[0]?.tools).toEqual([])

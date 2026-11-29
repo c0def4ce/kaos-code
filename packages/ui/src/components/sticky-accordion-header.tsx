@@ -1,4 +1,4 @@
-import { Accordion } from "@opencode/ui/accordion"
+import { Accordion } from "@kaos-code/ui/accordion"
 import { ParentProps } from "solid-js"
 
 export function StickyAccordionHeader(

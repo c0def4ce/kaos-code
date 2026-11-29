@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@kaos-code/plugin/tui"
 import { useTerminalDimensions } from "@opentui/solid"
 import { onMount } from "solid-js"
 import { DialogHighlights } from "../../../component/dialog-highlights"
@@ -9,15 +9,15 @@ import { StoryFooter } from "./footer"
 const items = [
   {
     title: "Built-In Worktree Tools",
-    body: "Ask OpenCode to use `worktree_create`, `worktree_list`, and `worktree_remove` in Code Mode. You can create isolated worktrees, move sessions into them, and remove them with normal edit approval.",
+    body: "Ask KAOS Code to use `worktree_create`, `worktree_list`, and `worktree_remove` in Code Mode. You can create isolated worktrees, move sessions into them, and remove them with normal edit approval.",
   },
   {
     title: "Safer Remote Pairing",
-    body: "The first `opencode pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `opencode pair --remote --yes`.",
+    body: "The first `kaos-code pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `kaos-code pair --remote --yes`.",
   },
   {
     title: "Installable Web App",
-    body: "Use Chrome or Edge’s Install button to install the OpenCode web app, including when it runs behind an authenticating proxy.",
+    body: "Use Chrome or Edge’s Install button to install the KAOS Code web app, including when it runs behind an authenticating proxy.",
   },
   {
     title: "Clear Session Failures",

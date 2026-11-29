@@ -6,8 +6,8 @@ use std::process::Command;
 /// `openUrl`'s check: the normalized `href` of an http or https link, or the error to show. Check a URL with this
 /// before [`command`], which also starts programs and opens files.
 pub fn web_url(input: &str) -> Result<String, String> {
-    match opencode_api_types::js::parse_url(input) {
-        Err(error @ opencode_api_types::js::UrlError::NonAsciiHost(_)) => Err(error.to_string()),
+    match kaos_code_api_types::js::parse_url(input) {
+        Err(error @ kaos_code_api_types::js::UrlError::NonAsciiHost(_)) => Err(error.to_string()),
         url => url
             .ok()
             .filter(|url| matches!(url.scheme(), "http" | "https"))
@@ -68,7 +68,7 @@ mod tests {
 
     #[test]
     fn only_web_links_pass_as_urls() {
-        assert_eq!(web_url("HTTPS://opencode.ai"), Ok("https://opencode.ai/".to_owned()));
+        assert_eq!(web_url("HTTPS://kaos-code.ai"), Ok("https://kaos-code.ai/".to_owned()));
         for input in [r"C:\Windows\System32\calc.exe", "calc", "file:///etc/passwd", "ms-settings:"] {
             assert_eq!(web_url(input), Err(format!("Only http and https links can be opened in the browser: {input}")));
         }
@@ -82,13 +82,13 @@ mod tests {
 
     #[test]
     fn windows_starts_the_target_through_encoded_powershell() {
-        let (program, args) = opener("windows", "https://opencode.ai", Some(r"D:\Win"));
+        let (program, args) = opener("windows", "https://kaos-code.ai", Some(r"D:\Win"));
         assert_eq!(program, r"D:\Win\System32\WindowsPowerShell\v1.0\powershell.exe");
         assert_eq!(args[..5], ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand"]);
         // The `open` package's encoding of the same command.
         assert_eq!(
             args[5],
-            "JABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAaQBsAGUAbgB0AGwAeQBDAG8AbgB0AGkAbgB1AGUAJwA7ACAAUwB0AGEAcgB0ACAAJwBoAHQAdABwAHMAOgAvAC8AbwBwAGUAbgBjAG8AZABlAC4AYQBpACcA"
+            "JABQAHIAbwBnAHIAZQBzAHMAUAByAGUAZgBlAHIAZQBuAGMAZQAgAD0AIAAnAFMAaQBsAGUAbgB0AGwAeQBDAG8AbgB0AGkAbgB1AGUAJwA7ACAAUwB0AGEAcgB0ACAAJwBoAHQAdABwAHMAOgAvAC8AawBhAG8AcwAtAGMAbwBkAGUALgBhAGkAJwA="
         );
         assert_eq!(opener("windows", "x", None).0, r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe");
     }

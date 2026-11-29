@@ -1,5 +1,5 @@
 {
-  "name": "opencode-site-dev",
+  "name": "kaos-code-site-dev",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "assets": {
@@ -73,10 +73,10 @@
       "!/tr/docs/pagefind/*"
     ]
   },
-  "domains": ["dev.opencode.ai", "docs.dev.opencode.ai"],
+  "domains": ["dev.kaos-code.ai", "docs.dev.kaos-code.ai"],
   "triggers": [
-    { "type": "fetch", "pattern": "dev.opencode.ai", "zone": "dev.opencode.ai" },
-    { "type": "fetch", "pattern": "dev.opencode.ai/*", "zone": "dev.opencode.ai" }
+    { "type": "fetch", "pattern": "dev.kaos-code.ai", "zone": "dev.kaos-code.ai" },
+    { "type": "fetch", "pattern": "dev.kaos-code.ai/*", "zone": "dev.kaos-code.ai" }
   ],
   "observability": { "enabled": true },
   "workersDev": false,

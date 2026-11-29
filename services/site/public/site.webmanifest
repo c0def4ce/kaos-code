@@ -1,6 +1,6 @@
 {
-  "name": "OpenCode",
-  "short_name": "OpenCode",
+  "name": "KAOS Code",
+  "short_name": "KAOS Code",
   "description": "The open source coding agent.",
   "id": "/",
   "start_url": "/",

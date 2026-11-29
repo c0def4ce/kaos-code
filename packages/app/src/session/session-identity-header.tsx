@@ -1,15 +1,16 @@
-import type { SessionInfo } from "@opencode/client/promise"
-import type { MountedSession, SessionScreen } from "@opencode/plugin/gui"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Tooltip } from "@opencode/ui/tooltip"
+import type { SessionInfo } from "@kaos-code/client/promise"
+import type { MountedSession, SessionScreen } from "@kaos-code/plugin/gui"
+import { useDialog } from "@kaos-code/ui/context/dialog"
+import { Icon } from "@kaos-code/ui/icon"
+import { Menu } from "@kaos-code/ui/menu"
+import { Tooltip } from "@kaos-code/ui/tooltip"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@opencode/ui/project-avatar"
+} from "@kaos-code/ui/project-avatar"
 import { useNavigate } from "@solidjs/router"
 import {
   createContext,
@@ -23,9 +24,10 @@ import {
 } from "solid-js"
 import { createStore } from "solid-js/store"
 import { PluginSlot } from "@/runtime/plugin/render"
-import { containsDirectory, getFilename } from "@opencode/util/path"
+import { containsDirectory, getFilename } from "@kaos-code/util/path"
 import { useServer } from "@/runtime/server/current"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
+import { useGlobal } from "@/runtime/server/runtime"
 import { ServerLabel } from "@/servers/registry/label"
 import { fileManagerApp } from "@/home/projects/file-manager"
 import { useProjectBrowser } from "@/home/projects/browse"
@@ -118,6 +120,8 @@ export function SessionLocation(props: {
 }) {
   const server = useServer()
   const servers = useServers()
+  const global = useGlobal()
+  const dialog = useDialog()
   const language = useLanguage()
   const platform = usePlatform()
   const layout = useLayout()
@@ -210,6 +214,16 @@ export function SessionLocation(props: {
 
     if (!project) return
     settingsSurface.openProject({ server: ServerConnection.key(server.conn), project: project.worktree })
+  }
+
+  const renameProject = () => {
+    const project = props.project
+    const ctx = global.serverCtx(ServerConnection.key(server.conn))
+
+    if (!project || !ctx) return
+    void import("@/settings/workspaces/project-rename-dialog").then(({ ProjectRenameDialog }) => {
+      void dialog.show(() => <ProjectRenameDialog project={project} ctx={ctx} />)
+    })
   }
 
   const workspace = () => (
@@ -445,6 +459,10 @@ export function SessionLocation(props: {
             <Menu.Item disabled={!props.project} onSelect={openProjectSettings}>
               <Icon name="settings-gear" class="text-v2-icon-icon-muted" />
               {language.t("project.settings.title")}
+            </Menu.Item>
+            <Menu.Item disabled={!props.project} onSelect={renameProject}>
+              <Icon name="edit" class="text-v2-icon-icon-muted" />
+              {language.t("common.rename")}
             </Menu.Item>
           </Menu.Content>
         </Menu.Portal>

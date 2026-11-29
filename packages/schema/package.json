@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/schema",
+  "name": "@kaos-code/schema",
   "version": "2.4.1",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/kaos-code.git",
     "directory": "packages/schema"
   },
   "publishConfig": {

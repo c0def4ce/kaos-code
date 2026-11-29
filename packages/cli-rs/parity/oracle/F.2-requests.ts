@@ -1,6 +1,6 @@
 // P-ORACLE for F.2: records the requests the TypeScript Promise client builds, for
 // crates/api/tests/all/oracle.rs to compare with the generated Rust client. Writes parity/fixtures/F.2/requests.json.
-// The raw generated client: the exported `OpenCode.make` wraps it (one shared event subscription without
+// The raw generated client: the exported `KaosCode.make` wraps it (one shared event subscription without
 // input), and the Rust generated client corresponds to the raw one. The package exports do not expose it.
 import { make } from "../../../client/src/promise/generated/client.ts"
 import { records } from "../lib/records"
@@ -18,7 +18,7 @@ const recorded: Array<Recorded> = []
 let current = ""
 const client = make({
   baseUrl: "http://127.0.0.1:4096/prefix",
-  headers: { authorization: "Basic b3BlbmNvZGU6c2VjcmV0" },
+  headers: { authorization: "Basic a2Fvcy1jb2RlOnNlY3JldA==" },
   fetch: Object.assign(
     async (url: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
       const headers = Object.fromEntries(new Headers(init.headers))

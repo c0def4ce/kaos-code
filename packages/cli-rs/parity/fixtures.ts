@@ -1,10 +1,11 @@
+import { fileURLToPath } from "node:url"
 // Regenerates the committed parity fixtures after a TypeScript change: runs every P-ORACLE script in
 // parity/oracle, every P-COMP script in parity/component, and every P-APP scenario in parity/app, in name
 // order. Each writes its own parity/fixtures/<step>/.
 //
 // Oracle scripts whose first line names them a "helper" (E.2-history.ts, F.4-local.ts, and others) write no
 // fixture: Rust tests run them with arguments, so they are skipped here.
-const parity = new URL(".", import.meta.url).pathname
+const parity = fileURLToPath(new URL(".", import.meta.url))
 const scripts = Array.from(new Bun.Glob("oracle/*.ts").scanSync({ cwd: parity })).sort()
 const helpers = await Promise.all(
   scripts.map(async (script) => /\bhelper\b/.test((await Bun.file(`${parity}${script}`).text()).split("\n", 1)[0])),
@@ -21,7 +22,7 @@ for (const script of components) run(["bun", "run", script])
 // One process per scenario: the TUI keeps module state, such as the prompt drafts of
 // component/prompt/draft-stash.ts, that would carry one scenario's input into the next.
 for (const scenario of scenarios)
-  run(["bun", "test", "./app/scenarios.test.tsx"], { PARITY_SCENARIO: scenario })
+  run(["bun", "test", "./app/scenarios.test.tsx"], { PARITY_SCENARIO: scenario, PARITY_SETTLE_MS: "15000" })
 if (oracles.length + components.length + scenarios.length === 0)
   console.log("fixtures: no oracle scripts, component scripts, or app scenarios yet")
 

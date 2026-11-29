@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 // Writes assets/queries/<filetype>/highlights.scm: the highlight queries the TypeScript TUI uses, so the linked
 // grammars capture the same names. The TUI's 34 grammars take theirs from packages/tui/src/parsers-config.ts,
 // downloaded and joined as Core's DownloadUtils.fetchHighlightQueries does. Core's own grammars (JavaScript,
@@ -6,7 +7,7 @@
 // each linked filetype with its aliases and sources (parity/deviations/H06-highlight-queries.md).
 import parsers from "../../../tui/src/parsers-config"
 
-const root = new URL("../../assets/queries/", import.meta.url).pathname
+const root = fileURLToPath(new URL("../../assets/queries/", import.meta.url))
 const core = Bun.resolveSync("@opentui/core/package.json", import.meta.dir).replace(/package\.json$/, "")
 // Core's query cache: getDataPaths().globalDataPath, then tree-sitter/queries.
 const cache = `${process.env.XDG_DATA_HOME || `${process.env.HOME}/.local/share`}/opentui/tree-sitter/queries`

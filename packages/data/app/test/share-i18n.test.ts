@@ -20,14 +20,14 @@ describe("share cards", () => {
     const card = retentionCard("de", retention)
     expect(card?.locale).toBe("de")
     expect(card?.title).toBe("Wöchentliche Nutzerbindung")
-    expect(card?.headline).toBe("GLM-5 hielt 61.2% seiner OpenCode-Nutzer von einer Woche zur nächsten")
+    expect(card?.headline).toBe("GLM-5 hielt 61.2% seiner KAOS Code-Nutzer von einer Woche zur nächsten")
   })
 
   test("a fixed embed in a language it can't read is drawn in English", async () => {
     const card = retentionCard("fr", [{ model: "glm-5", name: "GLM-5", rate: 61.2 }] as Parameters<
       typeof retentionCard
     >[1])!
-    const packed = await packCard({ ...card, locale: "xx" as "en", updatedAt: null, url: "opencode.ai/data" })
+    const packed = await packCard({ ...card, locale: "xx" as "en", updatedAt: null, url: "kaos-code.ai/data" })
     expect((await unpackCard(packed)).locale).toBe("en")
   })
 })

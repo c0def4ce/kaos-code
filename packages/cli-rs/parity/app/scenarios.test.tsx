@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 // P-APP, TypeScript side (docs/testing.md): records every parity/scenarios/*/*.app.ts through the whole TS TUI in
 // createAppFixture. Writes parity/fixtures/<step>/<name>.app.json and one cell file per checkpoint.
 // `PARITY_SCENARIO=<step>/<name>` selects one scenario.
@@ -16,9 +17,12 @@ import { installFakePty } from "../lib/pty-socket"
 
 // Session lists group by local date; UTC keeps the recorded cells the same on every machine.
 process.env.TZ = "UTC"
-const parity = new URL("..", import.meta.url).pathname
-const only = process.env.PARITY_SCENARIO
+// Paths in fixtures use the POSIX form the Rust replay expects, even when recording on Windows.
+Object.defineProperty(process, "platform", { value: "linux" })
+const parity = fileURLToPath(new URL("..", import.meta.url))
+const only = process.env.PARITY_SCENARIO?.replaceAll("\\", "/")
 const files = Array.from(new Bun.Glob("scenarios/*/*.app.ts").scanSync({ cwd: parity }))
+  .map((file) => file.replaceAll("\\", "/"))
   .sort()
   .filter((file) => !only || file === `scenarios/${only}.app.ts`)
 
@@ -56,8 +60,8 @@ async function record(name: string, file: string) {
   await using zed = scenario.zed ? await zedDatabase(scenario.zed.sql) : undefined
   const env = {
     ...scenario.env,
-    ...(ide ? { OPENCODE_EDITOR_SSE_PORT: String(ide.port) } : {}),
-    ...(zed ? { ZED_TERM: "true", OPENCODE_ZED_DB: zed.db, HOME: zed.home } : {}),
+    ...(ide ? { KAOS_CODE_EDITOR_SSE_PORT: String(ide.port) } : {}),
+    ...(zed ? { ZED_TERM: "true", KAOS_CODE_ZED_DB: zed.db, HOME: zed.home } : {}),
   }
   const saved = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]))
   Object.assign(process.env, env)
@@ -211,7 +215,7 @@ function startIde() {
 // A Zed database for the scenario in a temporary directory, which is also HOME, so no IDE lock file of the
 // machine is read.
 async function zedDatabase(sql: string) {
-  const home = await mkdtemp(path.join(tmpdir(), "opencode-parity-zed-"))
+  const home = await mkdtemp(path.join(tmpdir(), "kaos-code-parity-zed-"))
   const db = path.join(home, "db.sqlite")
   const database = new Database(db)
   database.exec(sql)
@@ -225,10 +229,12 @@ async function zedDatabase(sql: string) {
   }
 }
 
-// The frame is ready when it contains `until`, no code view is still highlighting, and three polls in a row
-// read the same cells. Colors land after the text, from a worker, so stable cells alone may be unhighlighted.
+// The frame is ready when it contains `until`, no code view is still highlighting, the startup footer is gone, and
+// three polls in a row read the same cells. Colors land after the text, from a worker, so stable cells alone may be
+// unhighlighted. The Rust TUI never shows the startup footer, so recording it would be a false deviation.
 async function settle(setup: Setup, until: string | undefined, label: string): Promise<Fixture> {
-  const deadline = Date.now() + 5_000
+  const timeout = Number(process.env.PARITY_SETTLE_MS ?? "5000")
+  const deadline = Date.now() + timeout
   let previous = ""
   let same = 0
   while (Date.now() < deadline) {
@@ -238,10 +244,11 @@ async function settle(setup: Setup, until: string | undefined, label: string): P
     const key = JSON.stringify(cells)
     same = key === previous ? same + 1 : 0
     previous = key
-    if (same >= 2 && (!until || setup.captureCharFrame().includes(until))) return cells
+    const frame = setup.captureCharFrame()
+    if (same >= 2 && (!until || frame.includes(until)) && !frame.includes("Finishing startup")) return cells
   }
   throw new Error(
-    `${label}: no settled frame${until ? ` with ${JSON.stringify(until)}` : ""} within 5s:\n${setup.captureCharFrame()}`,
+    `${label}: no settled frame${until ? ` with ${JSON.stringify(until)}` : ""} within ${timeout}ms:\n${setup.captureCharFrame()}`,
   )
 }
 
